@@ -281,21 +281,32 @@
 .fleet-map { grid-template: "research master trader" auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); padding-top: 3.3rem; }
 .fleet-zone { grid-row: 1; z-index: 0; margin: -1.6rem -.55rem -.55rem; padding: .3rem .6rem; border: 1px dashed #7b9c8170; border-radius: .9rem; color: #94afbd; font-size: clamp(.6rem, 1.2vw, .72rem); letter-spacing: .06em; }
 .fleet-zone-local { grid-column: 1; }
-/* The cloud zone is one cloud outline, as in the earlier deployment diagram: lobes on top, a flat base under the nodes.
-   It stretches with the zone, so a phone gets its own outline with fewer, wider lobes that stay round when squeezed.
-   It fades in with the master node; while motion is on, a second fainter outline breathes behind it. */
-.fleet-zone-cloud { grid-column: 2 / 4; position: relative; isolation: isolate; border: 0; text-align: center; }
-.fleet-cloud { position: absolute; inset: -2.9rem -.2rem 0; z-index: -1; width: calc(100% + .4rem); height: calc(100% + 2.9rem); overflow: visible; pointer-events: none;
-  opacity: calc(.25 + .75 * var(--master)); scale: calc(.96 + .04 * var(--master)); }
-.fleet-cloud path { fill: #1d3540; fill-opacity: .6; stroke: #779cac; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.fleet-cloud .fleet-cloud-echo { fill: none; stroke-opacity: .35; }
+/* The cloud zone is a soft cloud: one silhouette drawn three times (shadowed body, lit middle, bright rim), each roughened
+   by turbulence noise so its edge is fluffy (after css-tricks.com/drawing-realistic-clouds-with-svg-and-css).
+   The filters never animate, only the layers drift at different speeds, which is cheap and reads as depth.
+   It fades in with the master node; a few sparks rise through it while motion is on. */
+.fleet-zone-cloud { grid-column: 2 / 4; position: relative; isolation: isolate; border: 0; text-align: center; color: #cfe4ee; }
+.fleet-cloud { position: absolute; inset: -2.9rem -.6rem -.3rem; z-index: -1; width: calc(100% + 1.2rem); height: calc(100% + 3.2rem); overflow: visible; pointer-events: none;
+  opacity: calc(.2 + .8 * var(--master)); scale: calc(.95 + .05 * var(--master)); }
+.fleet-cloud-back { fill: #2f5468; opacity: .78; }
+.fleet-cloud-mid { fill: #7fa8bd; opacity: .3; }
+.fleet-cloud-rim { fill: #eaf6fb; opacity: .17; }
+.fleet-sparks { fill: #d9f1ff; opacity: 0; }
 .fleet-cloud-phone { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  html.js:not(:has(body.motion-paused)) .fleet-cloud-echo { transform-box: fill-box; transform-origin: 50% 100%; animation: fleet-breathe 6s ease-in-out infinite alternate; }
+  html.js:not(:has(body.motion-paused)) .fleet-cloud use { animation: fleet-drift 14s ease-in-out infinite alternate; }
+  html.js:not(:has(body.motion-paused)) .fleet-cloud-mid { animation-duration: 10s; animation-delay: -4s; }
+  html.js:not(:has(body.motion-paused)) .fleet-cloud-rim { animation-duration: 7s; animation-delay: -2s; }
+  html.js:not(:has(body.motion-paused)) .fleet-sparks { opacity: var(--master); }
+  html.js:not(:has(body.motion-paused)) .fleet-sparks circle { animation: fleet-spark 4.5s ease-out infinite; }
+  html.js:not(:has(body.motion-paused)) .fleet-sparks circle:nth-child(2) { animation-delay: -1.2s; }
+  html.js:not(:has(body.motion-paused)) .fleet-sparks circle:nth-child(3) { animation-delay: -2.4s; }
+  html.js:not(:has(body.motion-paused)) .fleet-sparks circle:nth-child(4) { animation-delay: -3.5s; }
 }
-@keyframes fleet-breathe { from { transform: scale(1.015, 1.03); } to { transform: scale(1.045, 1.08); } }
+@keyframes fleet-drift { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+@keyframes fleet-spark { from { transform: translateY(30px); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(-60px); opacity: 0; } }
 @media (max-width: 600px) {
-  .fleet-cloud { inset: -2.3rem -.15rem 0; height: calc(100% + 2.3rem); }
+  .fleet-cloud { inset: -2.4rem -.4rem -.2rem; width: calc(100% + .8rem); height: calc(100% + 2.6rem); }
   .fleet-cloud-wide { display: none; }
   .fleet-cloud-phone { display: inline; }
 }
