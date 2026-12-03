@@ -117,3 +117,35 @@ html:not(.js) .mix-copy article,body.motion-paused .mix-copy article{margin-bott
 .mix-outcomes p{font-size:17px!important;color:#bdcbb6!important;margin-top:8px;line-height:1.8!important}
 .mix-outcomes>div:last-child p{font-size:20px!important;color:#d6e9c1!important}
 @media(max-width:760px){.mix-plain-points{margin-top:15px}.mix-plain-points span{padding:10px 0;font-size:11px}.mix-outcomes{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:15px}.mix-outcomes p{font-size:13px!important}.mix-outcomes>div:last-child p{font-size:14px!important}.mix-outcomes span{font-size:9px}}
+
+.order-flow {
+  position: relative;
+  padding: clamp(72px, 10vw, 150px) max(8vw, calc((100vw - 1100px) / 2));
+  background: #0c1218;
+  color: #e1e8e2;
+}
+.order-flow h3 {
+  max-width: 24em;
+  margin: 0 0 2.5rem;
+  font-size: clamp(25px, 3vw, 42px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.order-flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid #84988766;
+}
+.order-flow li { padding: 28px 24px 15px 0; }
+.order-flow li > span { color: #b6cba9; font-size: .83rem; font-weight: 500; }
+.order-flow h4 { font-size: 1.45rem; font-weight: 400; margin: 12px 0; }
+.order-flow li p { color: #b6c1c2; font-size: 1rem; line-height: 1.85; }
+.order-flow .order-stack { padding-top: 1.4rem; color: #afbca9; font-size: .85rem; }
+@media (max-width: 760px) {
+  .order-flow ol { grid-template-columns: 1fr; }
+  .order-flow li { padding: 20px 0; border-bottom: 1px solid #84988733; }
+}

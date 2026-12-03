@@ -428,3 +428,70 @@ body.motion-paused .decision-hub rect{animation:none}
 .story-workflow-map .story-node.is-current rect{fill:#284334;stroke:#d7ecbc}
 .story-workflow-map .story-node.is-current text{fill:#e3f2d8}
 .story-workflow-map .story-node.is-current .story-sub{fill:#b1c5b0}
+
+/* The research timeline and both comparison designs remain visible as the page scrolls. */
+.sandbox-story{
+  width:min(1120px,88vw);
+  margin-inline:auto;
+  display:grid;
+  gap:clamp(76px,12vw,152px);
+  padding:clamp(72px,10vw,136px) 0 36px;
+}
+.sandbox-step{display:grid;gap:28px}
+.sandbox-step h3{
+  margin:0 0 14px;
+  font-size:clamp(25px,3vw,38px);
+  font-weight:400;
+  color:#e3ecd9;
+  word-break:keep-all;
+}
+.sandbox-step p,.sandbox-step dd{
+  margin:0;
+  color:#b8c9c9;
+  font-size:15px;
+  line-height:1.8;
+  word-break:keep-all;
+}
+.sandbox-step-intro p{max-width:68ch}
+.sandbox-steps,.sandbox-comparisons,.sandbox-evaluation{
+  display:grid;
+  gap:14px;
+  margin:0;
+  padding:0;
+}
+.sandbox-steps{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none}
+.sandbox-comparisons,.sandbox-evaluation{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sandbox-steps li,.sandbox-comparison,.sandbox-evaluation div{
+  padding:clamp(17px,3vw,29px);
+  border:1px solid #75938265;
+  border-radius:12px;
+  background:#101a22;
+}
+.sandbox-steps strong,.sandbox-evaluation dt{display:block;margin-bottom:8px;color:#d4e7c6}
+.sandbox-comparison{border-top:2px solid #b5ce9f}
+.sandbox-comparison-example{border-top-color:#a7bfda}
+.sandbox-comparison h4{margin:0 0 8px;color:#d9e9d1;font-size:clamp(17px,2vw,21px)}
+.sandbox-comparison-example h4{color:#d4e6fa}
+.sandbox-comparison p+p{margin-top:7px}
+.sandbox-variants{
+  display:grid;
+  gap:8px;
+  padding:0;
+  list-style:none;
+  margin:18px 0;
+}
+.sandbox-variants li{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  padding:9px 12px;
+  border-radius:6px;
+  background:#26352c;
+  color:#e0edd8;
+  word-break:keep-all;
+}
+.sandbox-comparison-example .sandbox-variants li{background:#263344;color:#e1ebf8}
+.sandbox-variants span{font-size:12px;min-width:1.2em}
+@media(max-width:760px){
+  .sandbox-steps,.sandbox-comparisons,.sandbox-evaluation{grid-template-columns:1fr}
+}
