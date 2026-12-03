@@ -281,7 +281,44 @@
 .fleet-map { grid-template: "research master trader" auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); padding-top: 2.4rem; }
 .fleet-zone { grid-row: 1; z-index: 0; margin: -1.6rem -.55rem -.55rem; padding: .3rem .6rem; border: 1px dashed #7b9c8170; border-radius: .9rem; color: #94afbd; font-size: clamp(.6rem, 1.2vw, .72rem); letter-spacing: .06em; }
 .fleet-zone-local { grid-column: 1; }
-.fleet-zone-cloud { grid-column: 2 / 4; }
+/* The cloud zone is a cloud: a body with puffs rising over its top edge, drifting a little while motion is on.
+   The whole cloud is one layer of solid shapes faded together, so where puffs overlap there is no darker seam;
+   the puffs have fixed sizes so they keep their shape however wide or tall the zone is. */
+.fleet-zone-cloud { grid-column: 2 / 4; position: relative; isolation: isolate; border: 0; }
+.fleet-zone-cloud::before {
+  --c: #c9dde8;
+  content: "";
+  position: absolute;
+  inset: -1.5rem 0 0;
+  z-index: -1;
+  border-radius: 0 0 2rem 2rem;
+  background:
+    radial-gradient(2.2rem 2rem at 1.9rem 2.6rem, var(--c) 99%, transparent),
+    radial-gradient(2.2rem 2rem at calc(100% - 1.9rem) 2.6rem, var(--c) 99%, transparent),
+    radial-gradient(3.2rem 2.4rem at 24% 2.4rem, var(--c) 99%, transparent),
+    radial-gradient(4.2rem 2.6rem at 47% 2.6rem, var(--c) 99%, transparent),
+    radial-gradient(3.4rem 2.3rem at 72% 2.5rem, var(--c) 99%, transparent),
+    linear-gradient(var(--c), var(--c)) 0 100% / 100% calc(100% - 2.6rem) no-repeat;
+  opacity: .1;
+  box-shadow: 0 1.4rem 2.4rem -1rem #a9c8d8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(:has(body.motion-paused)) .fleet-zone-cloud::before { animation: fleet-drift 9s ease-in-out infinite alternate; }
+}
+@keyframes fleet-drift { to { translate: .35rem -.1rem; } }
+/* On a phone the cloud is narrow, so its puffs are smaller and fewer, or they melt into one blob. */
+@media (max-width: 600px) {
+  .fleet-zone-cloud::before {
+    inset: -1.1rem 0 0;
+    border-radius: 0 0 1.4rem 1.4rem;
+    background:
+      radial-gradient(1.3rem 1.2rem at 1.2rem 1.9rem, var(--c) 99%, transparent),
+      radial-gradient(1.3rem 1.2rem at calc(100% - 1.2rem) 1.9rem, var(--c) 99%, transparent),
+      radial-gradient(1.9rem 1.6rem at 34% 1.7rem, var(--c) 99%, transparent),
+      radial-gradient(1.7rem 1.5rem at 66% 1.8rem, var(--c) 99%, transparent),
+      linear-gradient(var(--c), var(--c)) 0 100% / 100% calc(100% - 1.9rem) no-repeat;
+  }
+}
 .fleet-map .ops-node { grid-row: 1; z-index: 1; }
 .fleet-research { grid-area: research; --on: var(--research); }
 .fleet-master { grid-area: master; --on: var(--master); }

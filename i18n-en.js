@@ -263,7 +263,7 @@
     '연구는 로컬 컴퓨터에서 돌립니다.': 'Research runs on a local computer.',
     '연구 작업 · 워커 노드로 클러스터에 연결': 'Research jobs · joined to the cluster as a worker node',
     '거래는 클라우드 노드에서 안정적으로 돌아갑니다.': 'Trading runs steadily on a cloud node.',
-    'Argo CD로 배포': 'Deployed by Argo CD',
+    '컨트롤 플레인': 'Control plane',
     '개발 협업에서 위급 전화까지': 'From teamwork to the urgent call',
     '코드 구현': 'Writes the code',
     '작업': 'Task',
