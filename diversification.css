@@ -140,14 +140,14 @@ html:not(.js) .mix-copy article,body.motion-paused .mix-copy article{margin-bott
   list-style: none;
   border-top: 1px solid #84988766;
 }
-.order-flow li { padding: 28px 24px 15px 0; }
-.order-flow li > span { color: #b6cba9; font-size: .83rem; font-weight: 500; }
+.order-flow > ol > li { padding: 28px 24px 15px 0; }
+.order-flow > ol > li > span { color: #b6cba9; font-size: .83rem; font-weight: 500; }
 .order-flow h4 { font-size: 1.45rem; font-weight: 400; margin: 12px 0; }
-.order-flow li p { color: #b6c1c2; font-size: 1rem; line-height: 1.85; }
+.order-flow > ol > li p { color: #b6c1c2; font-size: 1rem; line-height: 1.85; }
 .order-flow .order-stack { padding-top: 1.4rem; color: #afbca9; font-size: .85rem; }
 @media (max-width: 760px) {
   .order-flow ol { grid-template-columns: 1fr; }
-  .order-flow li { padding: 20px 0; border-bottom: 1px solid #84988733; }
+  .order-flow > ol > li { padding: 20px 0; border-bottom: 1px solid #84988733; }
 }
 
 /* Follow the same order from allocation to account update. */
@@ -155,8 +155,8 @@ html:not(.js) .mix-copy article,body.motion-paused .mix-copy article{margin-bott
   position: relative;
   --route-color: #ddedb1;
 }
-.order-flow li { position: relative; padding-top: 30px; }
-.order-flow li::before {
+.order-flow > ol > li { position: relative; padding-top: 30px; }
+.order-flow > ol > li::before {
   content: '';
   position: absolute;
   top: -5px;
@@ -188,9 +188,9 @@ html:not(.js) .mix-copy article,body.motion-paused .mix-copy article{margin-bott
 }
 @media (max-width: 760px) {
   .order-flow ol { border-top: 0; border-left: 1px solid #84988766; }
-  .order-flow li { padding: 0 0 28px 22px; border: 0; }
-  .order-flow li::before { left: -5px; top: .35em; }
-  .order-flow li:last-child { padding-bottom: 0; }
+  .order-flow > ol > li { padding: 0 0 28px 22px; border: 0; }
+  .order-flow > ol > li::before { left: -5px; top: .35em; }
+  .order-flow > ol > li:last-child { padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
   body:not(.motion-paused) .order-flow ol.is-in-view::before {

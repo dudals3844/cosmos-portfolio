@@ -8,7 +8,7 @@ PUBLIC_FILES = (
     "index.html", ".nojekyll", "app.js", "styles.css", "flower3d.js",
     "research-system.css", "portfolio-data.css", "portfolio-operations.css",
     "paper-orbit.js", "paper-sheets.js", "paper-blackhole.js", "paper-blackhole.css", "paper-escape.js", "paper-escape.css",
-    "diversification.js", "diversification.css",
+    "diversification.js", "diversification.css", "broker-flow.css", "broker-flow.js",
     "assets/diversification-demo.js", "assets/favicon.svg",
     "assets/brands/paperclip.svg", "assets/brands/openai-dots.png", "assets/brands/orca.svg",
     "assets/brown_mud_02.jpg", "assets/CREDITS.md",
