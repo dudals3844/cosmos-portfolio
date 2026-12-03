@@ -41,8 +41,8 @@
     '어릴 때 좋아했던 『코스모스』.': 'Cosmos, the book I loved as a child.',
     '칼 세이건의 책 『코스모스』에서 영감을 받아 이름을 떠올렸습니다.': 'The name was inspired by Carl Sagan\'s book Cosmos. ',
     'Cosmos는 ‘우주’를 뜻합니다.': 'Cosmos means “universe”.',
-    '퀀트에도, 우주(Universe)가 있습니다.': 'Quant investing has a universe, too.',
-    '퀀트에서는 전략이 투자 대상으로 삼는 집합을 Universe라고 부릅니다.': 'In quant investing, the set of assets a strategy can invest in is called its universe.',
+    '투자에도, 우주(Universe)가 있습니다.': 'Investing has a universe, too.',
+    '투자 전략이 대상으로 삼는 자산의 집합을 Universe라고 부릅니다.': 'The set of assets an investment strategy can invest in is called its universe.',
     '여러 자산군을 탐색하고 안정적으로 운용하려는 저의 전략 방향성과도 맞닿아 있어,': 'It also fits where my strategy is headed: exploring many asset classes and running them steadily. ',
     '프로젝트 이름을 Cosmos로 지었습니다.': 'So I named the project Cosmos.',
     'Cosmos는 네 단계로 움직입니다.': 'Cosmos works in four stages.',
@@ -54,7 +54,7 @@
     '시장 데이터 수집·정제': 'Collecting and cleaning market data',
     '벤더별 시세를 스트림에 기록하고, 종목과 시각을 맞춰 수익률·거래량 패널을 만듭니다.': 'Quotes from each vendor are written to a stream, then aligned by symbol and time into return and volume panels.',
     'Listener 수집 경로': 'Listener collection path',
-    'Listener · 데이터가 오는 길': 'Listener · how data arrives',
+    'Listener · 데이터가 오는 과정': 'Listener · how data arrives',
     'Client가 EODHD 시세를 요청합니다.': 'The Client requests EODHD quotes.',
     'Broker가 Redis Streams에서 요청을 읽습니다.': 'The Broker reads the request from Redis Streams.',
     'Broker가 EODHD 어댑터로 시세를 조회합니다.': 'The Broker fetches the quotes through the EODHD adapter.',
@@ -226,7 +226,7 @@
 
     // 03 Strategy: orders
     'Trader 주문 경로': 'Trader order path',
-    'Trader · 주문이 체결되는 길': 'Trader · how an order gets filled',
+    'Trader · 주문이 체결되는 과정': 'Trader · how an order gets filled',
     'Client가 LS증권 주문을 요청합니다.': 'The Client requests an order at LS Securities.',
     'Broker가 LS증권 어댑터로 주문을 전달합니다.': 'The Broker passes the order through the LS Securities adapter.',
     'Client가 스트림에서 체결·잔고 이벤트를 읽습니다.': 'The Client reads fill and balance events from the stream.',
@@ -240,7 +240,7 @@
     // 04 Operations
     'Orca Bots와 함께 개발하고, OpenAI Dots가 24시간 지켜봅니다.': 'I build with Orca Bots, and OpenAI Dots keeps watch around the clock.',
     '24시간 리스크 관리': '24-hour risk management',
-    '개발 협업에서 위급 전화까지': 'From building together to the urgent call',
+    '개발 협업에서 위급 전화까지': 'From teamwork to the urgent call',
     '코드 구현': 'Writes the code',
     '작업': 'Task',
     '코드 변경': 'Code change',

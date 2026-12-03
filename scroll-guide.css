@@ -146,7 +146,8 @@ html.js body:not(.motion-paused) .name-reasons {
 html.js body:not(.motion-paused) .name-reasons::before {
   content: "";
   position: absolute;
-  inset: -2.5rem -12%;
+  /* The backdrop stops short of the screen edge: where it reached past it, Safari and Firefox let the page scroll sideways. */
+  inset: -2.5rem max(-12%, (100% - 100vw) / 2 + 1rem);
   z-index: -1;
   background: radial-gradient(ellipse at center, #05070cd9, transparent 70%);
   pointer-events: none;

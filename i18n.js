@@ -71,10 +71,13 @@
 
   // Longer than the resize debounce in app.js, so the cross-fade lands on a page that has measured its new text.
   const SETTLE_MS = 160;
+  // The language asked for last. A switch lands a frame or more after its click, so a second click is judged against the first, not against what is on screen.
+  let wanted = lang;
   function choose(next) {
-    if (next === lang || (next !== 'en' && next !== 'ko')) return;
+    if (next === wanted || (next !== 'en' && next !== 'ko')) return;
+    wanted = next;
     const change = () => {
-      show(next);
+      show(wanted);
       // The text now takes a different amount of room, so every scene measures itself again.
       root.dispatchEvent(new Event('resize'));
       const url = new URL(location.href);

@@ -27,6 +27,10 @@ jobs:
         with:
           persist-credentials: false
 
+      # The copy step cannot know what the page loads: a file missing from its list would deploy as a 404.
+      - name: Check that the page's files are on the public list
+        run: node --test tests/public-files.test.js
+
       - name: Prepare public files
         run: python3 scripts/prepare-site.py
 
