@@ -1,0 +1,222 @@
+.sandbox-scroll {
+  --is-color: #bdd797;
+  --oos-color: #90cadb;
+  margin: 0 0 clamp(3rem, 8vw, 8rem);
+  color: #e1ebe1;
+}
+
+.sandbox-scroll-pin {
+  padding: clamp(1rem, 4vw, 3rem) clamp(.8rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 50% 35%, #263c3366, transparent 68%), #0c1319;
+  border-block: 1px solid #7b9c8145;
+}
+
+.sandbox-scroll h3 { margin: 0 0 1rem; font-size: clamp(1.45rem, 3vw, 2.55rem); font-weight: 500; letter-spacing: -.05em; }
+
+.sandbox-scroll-visual {
+  position: relative;
+  display: none;
+  isolation: isolate;
+  width: min(100%, 58rem);
+  height: clamp(11rem, 46svh, 28rem);
+  margin-inline: auto;
+  background: radial-gradient(circle, #b8d2bd2a 1px, transparent 1.3px) 0 0 / 18px 18px;
+  border-block: 1px solid #7b9c8135;
+}
+
+.sandbox-scroll-data { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.sandbox-scroll-token {
+  box-sizing: border-box;
+  position: absolute;
+  top: 14%;
+  width: 28%;
+  height: 15%;
+  display: grid;
+  place-content: center;
+  background: repeating-linear-gradient(90deg, transparent 0 10%, #0b191b99 10% 11%), #33453d;
+  border: 1px solid #6c8a71;
+  border-radius: .25rem;
+  font: 650 clamp(.78rem, 2vw, 1.15rem) ui-monospace, monospace;
+}
+.sandbox-scroll-full { left: 21%; width: 56%; opacity: calc(1 - var(--cut, 0)); z-index: 1; }
+.sandbox-scroll-is, .sandbox-scroll-oos { opacity: var(--cut, 0); }
+.sandbox-scroll-is {
+  left: 21%;
+  transform: translate(calc(-7% * var(--cut, 0) - 4% * var(--mount, 0)), calc(235% * var(--mount, 0))) scale(calc(1 - .28 * var(--mount, 0)));
+  box-shadow: inset 0 0 0 100px rgb(115 148 73 / calc(.26 * var(--cut, 0)));
+  color: var(--is-color);
+}
+.sandbox-scroll-oos {
+  left: 49%;
+  transform: translate(calc(7% * var(--cut, 0) + 58% * var(--eval, 0)), calc(287% * var(--eval, 0))) scale(calc(1 - .28 * var(--eval, 0)));
+  box-shadow: inset 0 0 0 100px rgb(73 126 148 / calc(.26 * var(--cut, 0)));
+  color: var(--oos-color);
+}
+.sandbox-scroll-cut {
+  position: absolute;
+  top: 11%;
+  bottom: 68%;
+  left: 49%;
+  width: 1px;
+  background: #c6d6c8;
+  z-index: 2;
+  transform: scaleY(var(--cut, 0));
+  opacity: calc(1 - var(--mount, 0));
+}
+
+.sandbox-scroll-cage {
+  position: absolute;
+  left: 15%;
+  right: 42%;
+  top: 37%;
+  bottom: 12%;
+  padding: .65rem;
+  background: #192823a8;
+  border: 1px dashed #8db090;
+  border-radius: .65rem;
+  opacity: var(--cage, 0);
+  box-shadow: inset 0 0 28px rgb(140 190 135 / calc(.21 * var(--lock, 0)));
+}
+.sandbox-scroll-cage-title, .sandbox-scroll-network { font: 550 clamp(.62rem, 1.6vw, .82rem) ui-monospace, monospace; color: #c8dec9; }
+.sandbox-scroll-cage-title span { color: #9db59d; }
+.sandbox-scroll-network { position: absolute; left: .65rem; bottom: .45rem; opacity: var(--lock, 0); }
+.sandbox-scroll-mount {
+  position: absolute;
+  top: 57%;
+  left: 18%;
+  width: 36%;
+  border-top: 2px solid #98b078;
+  color: var(--is-color);
+  font-size: clamp(.53rem, 1.3vw, .72rem);
+  white-space: nowrap;
+  opacity: var(--mount, 0);
+}
+.sandbox-scroll-padlock {
+  position: absolute;
+  right: .75rem;
+  top: .85rem;
+  width: 11px;
+  height: 8px;
+  border: 1px solid #d6dc99;
+  border-radius: 2px;
+  background: #d6dc993c;
+  opacity: var(--lock, 0);
+}
+.sandbox-scroll-padlock::before {
+  content: "";
+  position: absolute;
+  inset: -6px 1px 5px;
+  border: 1px solid #d6dc99;
+  border-radius: 4px 4px 0 0;
+}
+
+.sandbox-scroll-controller,
+.sandbox-scroll-agent,
+.sandbox-scroll-eval {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .35rem;
+  font: 550 clamp(.57rem, 1.6vw, .82rem) ui-monospace, monospace;
+  text-align: center;
+}
+.sandbox-scroll-controller { top: 53%; left: 0; width: 14%; color: #d8e8d9; opacity: var(--prompt, 0); }
+.sandbox-scroll-agent { top: 35%; right: 6%; bottom: 17%; width: 37%; color: #c8dec6; opacity: var(--cage, 0); }
+.sandbox-scroll-chip { display: flex; gap: 3px; align-items: center; justify-content: center; width: clamp(19px, 4vw, 42px); aspect-ratio: 1; border: 1px solid #9abc9e; border-radius: 6px; background: #23352e; }
+.sandbox-scroll-chip i { width: 2px; height: 42%; background: #a6c7ac; }
+.sandbox-scroll-chip i:nth-child(2) { height: 63%; }
+.sandbox-scroll-agent .sandbox-scroll-chip { box-shadow: 0 0 18px rgb(190 240 152 / var(--analysis, 0)); }
+.sandbox-scroll-scan { width: 80%; height: 2px; background: var(--is-color); transform: scaleX(var(--analysis, 0)); transform-origin: left; }
+.sandbox-scroll-request {
+  position: absolute;
+  top: 56%;
+  left: calc(8% + 42% * var(--request, 0));
+  z-index: 3;
+  opacity: calc(var(--prompt, 0) * (1 - var(--analysis, 0)));
+}
+.sandbox-scroll-request span { display: block; padding: .25rem .4rem; background: #d1e5b1; color: #15201a; font-size: clamp(.57rem, 1.5vw, .74rem); border-radius: .25rem; white-space: nowrap; }
+
+.sandbox-scroll-eval {
+  top: 38%;
+  right: 1%;
+  bottom: 12%;
+  width: 35%;
+  align-content: start;
+  padding: .7rem .2rem;
+  color: var(--oos-color);
+  background: #142932bb;
+  border: 1px solid #7aadbc;
+  border-radius: .65rem;
+  opacity: var(--verify, 0);
+}
+.sandbox-scroll-commit { position: absolute; bottom: .55rem; transform: translateX(calc(-150% * (1 - var(--eval, 0)))); background: #28414a; padding: .25rem .5rem; border-radius: .2rem; white-space: nowrap; }
+
+.sandbox-scroll-steps { margin: 0; padding: 0; list-style: none; }
+.sandbox-scroll-steps li { display: grid; align-content: center; gap: .4rem; padding: .8rem .8rem; border-bottom: 1px solid #78978045; color: #dce7d7; }
+.sandbox-scroll-steps li::before { content: ""; width: 8px; height: 8px; border: 1px solid #b5d4a0; border-radius: 50%; grid-column: 1; grid-row: 1; align-self: center; margin-right: .65rem; }
+.sandbox-scroll-steps li > * { grid-column: 2; }
+.sandbox-scroll-steps li span { font-size: .8rem; color: #acbcb2; }
+.sandbox-scroll-steps li strong { font-size: clamp(.9rem, 2vw, 1.15rem); font-weight: 530; }
+.sandbox-scroll-progress { display: none; height: 2px; background: #b5d4a02a; }
+.sandbox-scroll-progress i { display: block; width: 100%; height: 100%; background: #b5d4a0; transform: scaleX(var(--story-progress, 0)); transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll { height: 430svh; }
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-pin { position: sticky; top: min(5.5rem, 10svh); }
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-visual { display: block; }
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-progress { display: block; }
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-steps { position: relative; display: grid; min-height: 4.4rem; }
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-steps li { opacity: 0; grid-area: 1 / 1; pointer-events: none; }
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll:not([data-step]) .sandbox-scroll-steps li:first-child,
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll[data-step="0"] .sandbox-scroll-steps li:nth-child(1),
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll[data-step="1"] .sandbox-scroll-steps li:nth-child(2),
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll[data-step="2"] .sandbox-scroll-steps li:nth-child(3),
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll[data-step="3"] .sandbox-scroll-steps li:nth-child(4),
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll[data-step="4"] .sandbox-scroll-steps li:nth-child(5) { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .sandbox-scroll-cage { left: 13%; right: 38%; padding: .4rem; }
+  .sandbox-scroll-network { left: .4rem; }
+  .sandbox-scroll-cage-title span { display: block; }
+  .sandbox-scroll-padlock { right: .35rem; top: .55rem; }
+  .sandbox-scroll-agent { right: 2%; width: 39%; }
+  .sandbox-scroll-mount { left: 20%; }
+}
+
+/* Each caption has a compact pictogram in the static sequence. */
+.sandbox-scroll-steps li::before {
+  width: 1.65rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: .15rem;
+  background: linear-gradient(var(--step-icon, #b5d4a0), var(--step-icon, #b5d4a0)) center / 56% 44% no-repeat #293b34;
+}
+.sandbox-scroll-steps li:nth-child(1)::before {
+  background: linear-gradient(90deg, var(--is-color) 0 44%, transparent 44% 56%, var(--oos-color) 56%) center / 72% 34% no-repeat #293b34;
+}
+.sandbox-scroll-steps li:nth-child(2)::before {
+  background: linear-gradient(var(--is-color), var(--is-color)) center 66% / 65% 2px no-repeat, linear-gradient(var(--is-color), var(--is-color)) center 35% / 40% 23% no-repeat #293b34;
+}
+.sandbox-scroll-steps li:nth-child(3)::before {
+  background: radial-gradient(ellipse at center, #293b34 44%, var(--is-color) 46% 59%, transparent 61%) center 26% / 43% 45% no-repeat, linear-gradient(var(--is-color), var(--is-color)) center 66% / 43% 29% no-repeat #293b34;
+}
+.sandbox-scroll-steps li:nth-child(4)::before {
+  background: linear-gradient(var(--is-color), var(--is-color)) center / 61% 1px no-repeat, radial-gradient(circle, var(--is-color) 36%, transparent 41%) 16% center / 38% 57% no-repeat, radial-gradient(circle, var(--is-color) 36%, transparent 41%) 84% center / 38% 57% no-repeat #293b34;
+}
+.sandbox-scroll-steps li:nth-child(5)::before {
+  --step-icon: var(--oos-color);
+  background: linear-gradient(var(--step-icon), var(--step-icon)) center 37% / 62% 23% no-repeat, linear-gradient(var(--step-icon), var(--step-icon)) center 68% / 34% 15% no-repeat #293b34;
+}
+
+/* Each snapshot carries its slice of the original price series into its job. */
+.sandbox-scroll-token { place-content: normal; overflow: hidden; background: #1b2c2b; }
+.sandbox-scroll-token b { position: absolute; z-index: 1; top: 3%; left: 6%; font-size: clamp(.65rem, 1.6vw, 1rem); }
+.sandbox-strip { position: absolute; inset: 25% 0 3%; display: flex; align-items: stretch; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #9bc1b01c calc(10% - 1px) 10%); }
+.sandbox-trace { width: 100%; height: 100%; overflow: visible; }
+.sandbox-scroll-full .sandbox-trace { width: 50%; color: var(--is-color); }
+.sandbox-scroll-full .sandbox-trace:last-child { color: var(--oos-color); }
+.sandbox-trace path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sandbox-agent-icon { display: block; width: clamp(24px, 4.5vw, 50px); }
+.sandbox-scroll-agent { filter: drop-shadow(0 0 calc(7px * var(--analysis, 0)) rgb(169 222 190 / .28)); }

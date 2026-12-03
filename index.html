@@ -8,16 +8,19 @@
 <title>최영민 · Cosmos 포트폴리오</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=138">
-<link rel="stylesheet" href="research-system.css?v=140">
+<link rel="stylesheet" href="research-system.css?v=142">
 <link rel="stylesheet" href="paper-blackhole.css?v=136">
 <link rel="stylesheet" href="paper-escape.css?v=136">
-<link rel="stylesheet" href="diversification.css?v=141">
-<link rel="stylesheet" href="portfolio-data.css?v=140">
+<link rel="stylesheet" href="diversification.css?v=142">
+<link rel="stylesheet" href="portfolio-data.css?v=142">
 <link rel="stylesheet" href="portfolio-operations.css?v=140">
 <script src="flower3d.js?v=136" defer></script>
 <script src="app.js?v=140" defer></script>
-<link rel="stylesheet" href="broker-flow.css?v=1">
-<script src="broker-flow.js?v=1" defer></script>
+<link rel="stylesheet" href="listener-scene.css?v=2">
+<link rel="stylesheet" href="sandbox-scroll.css?v=2">
+<script src="listener-scene.js?v=2" defer></script>
+<script src="sandbox-scroll.js?v=1" defer></script>
+<script src="scroll-story.js?v=1" defer></script>
 <script src="paper-orbit.js?v=136" defer></script>
 <script src="paper-sheets.js?v=136" defer></script>
 <script src="paper-blackhole.js?v=136" defer></script>
@@ -63,59 +66,74 @@
 <section class="chapter portfolio-data" id="data" data-title="데이터 수집·정제" aria-labelledby="portfolio-data-title">
   <div class="portfolio-data-inner">
     <h2 id="portfolio-data-title">시장 데이터 수집·정제</h2>
-    <p class="portfolio-data-lead">거래소와 데이터 제공처마다 가격과 거래량을 보내는 시각이 다릅니다. 같은 시점의 자산을 비교할 수 있도록 공통 시간축으로 정렬합니다.</p>
-
-    <figure id="listener-broker" class="broker-diagram" aria-labelledby="listener-broker-title">
-      <figcaption>
-        <h3 id="listener-broker-title">Listener · 데이터 요청과 수집</h3>
-        <p>Client가 벤더를 지정해 Redis Streams에 요청을 남깁니다. 해당 플랫폼의 Broker가 벤더에서 데이터를 수집하고, Client는 스트림에서 원본과 완료 상태를 읽습니다.</p>
-      </figcaption>
-      <div class="broker-map">
-        <svg class="broker-lines" aria-hidden="true"></svg>
-        <div class="broker-core">
-          <div><strong>Client</strong><small>Listener Client</small></div>
-          <div><strong>Redis Streams</strong><small>요청 · 이벤트</small></div>
-          <div><strong>Broker</strong><small>벤더별 어댑터</small></div>
-        </div>
-        <ul class="broker-peers">
-          <li><strong>FRED</strong><small>경제 지표</small></li>
-          <li><strong>EODHD</strong><small>시장 시세</small></li>
-          <li><strong>Norgate</strong><small>주식 데이터</small></li>
-          <li><strong>Binance</strong><small>암호화폐 시세</small></li>
-        </ul>
+    <div id="data-pipeline">
+<section class="listener-story" id="listener-broker" data-scroll-story data-example="1" data-steps="4" aria-labelledby="listener-broker-title">
+      <div class="listener-pin">
+        <figure class="listener-panel">
+          <figcaption class="listener-heading">
+            <h3 id="listener-broker-title">Listener · 데이터가 오는 길</h3>
+            <ol class="listener-captions">
+              <li>Client가 EODHD 시세를 요청합니다.</li>
+              <li>Broker가 Redis Streams에서 요청을 읽습니다.</li>
+              <li>Broker가 EODHD 어댑터로 시세를 조회합니다.</li>
+              <li>Client가 스트림에서 원본 데이터와 완료 상태를 읽습니다.</li>
+            </ol>
+          </figcaption>
+          <div class="listener-board">
+            <svg class="listener-links" aria-hidden="true"></svg>
+            <div class="listener-node listener-client">
+              <svg class="listener-icon" viewBox="0 0 72 62" aria-hidden="true">
+                <path d="M9 9h53v34H9z" fill="#284052" stroke="#243d4f" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M14 14h43v24H14z" fill="#b4dbee"/>
+                <path d="m20 28 6-6 5 5-5 5m10 0h10" fill="none" stroke="#346081" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 43h56l5 8q1 3-3 3H5q-4 0-2-3z" fill="#89a9bd" stroke="#243d4f" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M25 49h21" stroke="#e6f2f9" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <strong>Client</strong>
+            </div>
+            <div class="listener-node listener-redis">
+              <svg class="listener-icon" viewBox="0 0 72 62" aria-hidden="true">
+                <path d="m8 38 28 12 28-12v8L36 58 8 46z" fill="#ac5847" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m8 25 28 12 28-12v10L36 47 8 35z" fill="#ce6e5b" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m8 13 28 11 28-11v12L36 37 8 25z" fill="#dd826c" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M8 13 36 3l28 10-28 11z" fill="#f3ae92" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m28 13 7-3 7 3-7 3z" fill="#fff0d8"/>
+              </svg>
+              <strong>Redis Streams</strong>
+            </div>
+            <div class="listener-node listener-broker-node">
+              <svg class="listener-icon" viewBox="0 0 72 62" aria-hidden="true">
+                <path d="M14 14h44v40H14z" fill="#355a59" stroke="#233c3b" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M18 19h36v11H18zm0 15h36v11H18z" fill="#91c6b5"/>
+                <path d="M23 24h2m5 0h2m12 0h5m-26 15h2m5 0h2m12 0h5" stroke="#254344" stroke-width="2" stroke-linecap="round"/>
+                <path d="M22 54v3m28-3v3M29 14V7h14v7" fill="none" stroke="#233c3b" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M34 7V2m4 5V2" stroke="#d39251" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <strong>Broker</strong>
+            </div>
+            <ul class="listener-vendors" aria-label="연결된 데이터 벤더">
+              <li><span class="listener-vendor-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 12 16 5l11 7z" fill="#729ba9" stroke="#34556b" stroke-linejoin="round"/><path d="M7 14v10m6-10v10m6-10v10m6-10v10M4 26h24M3 29h26" fill="none" stroke="#96bdc5" stroke-width="2.5" stroke-linecap="round"/></svg></span><strong>FRED</strong></li>
+              <li><span class="listener-vendor-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="17" rx="2" fill="#aed0df" stroke="#315979" stroke-width="1.7"/><path d="m8 18 5-5 4 2 6-6m-7 13v4m-6 0h12" fill="none" stroke="#315979" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>EODHD</strong></li>
+              <li><span class="listener-vendor-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 6h12l4 4v15H7V6z" fill="#eacb9b" stroke="#795637" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 6v5h4m-13 4h8m-8 4h8m-8 4h5" fill="none" stroke="#795637" stroke-width="1.5" stroke-linecap="round"/></svg></span><strong>Norgate</strong></li>
+              <li><span class="listener-vendor-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="4" fill="#f4d38c" stroke="#735422" stroke-width="1.6"/><path d="M10 11v10m6-12v10m6-6v10M8 16h4m2-4h4m2 6h4" stroke="#735422" stroke-width="1.6" stroke-linecap="round"/></svg></span><strong>Binance</strong></li>
+            </ul>
+          </div>
+          <p class="listener-key"><span>요청</span><span>수집 결과</span></p>
+        </figure>
       </div>
-      <p class="broker-legend"><span>→ 수집 요청</span><span>← 원본 데이터 · 완료 상태</span></p>
-    </figure>
-
-    <figure class="portfolio-data-scene" id="data-pipeline" data-motion-scene aria-labelledby="data-timeline-caption">
-      <figcaption id="data-timeline-caption">
-        <strong>흩어진 시세를 하나의 시간축으로</strong>
-        <span>Listener 수집 <span aria-hidden="true">→</span> Preprocessor 정렬</span>
-      </figcaption>
-      <div class="data-timeline" aria-hidden="true">
-        <div class="data-timeline-labels"><span>거래소 A</span><span>거래소 B</span><span>제공처 C</span></div>
-        <div class="data-timeline-values">
-          <div class="data-timeline-grid"></div>
-          <div class="data-timeline-row"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="data-timeline-row"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="data-timeline-row"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <span class="data-timeline-axis">시간</span>
-        <div class="data-timeline-ticks"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div>
-      </div>
-    </figure>
-
+    </section>
+    </div>
     <div class="portfolio-data-services">
       <article>
         <h3>Listener</h3>
-        <p>공급처별 어댑터로 가격과 거래량을 수집하고, 원본과 수집 상태를 스트림에 전달합니다.</p>
+        <p>벤더별 시세와 수집 상태를 스트림에 기록합니다.</p>
         <ul class="portfolio-data-tools" aria-label="수집 기술 스택">
           <li>Python</li><li>Client / Broker</li><li>Redis Streams</li>
         </ul>
       </article>
       <article>
         <h3>Preprocessor</h3>
-        <p>종목과 시각을 맞추고 수익률과 거래량 패널을 만듭니다. 연구와 전략 실행이 이 데이터를 읽습니다.</p>
+        <p>종목과 시각을 맞춰 수익률·거래량 패널을 만듭니다.</p>
         <ul class="portfolio-data-tools" aria-label="정제·저장 기술 스택">
           <li>pandas</li><li>PyArrow</li><li>Parquet</li><li>LZ4</li>
         </ul>
@@ -127,7 +145,6 @@
   <div class="system-intro">
     <h2 id="research-title">연구·검증</h2>
     <p class="research-lead">같은 가설을 격리된 환경에서 비교합니다.</p>
-    <p>논문에서 아이디어를 찾고 가설과 판정 기준을 먼저 기록합니다. Kepler는 연구용 데이터만 샌드박스에 제공하고, 평가 환경에서 고정된 코드를 검증합니다.</p>
   </div>
   <article id="research-case" class="research-case" aria-label="샌드박스 연구 과정">
     <div id="research-flow">
@@ -153,37 +170,48 @@
       </div>
     </div>
     <div class="sandbox-story">
-      <section class="sandbox-step" aria-labelledby="sandbox-isolation-title">
-        <div class="sandbox-step-intro">
-          <h3 id="sandbox-isolation-title">연구 데이터와 평가 데이터를 분리합니다.</h3>
-          <p>Kepler가 연구 구간의 스냅샷을 고정합니다. 에이전트는 격리된 Kubernetes Job에서 이 데이터로 전략을 작성합니다.</p>
-        </div>
-        <ol class="sandbox-steps" data-motion-scene>
-          <li class="sandbox-job">
-            <span class="sandbox-job-kind">연구 Job</span>
-            <strong>연구 구간 (IS)</strong>
-            <div class="sandbox-mount"><span aria-hidden="true">↓</span> IS 마운트 <small>읽기 전용</small></div>
-            <p>에이전트는 이 데이터로 가설을 구현하고 비교합니다. 연구 네트워크는 허용된 게이트만 사용합니다.</p>
-          </li>
-          <li class="sandbox-freeze">
-            <span class="sandbox-job-kind">연구 종료</span>
-            <strong>코드 버전 고정</strong>
-            <div class="sandbox-mount"><span aria-hidden="true">◇</span> 검증할 Git 커밋</div>
-            <p>연구 Job이 끝나면 Git 커밋을 고정해 독립 평가기로 넘깁니다.</p>
-          </li>
-          <li class="sandbox-job">
-            <span class="sandbox-job-kind">독립 평가 Job</span>
-            <strong>별도 평가 구간 (OOS)</strong>
-            <div class="sandbox-mount"><span aria-hidden="true">↓</span> OOS 마운트 <small>읽기 전용</small></div>
-            <p>별도 평가 Job이 OOS 데이터를 연결해 고정된 코드를 실행합니다. 평가 Job의 외부 통신은 차단합니다.</p>
-          </li>
-        </ol>
-        <div class="sandbox-boundaries" data-motion-scene>
-          <p><strong>커널 격리 · gVisor</strong> 사용자 공간 커널이 시스템 호출을 중개해 에이전트 코드와 호스트 커널을 격리합니다.<span class="isolation-route" aria-hidden="true"><b>에이전트</b><i></i><b>gVisor 중개</b></span></p>
-          <p><strong>네트워크 격리 · NetworkPolicy</strong> 연구 Job은 허용된 게이트로 통신합니다. 평가 Job은 외부 연결을 차단한 채 실행됩니다.<span class="isolation-route isolation-block" aria-hidden="true"><b>평가 Job</b><i></i><b>외부 연결 차단</b></span></p>
+<section class="sandbox-scroll" aria-labelledby="sandbox-isolation-title" data-scroll-story data-steps="5">
+        <div class="sandbox-scroll-pin">
+          <h3 id="sandbox-isolation-title">샌드박스 연구에서 독립 평가까지</h3>
+          <div class="sandbox-scroll-visual" aria-hidden="true">
+            <div class="sandbox-scroll-data">
+              <span class="sandbox-scroll-token sandbox-scroll-full"><b>전체 데이터</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 L6 24 L11 28 L18 19 L24 21 L30 13 L36 16 L44 14 L49 23 L56 21 L61 25 L68 18 L72 21 L79 13 L85 15 L91 9 L100 12"/></svg><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 L8 16 L14 10 L21 15 L28 12 L34 22 L40 20 L45 25 L52 19 L60 20 L65 11 L71 13 L77 8 L85 11 L91 6 L100 8"/></svg></span></span>
+              <span class="sandbox-scroll-token sandbox-scroll-is"><b>IS</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 L6 24 L11 28 L18 19 L24 21 L30 13 L36 16 L44 14 L49 23 L56 21 L61 25 L68 18 L72 21 L79 13 L85 15 L91 9 L100 12"/></svg></span></span>
+              <span class="sandbox-scroll-cut"></span>
+              <span class="sandbox-scroll-token sandbox-scroll-oos"><b>OOS</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 L8 16 L14 10 L21 15 L28 12 L34 22 L40 20 L45 25 L52 19 L60 20 L65 11 L71 13 L77 8 L85 11 L91 6 L100 8"/></svg></span></span>
+            </div>
+            <div class="sandbox-scroll-controller">
+              <span class="sandbox-scroll-chip"><i></i><i></i><i></i></span>Kepler
+            </div>
+            <div class="sandbox-scroll-request"><span>분석 요청</span></div>
+            <div class="sandbox-scroll-cage">
+              <span class="sandbox-scroll-cage-title">연구 샌드박스 <span>· gVisor</span></span>
+              <span class="sandbox-scroll-padlock"></span>
+              <span class="sandbox-scroll-mount">읽기 전용</span>
+              <div class="sandbox-scroll-agent">
+                <svg class="sandbox-agent-icon" viewBox="0 0 54 44" aria-hidden="true">
+                  <path d="M27 9V4" stroke="#c4d6aa" stroke-width="2"/><circle cx="27" cy="3" r="2.5" fill="#e6c98e"/>
+                  <rect x="5" y="11" width="44" height="27" rx="8" fill="#354d46" stroke="#a2c3af" stroke-width="2"/>
+                  <rect x="10" y="16" width="34" height="16" rx="5" fill="#111f24"/>
+                  <path d="M17 22v4m17-4v4" stroke="#b0dec6" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+                <span>연구 에이전트</span>
+                <span class="sandbox-scroll-scan"></span>
+              </div>
+              <span class="sandbox-scroll-network">네트워크 제한</span>
+            </div>
+            <div class="sandbox-scroll-eval"><span>독립 평가 Job</span><span class="sandbox-scroll-commit">고정 커밋</span></div>
+          </div>
+          <ol class="sandbox-scroll-steps">
+            <li><strong>데이터를 IS와 OOS로 자릅니다.</strong><span>연구 구간과 별도 평가 구간</span></li>
+            <li><strong>IS만 샌드박스 안에 넣습니다.</strong><span>Kubernetes Job에 읽기 전용으로 마운트</span></li>
+            <li><strong>샌드박스의 접근 범위를 제한합니다.</strong><span>gVisor 커널 격리 · 연구 통신은 허용된 게이트웨이만</span></li>
+            <li><strong>Kepler가 에이전트에게 분석을 요청합니다.</strong><span>샌드박스 안의 IS 데이터로 연구</span></li>
+            <li><strong>고정한 Git 커밋을 OOS로 검증합니다.</strong><span>독립 평가 Job에 OOS 마운트 · 외부 통신 차단</span></li>
+          </ol>
+          <div class="sandbox-scroll-progress" aria-hidden="true"><i></i></div>
         </div>
       </section>
-
       <section class="sandbox-step" aria-labelledby="sandbox-comparison-title">
         <div class="sandbox-step-intro">
           <h3 id="sandbox-comparison-title">A와 B 사이에서 한 가지 조건을 바꿉니다.</h3>
@@ -220,7 +248,7 @@
           </article>
           <article class="sandbox-comparison sandbox-comparison-example" data-motion-scene>
             <h4>실험 설계 예시 · 연구 모델 A/B</h4>
-            <p>두 샌드박스의 데이터와 도구, 네트워크 권한을 동일하게 맞춥니다. 같은 과제에서 연구 모델만 바꿔 구현 결과의 차이를 살펴보는 예시입니다.</p>
+            <p>같은 과제를 주고 전략을 작성하는 모델만 바꿉니다.</p>
             <div class="sandbox-compare-flow">
               <div class="sandbox-fixed">
                 <span>공통 조건</span>
@@ -245,7 +273,7 @@
                 <strong>비용 민감도 · 구간별 안정성</strong>
               </div>
             </div>
-            <p>두 모델이 작성한 전략을 같은 평가기에 넣어 비교합니다.</p>
+            <p>두 구현을 동일한 평가기로 측정합니다.</p>
           </article>
         </div>
       </section>
@@ -288,37 +316,63 @@
     <p class="mix-footnote">운용 방향을 설명하는 개념도 · 실제 수익률·운용 성과가 아니며 수익을 보장하지 않습니다.</p>
   </div></div>
   <dialog id="mix-chart-dialog" aria-labelledby="mix-chart-dialog-title"><div class="map-dialog-head"><h3 id="mix-chart-dialog-title">전략 결합 예시 그래프</h3><button type="button" class="mix-close">닫기 ×</button></div><div class="mix-zoom-surface"></div><p>전략의 움직임을 단순화한 개념도입니다. 실제 성과가 아닙니다. 모바일에서는 좌우로 움직여 볼 수 있습니다.</p></dialog>
-  <article class="order-flow" aria-labelledby="order-title">
-    <h3 id="order-title">목표 비중이 주문과 체결로 이어집니다.</h3>
-    <ol data-motion-scene>
-      <li><span>Thinker</span><h4>목표 비중</h4><p>현재 보유량과 목표 비중을 비교해 조정할 주문 수량을 계산합니다.</p></li>
-      <li><span>Trader Client → Broker</span><h4>주문 요청</h4><p>Client가 주문 요청을 Redis Streams에 기록하면 Broker가 해당 증권사나 거래소의 API로 전달합니다.</p></li>
-      <li><span>Trader → Manager</span><h4>체결과 잔고</h4><p>주문 상태와 체결·잔고가 이벤트로 돌아옵니다. Manager가 계좌별 포지션과 자산을 집계합니다.</p></li>
-    </ol>
-    <figure id="trader-broker" class="broker-diagram" aria-labelledby="trader-broker-title">
-      <figcaption>
-        <h3 id="trader-broker-title">Trader · 주문 전달과 체결 수신</h3>
-        <p>Client가 주문 대상과 계좌를 지정하면 Broker가 요청을 읽고 해당 증권사나 거래소에 전달합니다. 주문 상태와 체결·잔고 이벤트는 Redis Streams를 통해 Client로 돌아옵니다.</p>
-      </figcaption>
-      <div class="broker-map">
-        <svg class="broker-lines" aria-hidden="true"></svg>
-        <div class="broker-core">
-          <div><strong>Client</strong><small>Trader Client</small></div>
-          <div><strong>Redis Streams</strong><small>요청 · 이벤트</small></div>
-          <div><strong>Broker</strong><small>주문처별 어댑터</small></div>
-        </div>
-        <ul class="broker-peers">
-          <li><strong>한국투자<wbr>증권</strong><small>증권사</small></li>
-          <li><strong>LS증권</strong><small>증권사</small></li>
-          <li><strong>Upbit</strong><small>거래소</small></li>
-          <li><strong>Binance</strong><small>거래소</small></li>
-        </ul>
+  <div class="order-flow" id="order-title">
+<section class="listener-story" id="trader-broker" data-scroll-story data-example="1" data-steps="4" aria-labelledby="trader-broker-title">
+      <div class="listener-pin">
+        <figure class="listener-panel">
+          <figcaption class="listener-heading">
+            <h3 id="trader-broker-title">Trader · 주문이 체결되는 길</h3>
+            <ol class="listener-captions">
+              <li>Client가 LS증권 주문을 요청합니다.</li>
+              <li>Broker가 Redis Streams에서 요청을 읽습니다.</li>
+              <li>Broker가 LS증권 어댑터로 주문을 전달합니다.</li>
+              <li>Client가 스트림에서 체결·잔고 이벤트를 읽습니다.</li>
+            </ol>
+          </figcaption>
+          <div class="listener-board">
+            <svg class="listener-links" aria-hidden="true"></svg>
+            <div class="listener-node listener-client">
+              <svg class="listener-icon" viewBox="0 0 72 62" aria-hidden="true">
+                <path d="M9 9h53v34H9z" fill="#284052" stroke="#243d4f" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M14 14h43v24H14z" fill="#b4dbee"/>
+                <path d="m20 28 6-6 5 5-5 5m10 0h10" fill="none" stroke="#346081" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 43h56l5 8q1 3-3 3H5q-4 0-2-3z" fill="#89a9bd" stroke="#243d4f" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M25 49h21" stroke="#e6f2f9" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <strong>Client</strong>
+            </div>
+            <div class="listener-node listener-redis">
+              <svg class="listener-icon" viewBox="0 0 72 62" aria-hidden="true">
+                <path d="m8 38 28 12 28-12v8L36 58 8 46z" fill="#ac5847" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m8 25 28 12 28-12v10L36 47 8 35z" fill="#ce6e5b" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m8 13 28 11 28-11v12L36 37 8 25z" fill="#dd826c" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M8 13 36 3l28 10-28 11z" fill="#f3ae92" stroke="#593d39" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m28 13 7-3 7 3-7 3z" fill="#fff0d8"/>
+              </svg>
+              <strong>Redis Streams</strong>
+            </div>
+            <div class="listener-node listener-broker-node">
+              <svg class="listener-icon" viewBox="0 0 72 62" aria-hidden="true">
+                <path d="M14 14h44v40H14z" fill="#355a59" stroke="#233c3b" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M18 19h36v11H18zm0 15h36v11H18z" fill="#91c6b5"/>
+                <path d="M23 24h2m5 0h2m12 0h5m-26 15h2m5 0h2m12 0h5" stroke="#254344" stroke-width="2" stroke-linecap="round"/>
+                <path d="M22 54v3m28-3v3M29 14V7h14v7" fill="none" stroke="#233c3b" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M34 7V2m4 5V2" stroke="#d39251" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <strong>Broker</strong>
+            </div>
+            <ul class="listener-vendors" aria-label="연결된 증권사와 거래소">
+              <li><span class="listener-vendor-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12 16 4l13 8z" fill="#bfdad9" stroke="#5b8394" stroke-linejoin="round"/><path d="M7 14v10m6-10v10m6-10v10m6-10v10M4 26h24M3 29h26" fill="none" stroke="#96bdc5" stroke-width="2.5" stroke-linecap="round"/></svg></span><strong>한국투자<wbr>증권</strong></li>
+              <li><span class="listener-vendor-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V4h15v24zm15-17h7v17h-7z" fill="#d5b991" stroke="#876c4c" stroke-width="1.2"/><path d="M8 8h3m3 0h3M8 12h3m3 0h3M8 16h3m3 0h3M22 15h3m-3 4h3M10 28v-6h5v6" fill="none" stroke="#66553f" stroke-width="1.7"/><path d="M3 29h26" stroke="#e4cda8" stroke-width="2"/></svg></span><strong>LS증권</strong></li>
+              <li><span class="listener-vendor-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="6" width="23" height="17" rx="3" fill="#a6c8e0" stroke="#315979" stroke-width="1.7"/><path d="m8 18 5-5 4 3 5-5m-6 12v4m-6 0h12" fill="none" stroke="#315979" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Upbit</strong></li>
+              <li><span class="listener-vendor-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="6" width="23" height="18" rx="3" fill="#e9c787" stroke="#735422" stroke-width="1.7"/><path d="M10 11v9m6-11v8m6-2v6M8 15h4m2-3h4m2 6h4m-12 9h8" stroke="#735422" stroke-width="1.5" stroke-linecap="round"/></svg></span><strong>Binance</strong></li>
+            </ul>
+          </div>
+          <p class="listener-key"><span>요청</span><span>체결 · 잔고</span></p>
+        </figure>
       </div>
-      <p class="broker-legend"><span>→ 주문 요청</span><span>← 주문 상태 · 체결 · 잔고</span></p>
-    </figure>
-
-    <p class="order-stack">Python · 메타 얼로케이터 · Redis Streams · REST · WebSocket</p>
-  </article>
+    </section>
+  </div>
 </section>
 <section id="automation" class="chapter portfolio-operations" data-title="운영과 기술 스택" aria-labelledby="operations-title">
   <div class="operations-inner">
