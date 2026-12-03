@@ -11,20 +11,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css?v=140">
-<link rel="stylesheet" href="research-system.css?v=144">
+<link rel="stylesheet" href="research-system.css?v=145">
 <link rel="stylesheet" href="paper-blackhole.css?v=136">
 <link rel="stylesheet" href="paper-escape.css?v=136">
 <link rel="stylesheet" href="diversification.css?v=142">
 <link rel="stylesheet" href="portfolio-data.css?v=142">
-<link rel="stylesheet" href="portfolio-operations.css?v=143">
+<link rel="stylesheet" href="portfolio-operations.css?v=144">
 <script src="flower3d.js?v=136" defer></script>
 <script src="scroll-progress.js?v=1" defer></script>
 <script src="app.js?v=142" defer></script>
 <link rel="stylesheet" href="listener-scene.css?v=2">
-<link rel="stylesheet" href="sandbox-scroll.css?v=3">
-<link rel="stylesheet" href="scroll-guide.css?v=1">
+<link rel="stylesheet" href="sandbox-scroll.css?v=4">
+<link rel="stylesheet" href="scroll-guide.css?v=2">
 <script src="listener-scene.js?v=2" defer></script>
-<script src="sandbox-scroll.js?v=1" defer></script>
+<script src="sandbox-scroll.js?v=2" defer></script>
 <script src="paper-orbit.js?v=136" defer></script>
 <script src="paper-sheets.js?v=136" defer></script>
 <script src="paper-blackhole.js?v=136" defer></script>
@@ -71,7 +71,7 @@
           <li><a href="#data"><b>01</b><strong>데이터 수집·정제</strong><span>Listener · Preprocessor</span></a></li>
           <li><a href="#agents"><b>02</b><strong>연구·검증</strong><span>RAGFlow · Kepler 샌드박스</span></a></li>
           <li><a href="#diversification"><b>03</b><strong>전략·주문</strong><span>Thinker · Trader</span></a></li>
-          <li><a href="#automation"><b>04</b><strong>운영 확인</strong><span>Argo · Grafana · Manager</span></a></li>
+          <li><a href="#automation"><b>04</b><strong>운영 확인</strong><span>Orca Bots · OpenAI Dots</span></a></li>
         </ol>
       </article>
     </div>
@@ -190,7 +190,7 @@
       </div>
     </div>
     <div class="sandbox-story">
-<section class="sandbox-scroll" aria-labelledby="sandbox-isolation-title" data-scroll-story data-steps="5" data-scene="샌드박스 격리">
+<section class="sandbox-scroll" aria-labelledby="sandbox-isolation-title" data-scroll-story data-steps="6" data-scene="샌드박스 격리">
         <div class="sandbox-scroll-pin">
           <span class="story-meter" data-story-meter aria-hidden="true"></span>
           <h3 id="sandbox-isolation-title">샌드박스 연구에서 독립 평가까지</h3>
@@ -210,24 +210,45 @@
               <span class="sandbox-scroll-padlock"></span>
               <span class="sandbox-scroll-mount">읽기 전용</span>
               <div class="sandbox-scroll-agent">
-                <svg class="sandbox-agent-icon" viewBox="0 0 54 44" aria-hidden="true">
+                <svg class="sandbox-agent-icon" viewBox="0 0 54 44" aria-hidden="true"><g id="agent-face">
                   <path d="M27 9V4" stroke="#c4d6aa" stroke-width="2"/><circle cx="27" cy="3" r="2.5" fill="#e6c98e"/>
                   <rect x="5" y="11" width="44" height="27" rx="8" fill="#354d46" stroke="#a2c3af" stroke-width="2"/>
                   <rect x="10" y="16" width="34" height="16" rx="5" fill="#111f24"/>
                   <path d="M17 22v4m17-4v4" stroke="#b0dec6" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>
+                </g></svg>
                 <span>연구 에이전트</span>
                 <span class="sandbox-scroll-scan"></span>
               </div>
               <span class="sandbox-scroll-network">네트워크 제한</span>
+            </div>
+            <div class="sandbox-net">
+              <span class="sandbox-net-wall"></span>
+              <div class="sandbox-net-lane sandbox-net-git"><span class="sandbox-net-packet">git push</span><span class="sandbox-net-peer">Git 저장소</span></div>
+              <div class="sandbox-net-lane sandbox-net-llm"><span class="sandbox-net-packet">LLM 요청</span><span class="sandbox-net-peer">LLM API</span></div>
+              <div class="sandbox-net-lane sandbox-net-other"><span class="sandbox-net-packet">그 외 통신</span><span class="sandbox-net-stop">차단</span></div>
+            </div>
+            <div class="sandbox-omge">
+              <p class="omge-head"><b>omge</b><span>직접 만든 오픈소스 · 그래프 엔지니어링</span></p>
+              <div class="omge-chain">
+                <div class="omge-lead"><svg class="sandbox-agent-icon" viewBox="0 0 54 44"><use href="#agent-face"/></svg><span>연구 에이전트</span></div>
+                <i class="omge-edge"></i>
+                <div class="omge-node"><svg class="sandbox-agent-icon" viewBox="0 0 54 44"><use href="#agent-face"/></svg><b>계획</b><span class="omge-tools"><i></i><i></i><i class="is-blocked"></i></span></div>
+                <i class="omge-edge omge-gate"></i>
+                <div class="omge-node"><svg class="sandbox-agent-icon" viewBox="0 0 54 44"><use href="#agent-face"/></svg><b>구현</b><span class="omge-tools"><i></i><i></i><i></i></span></div>
+                <i class="omge-edge omge-gate"></i>
+                <div class="omge-node"><svg class="sandbox-agent-icon" viewBox="0 0 54 44"><use href="#agent-face"/></svg><b>리뷰</b><span class="omge-tools"><i></i><i class="is-blocked"></i><i class="is-blocked"></i></span></div>
+                <span class="omge-loop"><em>검사 실패 시 되돌아감</em></span>
+              </div>
+              <p class="omge-legend"><span class="omge-key-gate">검사 통과 후 다음 노드</span><span class="omge-key-tool">허용 도구</span><span class="omge-key-block">차단 도구</span></p>
             </div>
             <div class="sandbox-scroll-eval"><span>독립 평가 Job</span><span class="sandbox-scroll-commit">고정 커밋</span></div>
           </div>
           <ol class="sandbox-scroll-steps">
             <li><strong>데이터를 In Sample와 Out of Sample로 자릅니다.</strong><span>연구 구간과 별도 평가 구간</span></li>
             <li><strong>In Sample만 샌드박스 안에 넣습니다.</strong><span>Kubernetes Job에 읽기 전용으로 마운트</span></li>
-            <li><strong>샌드박스의 접근 범위를 제한합니다.</strong><span>gVisor 커널 격리 · 연구 통신은 허용된 게이트웨이만</span></li>
+            <li><strong>밖으로는 git push와 LLM 요청만 나갑니다.</strong><span>gVisor 커널 격리 · 허용된 게이트웨이만 통과, 그 외 통신은 차단</span></li>
             <li><strong>Kepler가 에이전트에게 분석을 요청합니다.</strong><span>샌드박스 안의 In Sample 데이터로 연구</span></li>
+            <li><strong>연구 에이전트는 서브에이전트에게 일을 나눕니다.</strong><span>omge 그래프가 순서 · 검사 · 허용 도구를 강제</span></li>
             <li><strong>고정한 Git 커밋을 Out of Sample로 검증합니다.</strong><span>독립 평가 Job에 Out of Sample 마운트 · 외부 통신 차단</span></li>
           </ol>
           <div class="sandbox-scroll-progress" aria-hidden="true"><i></i></div>
@@ -301,8 +322,10 @@
             <li class="evaluation-stage evaluation-log">
               <h4>결과 저장 <small>연구 원장</small></h4>
               <div class="evaluation-entry">
-                <svg viewBox="0 0 32 36" width="28" height="32" aria-hidden="true"><path d="M6 2h12l8 8v24H6zM18 2v9h8M11 18h10m-10 5h10m-10 5h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <dl><div><dt>정량 지표</dt><dd>백테스트 결과</dd></div><div><dt>심사 근거</dt><dd>LLM 판단 기록</dd></div></dl>
+                <dl>
+                  <div class="ledger-row"><dt><svg class="ledger-glyph" viewBox="0 0 20 16" aria-hidden="true"><path d="M3 14V9m4.7 5V4m4.6 10V7M17 14V2"/></svg>정량 지표</dt><dd>백테스트 결과</dd></div>
+                  <div class="ledger-row"><dt><svg class="ledger-glyph" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3h16M2 8h16M2 13h9"/></svg>심사 근거</dt><dd>LLM 판단 기록</dd></div>
+                </dl>
               </div>
             </li>
           </ol>
@@ -398,68 +421,41 @@
   <div class="stage-opener" data-stage="4" data-rise>
     <p class="stage-kicker"><b>04</b> / 04<span class="stage-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
     <h2 id="operations-title">운영 확인</h2>
-    <p class="stage-lead">Orca Bots와 OpenAI Dots로 작업하고, Manager에서 거래와 연구 결과를 확인합니다.</p>
+    <p class="stage-lead">Orca Bots와 OpenAI Dots가 24시간 리스크를 관리합니다.</p>
   </div>
   <div class="operations-inner">
-    <div class="operations-agents" id="agent-control" data-scene="에이전트" data-rise>
-      <h3>에이전트에게 일을 맡깁니다.</h3>
+    <div class="operations-agents" id="agent-control" data-scene="24시간 리스크 관리" data-rise>
+      <h3>코드를 확인하고, 위급한 순간에는 전화를 겁니다.</h3>
       <div class="operations-agent-lanes">
+        <div class="risk-watch" aria-hidden="true">
+          <div class="risk-dial"><span>24h</span></div>
+          <svg class="risk-signal" viewBox="0 0 200 40" preserveAspectRatio="none">
+            <line class="risk-limit" x1="0" y1="14" x2="200" y2="14"/>
+            <g class="risk-trace">
+              <path class="risk-calm" d="M0 26.3L6 26.1L12 27.6L18 23.9L24 22.8L30 23.7L36 25.7L42 28.2L48 24.9L54 24.6L60 21.3L66 26.2L72 25.5L78 28.5L84 23.4L90 23.8L96 22.5L102 26.5L108 27.1L114 26.1L120 24L126 22L132 25.4L138 25.7L144 28.5L150 23.5L156 24.3L162 21.7L168 27L174 26.2L180 27.4L186 23.2L192 23L198 24.1L204 26.4L210 27.9L216 24.4L222 24.1L228 21.7L234 26.7L240 25.8L246 28.1L252 22.7L258 23.8L264 22.8L270 27.2L276 26.9L282 25.7L288 23.3L294 22.3L300 25.8L305 21L309 7L312 3L316 11L320 24L325 29.5L331 22.6L336 27.6L342 26.1L348 27L354 22.5L360 23.3L366 24.5L372 26.9L378 27.5L384 24L390 23.7L396 22.1L406 26.1L412 27.6L418 23.9L424 22.8L430 23.7L436 25.7L442 28.2L448 24.9L454 24.6L460 21.3L466 26.2L472 25.5L478 28.5L484 23.4L490 23.8L496 22.5L502 26.5L508 27.1L514 26.1L520 24L526 22L532 25.4L538 25.7L544 28.5L550 23.5L556 24.3L562 21.7L568 27L574 26.2L580 27.4L586 23.2L592 23L598 24.1L604 26.4L610 27.9L616 24.4L622 24.1L628 21.7L634 26.7L640 25.8L646 28.1L652 22.7L658 23.8L664 22.8L670 27.2L676 26.9L682 25.7L688 23.3L694 22.3L700 25.8L705 21L709 7L712 3L716 11L720 24L725 29.5L731 22.6L736 27.6L742 26.1L748 27L754 22.5L760 23.3L766 24.5L772 26.9L778 27.5L784 24L790 23.7L796 22.1"/>
+              <path class="risk-spike" d="M300 25.8L305 21L309 7L312 3L316 11L320 24L325 29.5L331 22.6M700 25.8L705 21L709 7L712 3L716 11L720 24L725 29.5L731 22.6"/>
+            </g>
+          </svg>
+          <div class="risk-call">
+            <span class="risk-flag">위급</span>
+            <span class="risk-phone"><i></i><i></i><svg viewBox="0 0 24 24"><path d="M6.3 3.5h2.9l1.5 3.9-1.9 1.4c1 2.3 2.7 4 5 5l1.4-1.9 3.9 1.5v2.9c0 1-.8 1.8-1.8 1.8C10.6 18.1 4.5 12 4.5 5.3c0-1 .8-1.8 1.8-1.8z"/></svg></span>
+            <span class="risk-tool">Twilio</span>
+          </div>
+        </div>
         <div class="operations-agent-lane">
           <div class="operations-agent-tool">
             <span class="operations-agent-icon"><img src="assets/brands/orca.svg" width="24" height="24" alt=""></span>
-            <div><h4>Orca Bots</h4><p>개발 작업을 맡기고 Orca에서 코드 변경을 검토합니다.</p></div>
+            <div><h4>Orca Bots</h4><p>코드 변경을 확인합니다.</p></div>
           </div>
         </div>
         <div class="operations-agent-lane">
           <div class="operations-agent-tool">
             <span class="operations-agent-icon"><img src="assets/brands/openai-dots.png" width="24" height="24" alt=""></span>
-            <div><h4>OpenAI Dots</h4><p>반복 업무를 도구로 실행합니다.</p></div>
+            <div><h4>OpenAI Dots</h4><p>위급한 순간, Twilio로 전화를 겁니다.</p></div>
           </div>
         </div>
       </div>
     </div>
-    <section class="operations-story" id="automation-flow" aria-labelledby="operations-work-title" data-scroll-story data-steps="4" data-scene="예약·관측·알림">
-      <div class="operations-pin">
-        <span class="story-meter" data-story-meter aria-hidden="true"></span>
-        <h3 id="operations-work-title">예약 작업에서 운영 확인까지</h3>
-        <ol class="ops-progress" aria-hidden="true">
-          <li>예약 실행</li><li>지표·로그</li><li>알림</li><li>Manager</li>
-        </ol>
-        <div class="ops-frames">
-          <div class="ops-stage">
-            <h4>정해진 시간에 실행</h4>
-            <div class="ops-timer" aria-hidden="true"><i></i></div>
-            <span class="ops-tool">Argo Workflows</span>
-            <div class="ops-lanes">
-              <span>수집·정제</span><span>전략 실행</span>
-            </div>
-          </div>
-          <div class="ops-stage">
-            <h4>지표와 로그를 함께 조회</h4>
-            <div class="ops-telemetry">
-              <div><span class="ops-tool">Prometheus · 지표</span><div class="ops-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-              <div><span class="ops-tool">Loki · 로그</span><div class="ops-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
-            </div>
-            <span class="ops-tool ops-destination">Grafana</span>
-          </div>
-          <div class="ops-stage">
-            <h4>완료와 오류 알림</h4>
-            <div class="ops-alerts">
-              <div><span>Argo Events</span><span class="ops-arrow" aria-hidden="true"></span><strong>Slack · 작업 완료</strong></div>
-              <div><span>Alertmanager</span><span class="ops-arrow" aria-hidden="true"></span><strong>운영자 · 경보</strong></div>
-            </div>
-          </div>
-          <div class="ops-stage">
-            <h4>Manager</h4>
-            <dl class="ops-dashboard">
-              <div><dt>계좌</dt><dd>잔고와 포지션</dd><span class="ops-bars" aria-hidden="true"><i></i><i></i><i></i></span></div>
-              <div><dt>자산</dt><dd>계좌별 자산 추이</dd><svg viewBox="0 0 72 20" aria-hidden="true"><path d="M1 18 L12 15 L20 16 L30 8 L41 12 L52 5 L63 6 L71 1"/></svg></div>
-              <div><dt>연구</dt><dd>Kepler 진행과 평가 결과</dd><span class="ops-lines" aria-hidden="true"><i></i><i></i></span></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
     <details id="infrastructure-details" class="operations-stack" data-scene="기술 스택">
       <summary class="operations-stack-intro"><h3 id="operations-stack-title">COSMOS 기술 스택</h3><span class="operations-stack-toggle" aria-hidden="true"></span></summary>
       <dl class="operations-stack-list">
@@ -501,7 +497,7 @@
         </div>
         <div>
           <dt>관측·알림</dt>
-          <dd><p class="operations-tools">Prometheus · Grafana · Loki · Alertmanager · Argo Events · Slack</p><p>지표와 로그를 조회하고 워크플로 상태와 경보를 운영자에게 전달합니다.</p></dd>
+          <dd><p class="operations-tools">Prometheus · Grafana · Loki · Alertmanager · Argo Events · Slack · Twilio</p><p>지표와 로그를 조회하고 워크플로 상태와 경보를 운영자에게 전달하며, 위급한 경보는 전화로 알립니다.</p></dd>
         </div>
       </dl>
     </details>
@@ -515,7 +511,7 @@
       <li><a href="#data"><b>01</b><strong>데이터 수집·정제</strong><span>Listener · Preprocessor</span></a></li>
       <li><a href="#agents"><b>02</b><strong>연구·검증</strong><span>RAGFlow · Kepler 샌드박스</span></a></li>
       <li><a href="#diversification"><b>03</b><strong>전략·주문</strong><span>Thinker · Trader</span></a></li>
-      <li><a href="#automation"><b>04</b><strong>운영 확인</strong><span>Argo · Grafana · Manager</span></a></li>
+      <li><a href="#automation"><b>04</b><strong>운영 확인</strong><span>Orca Bots · OpenAI Dots</span></a></li>
     </ol>
     <p class="closing-thanks">끝까지 봐주셔서 감사합니다.</p>
     <a class="journey-link" href="#hello">처음으로 돌아가기 <span aria-hidden="true">↑</span></a>

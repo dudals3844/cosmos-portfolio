@@ -126,10 +126,14 @@
 
 .operations-agent-lanes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .operations-agent-lanes { grid-template-columns: minmax(0, 1fr); }
 }
 
 .operations-agent-lane h4 { margin-bottom: 0; }
+.operations-agent-lane { position: relative; }
 
 .operations-stack-intro {
   display: flex;
@@ -150,77 +154,106 @@
 .operations-stack[open] .operations-stack-toggle::after { rotate: 0deg; }
 .operations-stack[open] .operations-stack-list { margin-top: 1rem; }
 
-.operations-story { margin-top: clamp(3rem, 8vw, 6rem); }
-.operations-pin {
-  padding: clamp(.9rem, 4vw, 2.6rem);
-  border: 1px solid var(--operations-rule);
-  border-radius: 1rem;
-  background: radial-gradient(ellipse at 12% 24%, #192e28, transparent 72%), #0d151c;
+/* 24-hour risk watch: a day dial, a live signal, and the phone that rings when the signal spikes.
+   Without motion it rests on the moment of the call. */
+.risk-watch {
+  --risk-loop: 10s;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: clamp(.7rem, 2.5vw, 1.5rem);
+  padding: clamp(1.1rem, 3vw, 1.7rem) clamp(1.15rem, 4vw, 2rem);
+  border-bottom: 1px solid var(--operations-rule);
 }
-.operations-pin > h3 { margin: 0; font-size: clamp(1.3rem, 3.4vw, 2.25rem); line-height: 1.25; letter-spacing: -.04em; }
-.ops-progress { display: none; }
-.ops-frames { display: grid; gap: .65rem; margin-top: 1rem; }
-.ops-stage {
-  display: grid; justify-items: center; align-content: center; gap: .8rem;
-  min-width: 0; min-height: clamp(13.5rem, 42svh, 21rem); padding: .65rem;
-  border: 1px solid var(--operations-rule); border-radius: .65rem;
-  background: radial-gradient(circle, #b0d0b627 1px, transparent 1.4px) 0 0 / 18px 18px, #0c151b;
+.risk-dial {
+  position: relative;
+  display: grid;
+  flex: 0 0 clamp(3rem, 9vw, 4.1rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #8fab9b40;
+  border-radius: 50%;
+  background: #101a22;
+  color: #dcebd5;
+  font: 600 clamp(.68rem, 1.8vw, .86rem)/1 'DM Sans', sans-serif;
+  letter-spacing: .02em;
 }
-.ops-stage h4 { margin: 0; font-size: clamp(1rem, 3vw, 1.35rem); }
-.ops-tool, .ops-lanes span, .ops-alerts strong {
-  display: inline-block; padding: .34rem .65rem;
-  border: 1px solid #a3bc9c59; border-radius: .3rem;
-  color: var(--operations-accent); background: #192a29; font-size: clamp(.685rem, 2.2vw, .92rem);
+.risk-dial::before, .risk-dial::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
 }
-.ops-timer { width: 2.55rem; aspect-ratio: 1; position: relative; border: 2px solid #b8d6b7; border-radius: 50%; background: #1d302b; }
-.ops-timer i { position: absolute; left: 50%; top: 25%; width: 2px; height: 25%; background: #d9e9cc; transform-origin: bottom; rotate: calc(var(--ops-local, 1) * 260deg); }
-.ops-lanes { display: flex; gap: .45rem; padding-top: .8rem; background: linear-gradient(#91a69a, #91a69a) top center / 1px .8rem no-repeat; }
-.ops-lanes span { opacity: calc(.45 + .55 * clamp(0, (var(--ops-local, 1) - .45) * 3, 1)); transform: translateY(calc((1 - var(--ops-local, 1)) * -.25rem)); }
-.ops-telemetry, .ops-dashboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; width: min(100%, 35rem); }
-.ops-telemetry > div, .ops-dashboard > div { min-width: 0; padding: .55rem; border: 1px solid var(--operations-rule); border-radius: .4rem; background: #142122; }
-.ops-telemetry .ops-tool { padding: 0; border: 0; background: transparent; }
-.ops-bars { display: flex; align-items: end; gap: 5%; height: 1.8rem; margin-top: .35rem; }
-.ops-bars i { flex: 1; max-width: 1.1rem; height: 48%; background: #aed3a1; transform: scaleY(var(--ops-local, 1)); transform-origin: bottom; }
-.ops-bars i:nth-child(3n+2) { height: 72%; }
-.ops-bars i:nth-child(3n) { height: 94%; }
-.ops-lines { display: grid; gap: .3rem; padding-block: .5rem; }
-.ops-lines i { display: block; width: 83%; height: 2px; background: #81b9bb; transform: scaleX(var(--ops-local, 1)); transform-origin: left; }
-.ops-lines i:nth-child(2) { width: 62%; }
-.ops-destination { margin-top: .15rem; }
-.ops-alerts { display: grid; gap: .55rem; width: min(100%, 35rem); }
-.ops-alerts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(.7rem, .42fr) minmax(0, 1.6fr); align-items: center; gap: .4rem; font-size: clamp(.67rem, 2.2vw, .9rem); }
-.ops-arrow { height: 1px; background: #8fab9b; position: relative; }
-.ops-arrow::after { content: ""; position: absolute; inset-inline-start: calc(var(--ops-local, 1) * 100%); top: -2px; width: 5px; height: 5px; border-radius: 50%; background: #b9e7b2; }
-.ops-dashboard { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ops-dashboard dt { color: var(--operations-accent); font-weight: 600; }
-.ops-dashboard dd { margin-top: .25rem; font-size: clamp(.64rem, 2.4vw, .83rem); line-height: 1.3; word-break: keep-all; }
-.ops-dashboard svg { width: 100%; height: 1.8rem; margin-top: .35rem; }
-.ops-dashboard svg path { fill: none; stroke: #aad09f; stroke-width: 1.5; }
-.ops-dashboard svg { clip-path: inset(0 calc((1 - var(--ops-local, 1)) * 100%) 0 0); }
+/* One tick per hour. */
+.risk-dial::before { inset: 5px; background: repeating-conic-gradient(#9db8a370 0 1.4deg, transparent 1.4deg 15deg); }
+/* The hand, with the hours it has just covered trailing behind it. */
+.risk-dial::after { inset: -1px; background: conic-gradient(transparent 0 55%, #b9dcae70 94%, #eaf7df 100%); rotate: 100deg; }
+.risk-signal {
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(2.6rem, 7vw, 3.6rem);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 16%);
+  mask: linear-gradient(90deg, transparent, #000 16%);
+}
+.risk-signal :is(path, line) { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.risk-limit { stroke: #f0a89a70; stroke-width: 1; stroke-dasharray: 3 5; }
+.risk-calm { stroke: #a9d3b0; stroke-width: 1.6; }
+.risk-spike { stroke: #ff9d8f; stroke-width: 2.4; }
+/* Shown at rest: the spike has just entered from the right, where "now" is. */
+.risk-trace { transform: translateX(-150px); }
+.risk-call { position: relative; display: grid; flex: none; justify-items: center; gap: .35rem; color: #ffb4a6; }
+.risk-phone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(2.4rem, 7vw, 3rem);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 12%, #101a22);
+}
+.risk-phone svg { width: 54%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.risk-phone i { position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; opacity: 0; }
+.risk-tool { color: #d5e3da; font: 600 .7rem/1 'DM Sans', sans-serif; letter-spacing: .06em; }
+.risk-flag {
+  position: absolute;
+  top: -.2rem;
+  right: calc(100% + .5rem);
+  padding: .22rem .5rem;
+  border-radius: 99px;
+  background: #ff9d8f;
+  color: #2a1012;
+  font-size: .62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.operations-agent-lane::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.risk-watch + .operations-agent-lane::after { background: linear-gradient(#b9dcae1c, transparent 85%); }
+.risk-watch + .operations-agent-lane + .operations-agent-lane::after { background: linear-gradient(#ff9d8f24, transparent 85%); opacity: 1; }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-  html.js body:not(.motion-paused) .operations-story { height: 285svh; }
-  html.js body:not(.motion-paused) .operations-pin { position: sticky; top: clamp(4.5rem, 9svh, 6rem); }
-  html.js body:not(.motion-paused) .ops-progress {
-    position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: .2rem;
-    margin: .85rem 0 0; padding: .6rem 0 0; list-style: none;
-    border-top: 1px solid var(--operations-rule); font-size: clamp(.64rem, 2vw, .86rem); color: #a8b7b1;
-  }
-  html.js body:not(.motion-paused) .ops-progress::before {
-    content: ""; position: absolute; inset: -1px 0 auto; height: 2px;
-    background: #b0d5b1; transform: scaleX(var(--story-progress, 0)); transform-origin: left;
-  }
-  html.js body:not(.motion-paused) .ops-stage { grid-area: 1 / 1; visibility: hidden; }
-  html.js body:not(.motion-paused) .operations-story { --ops-local: clamp(0, calc(var(--story-progress, 0) * 4 - var(--ops-index, 0)), 1); }
-  html.js body:not(.motion-paused) .operations-story[data-step="1"] { --ops-index: 1; }
-  html.js body:not(.motion-paused) .operations-story[data-step="2"] { --ops-index: 2; }
-  html.js body:not(.motion-paused) .operations-story[data-step="3"] { --ops-index: 3; }
-  html.js body:not(.motion-paused) .operations-story:is([data-step="0"], :not([data-step])) .ops-stage:nth-child(1),
-  html.js body:not(.motion-paused) .operations-story[data-step="1"] .ops-stage:nth-child(2),
-  html.js body:not(.motion-paused) .operations-story[data-step="2"] .ops-stage:nth-child(3),
-  html.js body:not(.motion-paused) .operations-story[data-step="3"] .ops-stage:nth-child(4) { visibility: visible; }
-  .operations-story[data-step="0"] .ops-progress li:nth-child(1),
-  .operations-story[data-step="1"] .ops-progress li:nth-child(2),
-  .operations-story[data-step="2"] .ops-progress li:nth-child(3),
-  .operations-story[data-step="3"] .ops-progress li:nth-child(4) { color: #d2efc7; }
+/* One loop is one watch: the signal stays calm while the code is checked, then spikes at 24% and the call goes out. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js body:not(.motion-paused) .risk-dial::after { animation: risk-turn var(--risk-loop) linear infinite; }
+  html.js body:not(.motion-paused) .risk-trace { animation: risk-scroll var(--risk-loop) linear infinite; }
+  html.js body:not(.motion-paused) .risk-call { animation: risk-alarm var(--risk-loop) linear infinite; }
+  html.js body:not(.motion-paused) .risk-flag { animation: risk-flag var(--risk-loop) linear infinite; }
+  html.js body:not(.motion-paused) .risk-phone svg { animation: risk-shake var(--risk-loop) linear infinite; }
+  html.js body:not(.motion-paused) .risk-phone i { animation: risk-ring 1.3s ease-out infinite, risk-ringing var(--risk-loop) step-end infinite; }
+  html.js body:not(.motion-paused) .risk-phone i + i { animation-delay: .65s, 0s; }
+  html.js body:not(.motion-paused) .risk-watch + .operations-agent-lane::after { animation: risk-checking var(--risk-loop) linear infinite; }
+  html.js body:not(.motion-paused) .risk-watch + .operations-agent-lane + .operations-agent-lane::after { animation: risk-calling var(--risk-loop) linear infinite; }
 }
+@keyframes risk-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes risk-scroll { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+@keyframes risk-alarm { 0%, 25%, 68%, 100% { color: #9db8a3; } 29%, 62% { color: #ffb4a6; } }
+@keyframes risk-flag { 0%, 25%, 66%, 100% { opacity: 0; transform: translateY(.35rem) scale(.9); } 29%, 61% { opacity: 1; transform: none; } }
+@keyframes risk-shake {
+  0%, 28%, 37%, 45%, 54%, 100% { rotate: 0deg; }
+  29.5%, 32.5%, 35.5%, 46.5%, 49.5%, 52.5% { rotate: -14deg; }
+  31%, 34%, 48%, 51% { rotate: 13deg; }
+}
+@keyframes risk-ring { from { opacity: .75; scale: 1; } to { opacity: 0; scale: 2.1; } }
+@keyframes risk-ringing { 0%, 63% { visibility: hidden; } 28% { visibility: visible; } }
+@keyframes risk-checking { 0%, 24%, 100% { opacity: 0; } 5%, 19% { opacity: 1; } }
+@keyframes risk-calling { 0%, 25%, 68%, 100% { opacity: 0; } 30%, 62% { opacity: 1; } }

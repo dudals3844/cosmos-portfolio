@@ -648,21 +648,67 @@ body.motion-paused .decision-hub rect{animation:none}
   border-right:1px solid #9bd4b8;
   transform:translate(-1px,-2px) rotate(45deg);
 }
+/* The ledger entry: each row is written in and checked off, then the record settles onto the ones before it.
+   --w is how much of a row is written, --sealed how far the record has settled; both rest at 1. */
 .evaluation-entry {
-  display:flex;
-  gap:.5rem;
-  align-items:center;
-  background:#182b30;
+  margin-bottom:.9rem;
+  padding:.15rem .9rem;
   border-left:2px solid #8ac2aa;
-  border-radius:0 5px 5px 0;
-  padding:.45rem .6rem;
+  border-radius:0 7px 7px 0;
+  /* A glint crosses the record as it is sealed. */
+  background:linear-gradient(105deg,transparent 42%,#c8f0dc24 50%,transparent 58%) calc(-90% + 280% * var(--sealed,1)) 0 / 60% 100% no-repeat,#182b30;
+  box-shadow:
+    0 calc(.42rem * var(--sealed,1)) 0 -.28rem #1c3237,
+    0 calc(.82rem * var(--sealed,1)) 0 -.6rem #16282d,
+    0 0 calc(26px * var(--sealed,1)) #8ad0b030,
+    inset 0 0 0 1px rgb(138 194 170 / calc(.34 * var(--sealed,1)));
   color:#b4d7c5;
 }
-.evaluation-entry svg { flex:none; }
-.evaluation-entry dl { display:grid; gap:.24rem; width:100%; margin:0; }
-.evaluation-entry dl div { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:.6rem; font-size:clamp(.66rem,1.45vw,.78rem); }
-.evaluation-entry dt { font-weight:550; }
-.evaluation-entry dd { margin:0; color:#adbfbe; word-break:keep-all; }
+.evaluation-entry dl { margin:0; }
+.ledger-row {
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  padding:.52rem 0;
+  font-size:clamp(.68rem,1.45vw,.8rem);
+  /* The pen: a band of light that crosses the row while it is written. */
+  background:linear-gradient(90deg,transparent,#9fe0c03d 60%,#dffcf0a8 96%,transparent) calc(-40% + 180% * var(--w,1)) 0 / 28% 100% no-repeat;
+}
+.ledger-row + .ledger-row { border-top:1px solid #78958a2f; }
+.ledger-row dt {
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  min-width:6.4em;
+  color:#d7eddf;
+  font-weight:600;
+  /* Both reveals keep just behind the pen. */
+  clip-path:inset(0 calc(100% * (1 - clamp(0,calc(var(--w,1) * 8 - 1.5),1))) 0 0);
+}
+.ledger-row dd {
+  --shown:clamp(0,calc(var(--w,1) * 1.53 - .35),1);
+  display:flex;
+  flex:1;
+  align-items:center;
+  gap:.6rem;
+  margin:0;
+  color:#adbfbe;
+  word-break:keep-all;
+  clip-path:inset(-.4rem calc(100% * (1 - var(--shown)) - .4rem * var(--shown)) -.4rem 0);
+}
+.ledger-glyph { flex:none; width:1.25rem; height:1rem; fill:none; stroke:#9fe0c0; stroke-width:1.7; stroke-linecap:round; }
+.ledger-row dd::after {
+  --done:clamp(0,calc(var(--w,1) * 5 - 4),1);
+  content:"";
+  flex:none;
+  width:1.15rem;
+  aspect-ratio:1;
+  margin-left:auto;
+  border-radius:50%;
+  background:#9fe0c0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23122126' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  scale:var(--done);
+  box-shadow:0 0 0 calc(1.6rem * var(--done) * (1 - var(--done))) #9fe0c026;
+}
 @media (max-width:650px) {
   .evaluation-stage { grid-template-columns:minmax(0,1fr); padding:.6rem 0; gap:.5rem; }
   .evaluation-stage h4 small { display:inline; margin:0 0 0 .45rem; }
@@ -684,7 +730,7 @@ body.motion-paused .decision-hub rect{animation:none}
     --verdict:clamp(0,calc(5 * var(--story-progress,0) - 3.75),1);
     --measure:clamp(0,calc(4.5 * var(--story-progress,0)),1);
     --review:clamp(0,calc(4.5 * var(--story-progress,0) - 1.2),1);
-    --record:clamp(0,calc(4.5 * var(--story-progress,0) - 2.8),1);
+    --record:clamp(0,calc(3.5 * var(--story-progress,0) - 2.2),1);
   }
   html.js body:not(.motion-paused) .experiment-story .sandbox-rail-split i { opacity:var(--branch); offset-distance:calc(100% * var(--branch)); }
   html.js body:not(.motion-paused) .experiment-story .sandbox-rail-join i { opacity:var(--merge); offset-distance:calc(100% - 100% * var(--merge)); }
@@ -718,9 +764,14 @@ body.motion-paused .decision-hub rect{animation:none}
     transform:translate(-50%,-50%);
   }
   html.js body:not(.motion-paused) .evaluation-story .evaluation-entry {
-    opacity:calc(.56 + .44 * var(--record));
-    transform:translateX(calc(7px * (1 - var(--record))));
+    --in:clamp(0,calc(var(--record) * 4),1);
+    --sealed:clamp(0,calc(var(--record) * 4 - 3),1);
+    opacity:calc(.3 + .7 * var(--in));
+    transform:perspective(46rem) rotateX(calc(-24deg * (1 - var(--in)))) translateY(calc(.9rem * (1 - var(--in))));
+    transform-origin:50% 100%;
   }
+  html.js body:not(.motion-paused) .evaluation-story .ledger-row { --w:clamp(0,calc(var(--record) * 3.2 - .7),1); }
+  html.js body:not(.motion-paused) .evaluation-story .ledger-row + .ledger-row { --w:clamp(0,calc(var(--record) * 3.2 - 1.5),1); }
   .evaluation-story[data-step="0"] .evaluation-stage:nth-child(1)::before,
   .evaluation-story[data-step="1"] .evaluation-stage:nth-child(2)::before,
   .evaluation-story[data-step="2"] .evaluation-stage:nth-child(3)::before {

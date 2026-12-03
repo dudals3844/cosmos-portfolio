@@ -316,11 +316,12 @@ html.js body:not(.motion-paused) .cosmos-story .stage-map li::after { scale: var
 
 /* Pinned scenes: a step counter, the pin centred in the free height, and steps that hand over instead of cutting. */
 .story-meter { display: none; }
-.listener-captions li:nth-child(1), .sandbox-scroll-steps li:nth-child(1), .ops-stage:nth-child(1) { --i: 0; }
-.listener-captions li:nth-child(2), .sandbox-scroll-steps li:nth-child(2), .ops-stage:nth-child(2) { --i: 1; }
-.listener-captions li:nth-child(3), .sandbox-scroll-steps li:nth-child(3), .ops-stage:nth-child(3) { --i: 2; }
-.listener-captions li:nth-child(4), .sandbox-scroll-steps li:nth-child(4), .ops-stage:nth-child(4) { --i: 3; }
+.listener-captions li:nth-child(1), .sandbox-scroll-steps li:nth-child(1) { --i: 0; }
+.listener-captions li:nth-child(2), .sandbox-scroll-steps li:nth-child(2) { --i: 1; }
+.listener-captions li:nth-child(3), .sandbox-scroll-steps li:nth-child(3) { --i: 2; }
+.listener-captions li:nth-child(4), .sandbox-scroll-steps li:nth-child(4) { --i: 3; }
 .sandbox-scroll-steps li:nth-child(5) { --i: 4; }
+.sandbox-scroll-steps li:nth-child(6) { --i: 5; }
 @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
   html.js body:not(.motion-paused) .story-meter {
     display: block;
@@ -334,7 +335,7 @@ html.js body:not(.motion-paused) .cosmos-story .stage-map li::after { scale: var
     color: #a9bfab;
     font-variant-numeric: tabular-nums;
   }
-  html.js body:not(.motion-paused) :is(.listener-pin, .research-motion-pin, .operations-pin),
+  html.js body:not(.motion-paused) :is(.listener-pin, .research-motion-pin),
   html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-pin {
     top: max(5.5rem, calc((100svh - var(--pin-height, 100svh)) / 2 + 1rem));
   }
@@ -354,13 +355,6 @@ html.js body:not(.motion-paused) .cosmos-story .stage-map li::after { scale: var
     --d: clamp(-1, calc(var(--i) - var(--story-step, 0)), 1);
     transform: translateY(calc(var(--d) * .8rem));
     transition: opacity .35s ease, transform .5s var(--guide-ease);
-  }
-  html.js body:not(.motion-paused) .ops-stage {
-    --d: clamp(-1, calc(var(--i) - var(--story-step, 0)), 1);
-    visibility: visible;
-    opacity: calc(1 - var(--d) * var(--d));
-    transform: translateX(calc(var(--d) * 2.4rem)) scale(calc(1 - var(--d) * var(--d) * .03));
-    transition: opacity .4s ease, transform .6s var(--guide-ease);
   }
   html.js body:not(.motion-paused) .paper-beats > div:not([hidden]) { animation: beat-in .55s var(--guide-ease) both; }
 }

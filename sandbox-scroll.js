@@ -3,23 +3,30 @@
   const scene = document.querySelector('.sandbox-scroll');
   if (!scene) return;
 
-  // Progress ranges align with each of the five captions.
+  // name: [caption, from, to] — the share of that caption's scroll the phase plays over,
+  // so a phase cannot drift under another caption when the number of steps changes.
   const phases = {
-    cut: [.04, .17],
-    cage: [.15, .21],
-    mount: [.21, .37],
-    lock: [.40, .50],
-    prompt: [.55, .60],
-    request: [.60, .69],
-    analysis: [.69, .79],
-    verify: [.80, .85],
-    eval: [.85, .98],
+    cut: [0, .15, .8],
+    cage: [0, .8, 1],
+    mount: [1, .05, .85],
+    lock: [2, 0, .2],
+    net: [2, .14, .94],
+    prompt: [3, 0, .2],
+    request: [3, .2, .6],
+    analysis: [3, .6, .98],
+    omge: [4, 0, .16],
+    graph: [4, .12, .94],
+    leave: [5, 0, .14],
+    verify: [5, .1, .3],
+    eval: [5, .3, .95],
   };
+  const captions = Number(scene.dataset.steps);
 
   scene.addEventListener('storyprogress', ({ detail: { progress } }) => {
-    for (const [name, [start, end]] of Object.entries(phases)) {
-      const phase = Math.max(0, Math.min(1, (progress - start) / (end - start)));
-      scene.style.setProperty(`--${name}`, phase);
+    const at = progress * captions;
+    for (const [name, [caption, from, to]] of Object.entries(phases)) {
+      const phase = Math.max(0, Math.min(1, (at - caption - from) / (to - from)));
+      scene.style.setProperty(`--${name}`, phase.toFixed(4));
     }
   });
 })();
