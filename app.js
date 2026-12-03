@@ -195,35 +195,20 @@
     stars = Array.from({ length: Math.min(650, Math.floor(width * height / 2000)) }, () => ({ x: random() * width, y: random() * height, r: .25 + random() ** 3 * 1.5, alpha: .15 + random() * .6, phase: random() * 7 }));
     buildNameGalaxy(); sampleText(); updateScroll(); render(performance.now());
   }
-  function updateCareerFocus() {
-    if (!careerEntries.length) return;
-    const focusY = innerHeight * .47;
-    const distances = careerEntries.map(entry => {
-      const box = entry.getBoundingClientRect();
-      return Math.abs(box.top + Math.min(160, box.height * .3) - focusY);
-    });
-    const nearest = distances.indexOf(Math.min(...distances));
-    const weights = distances.map(distance => {
-      const v = Math.max(0, 1 - distance / Math.max(180, Math.min(innerHeight * .5, careerEntries[0].offsetHeight * 1.8)));
-      return v * v * (3 - 2 * v);
-    });
-    const peak = Math.max(.001, ...weights);
-    careerEntries.forEach((entry, i) => {
-      entry.style.opacity = (.18 + .82 * weights[i] / peak).toFixed(3);
-      entry.classList.toggle('is-current', i === nearest);
-    });
-  }
   function updateNameStory() {
     const story = document.querySelector('.cosmos-story');
     if (!story) return;
     const pin = story.querySelector('.cosmos-pin');
     const progress = paused ? 1 : Math.max(0, Math.min(1, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
-    const grow = Math.min(1, progress / .34);
+    const grow = Math.max(0, Math.min(1, (progress - .08) / .26));
+    const intro = Math.max(0, Math.min(1, 1 - (progress - .03) / .16));
     const eased = grow * grow * (3 - 2 * grow);
-    const minFont = innerWidth < 760 ? 21 : 32;
-    const maxFont = Math.min(104, innerWidth * .07);
+    const minFont = 30;
+    const maxFont = Math.min(104, innerWidth * .14);
     story.querySelector('.cosmos-wordmark h2').style.fontSize = `${minFont + (maxFont - minFont) * eased}px`;
-    pin.style.setProperty('--name-top', `${42 - eased * 27}svh`);
+    pin.style.setProperty('--intro-opacity', intro.toFixed(3));
+    pin.style.setProperty('--wordmark-opacity', String(Math.min(1, grow * 3)));
+    pin.style.setProperty('--name-top', `${55 - eased * 40}svh`);
     pin.style.setProperty('--name-progress', `${progress * 100}%`);
     pin.style.setProperty('--scene-opacity', `${.96 * eased}`);
     if (galaxyCanvas) galaxyCanvas.style.opacity = `${eased * .72}`;
@@ -251,7 +236,6 @@
     const mainEnd = lastChapter.offsetTop + lastChapter.offsetHeight;
     scrollProgress = Math.min(1, Math.max(0, scrollY / Math.max(1, mainEnd - innerHeight)));
     $('#progress').style.width = `${scrollProgress * 100}%`;
-    updateCareerFocus();
     updateNameStory();
     if (paused) render(performance.now());
   }
@@ -261,9 +245,9 @@
     petalProgress = paused ? scrollProgress : petalProgress + (scrollProgress - petalProgress) * .095;
     if (Math.abs(scrollProgress - petalProgress) < .00005) petalProgress = scrollProgress;
     const poses = [];
+    const finale = scrollProgress >= .99;
     petals.forEach((p, i) => {
       const order = [1, 5, 3, 7, 0, 4, 2, 6][i];
-      const finale = current === sections.length - 1;
       const eligible = finale || petalProgress * 10 > order + .5;
       const ease = v => v * v * (3 - 2 * v);
       if (!eligible) { p.releaseAt = null; p.returnAt = null; }
@@ -301,7 +285,6 @@
       poses.push({x,y,angle,tilt,fall,opacity:1-fall*.08});
     });
     window.cosmosBloom?.draw(poses,t,paused,pointer);
-    sections[sections.length-1].classList.toggle('flower-complete', current===sections.length-1 && poses.every(p=>p.fall<.001));
   }
   function drawSky(t) {
     ctx.clearRect(0, 0, width, height);
@@ -359,18 +342,6 @@
   window.addEventListener('scroll', () => { if (!scrollScheduled) { scrollScheduled = true; requestAnimationFrame(() => { updateScroll(); scrollScheduled = false; }); } }, { passive: true });
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); });
-  const careerEntries = [...document.querySelectorAll('.career-entry')];
-  if ('IntersectionObserver' in window) {
-    const careerObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          careerObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -16% 0px', threshold: .08 });
-    careerEntries.forEach(entry => careerObserver.observe(entry));
-  } else careerEntries.forEach(entry => entry.classList.add('is-visible'));
   resize(); syncMotion();
   document.fonts.ready.then(() => { sampleText(); render(performance.now()); });
 })();
