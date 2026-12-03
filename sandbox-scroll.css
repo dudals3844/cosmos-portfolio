@@ -159,7 +159,8 @@
 .sandbox-scroll-commit { position: absolute; bottom: .55rem; transform: translateX(calc(-150% * (1 - var(--eval, 0)))); background: #28414a; padding: .25rem .5rem; border-radius: .2rem; white-space: nowrap; }
 
 .sandbox-scroll-steps { margin: 0; padding: 0; list-style: none; }
-.sandbox-scroll-steps li { display: grid; align-content: center; gap: .4rem; padding: .8rem .8rem; border-bottom: 1px solid #78978045; color: #dce7d7; }
+/* The pictogram sits right beside its caption: in a list when the scene is still, as one centred line when it plays. */
+.sandbox-scroll-steps li { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: .4rem; padding: .8rem .8rem; border-bottom: 1px solid #78978045; color: #dce7d7; }
 .sandbox-scroll-steps li::before { content: ""; width: 8px; height: 8px; border: 1px solid #b5d4a0; border-radius: 50%; grid-column: 1; grid-row: 1; align-self: center; margin-right: .65rem; }
 .sandbox-scroll-steps li > * { grid-column: 2; }
 .sandbox-scroll-steps li span { font-size: .8rem; color: #acbcb2; }
@@ -173,7 +174,7 @@
   html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-visual { display: block; }
   html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-progress { display: block; }
   html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-steps { position: relative; display: grid; min-height: 4.4rem; }
-  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-steps li { opacity: 0; grid-area: 1 / 1; pointer-events: none; }
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-steps li { opacity: 0; grid-area: 1 / 1; grid-template-columns: auto auto; justify-content: center; pointer-events: none; }
   html.js:not(:has(body.motion-paused)) .sandbox-scroll:not([data-step]) .sandbox-scroll-steps li:first-child,
   html.js:not(:has(body.motion-paused)) .sandbox-scroll[data-step="0"] .sandbox-scroll-steps li:nth-child(1),
   html.js:not(:has(body.motion-paused)) .sandbox-scroll[data-step="1"] .sandbox-scroll-steps li:nth-child(2),
@@ -403,7 +404,7 @@
   transform-origin: var(--agent-x) 64%;
 }
 .sandbox-omge p { margin: 0; }
-.omge-head { display: flex; align-items: center; gap: .6rem; color: #a9bfab; }
+.omge-head { display: flex; align-items: center; gap: .6rem; color: #a9bfab; line-height: 1.3; }
 .omge-head b { padding: .2rem .55rem; border: 1px solid #e6c98e70; border-radius: .35rem; color: #e6c98e; font: 700 1.1em/1 ui-monospace, monospace; }
 .omge-chain {
   position: relative;

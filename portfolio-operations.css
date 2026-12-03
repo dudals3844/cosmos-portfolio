@@ -12,17 +12,6 @@
   margin-inline: auto;
 }
 
-.operations-intro {
-  max-width: 42rem;
-}
-
-.operations-intro h2 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.9rem, 5vw, 3.5rem);
-  line-height: 1.16;
-  word-break: keep-all;
-}
-
 .portfolio-operations p {
   color: var(--operations-muted);
   line-height: 1.65;
@@ -70,49 +59,9 @@
 
 }
 
-.operations-agents {
-  margin-top: clamp(3rem, 7vw, 5rem);
-}
-
-.operations-agents > h3 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.3rem, 3vw, 1.85rem);
-  line-height: 1.35;
-  word-break: keep-all;
-}
-
-.operations-agent-lanes {
-  overflow: hidden;
-  border: 1px solid var(--operations-rule);
-  border-radius: .85rem;
-  background: radial-gradient(ellipse at top right, #172d28, transparent 70%), #0e171e;
-}
-
-.operations-agent-lane {
-  padding: clamp(1.15rem, 4vw, 2rem);
-}
-
-.operations-agent-lane h4 {
-  margin: 0 0 .7rem;
-  color: var(--operations-accent);
-  font-size: .95rem;
-}
-
-.operations-agent-tool {
-  display: flex;
-  min-width: 0;
-  align-items: flex-start;
-  gap: .75rem;
-}
-
-.operations-agent-tool p {
-  margin: .25rem 0 0;
-  font-size: .88rem;
-}
-
 .operations-agent-icon {
   display: grid;
-  flex: 0 0 2.55rem;
+  width: clamp(1.9rem, 4.5vw, 2.4rem);
   aspect-ratio: 1;
   place-items: center;
   border: 1px solid var(--operations-rule);
@@ -121,19 +70,10 @@
 }
 
 .operations-agent-icon img {
+  width: 62%;
+  height: auto;
   object-fit: contain;
 }
-
-.operations-agent-lanes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (max-width: 560px) {
-  .operations-agent-lanes { grid-template-columns: minmax(0, 1fr); }
-}
-
-.operations-agent-lane h4 { margin-bottom: 0; }
-.operations-agent-lane { position: relative; }
 
 .operations-stack-intro {
   display: flex;
@@ -154,106 +94,151 @@
 .operations-stack[open] .operations-stack-toggle::after { rotate: 0deg; }
 .operations-stack[open] .operations-stack-list { margin-top: 1rem; }
 
-/* 24-hour risk watch: a day dial, a live signal, and the phone that rings when the signal spikes.
-   Without motion it rests on the moment of the call. */
-.risk-watch {
-  --risk-loop: 10s;
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: clamp(.7rem, 2.5vw, 1.5rem);
-  padding: clamp(1.1rem, 3vw, 1.7rem) clamp(1.15rem, 4vw, 2rem);
-  border-bottom: 1px solid var(--operations-rule);
+/* Operations map: a person and Orca Bots trade work, OpenAI Dots watches the cluster and the orders,
+   and an urgent state travels through Twilio to that person's phone.
+   The scene borrows the sandbox scene's pin, captions and progress bar (.sandbox-scroll*); only the map is its own. */
+.ops-watch {
+  /* Scroll position counted in captions: 0-1 working together, 1-2 watching, 2-3 the call.
+     Without motion the scene rests on the finished picture. */
+  --at: 3;
+  --team: clamp(0, calc(var(--at) / .08), 1);
+  --task: clamp(0, calc((var(--at) - .08) / .3), 1);
+  --code: clamp(0, calc((var(--at) - .36) / .26), 1);
+  --change: clamp(0, calc((var(--at) - .58) / .3), 1);
+  --review: clamp(0, calc((var(--at) - .86) / .1), 1);
+  --watch: clamp(0, calc((var(--at) - 1) / .2), 1);
+  --scan: clamp(0, calc((var(--at) - 1.15) / .75), 1);
+  --alarm: clamp(0, calc((var(--at) - 2) / .14), 1);
+  --up: clamp(0, calc((var(--at) - 2.1) / .22), 1);
+  --relay: clamp(0, calc((var(--at) - 2.3) / .22), 1);
+  --dial: clamp(0, calc((var(--at) - 2.5) / .22), 1);
+  --ring: clamp(0, calc((var(--at) - 2.7) / .1), 1);
 }
-.risk-dial {
-  position: relative;
-  display: grid;
-  flex: 0 0 clamp(3rem, 9vw, 4.1rem);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid #8fab9b40;
-  border-radius: 50%;
-  background: #101a22;
-  color: #dcebd5;
-  font: 600 clamp(.68rem, 1.8vw, .86rem)/1 'DM Sans', sans-serif;
-  letter-spacing: .02em;
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll.ops-watch { height: 300svh; --at: calc(var(--story-progress, 0) * 3); }
 }
-.risk-dial::before, .risk-dial::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-}
-/* One tick per hour. */
-.risk-dial::before { inset: 5px; background: repeating-conic-gradient(#9db8a370 0 1.4deg, transparent 1.4deg 15deg); }
-/* The hand, with the hours it has just covered trailing behind it. */
-.risk-dial::after { inset: -1px; background: conic-gradient(transparent 0 55%, #b9dcae70 94%, #eaf7df 100%); rotate: 100deg; }
-.risk-signal {
-  flex: 1 1 0;
-  min-width: 0;
-  height: clamp(2.6rem, 7vw, 3.6rem);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 16%);
-  mask: linear-gradient(90deg, transparent, #000 16%);
-}
-.risk-signal :is(path, line) { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-.risk-limit { stroke: #f0a89a70; stroke-width: 1; stroke-dasharray: 3 5; }
-.risk-calm { stroke: #a9d3b0; stroke-width: 1.6; }
-.risk-spike { stroke: #ff9d8f; stroke-width: 2.4; }
-/* Shown at rest: the spike has just entered from the right, where "now" is. */
-.risk-trace { transform: translateX(-150px); }
-.risk-call { position: relative; display: grid; flex: none; justify-items: center; gap: .35rem; color: #ffb4a6; }
-.risk-phone {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(2.4rem, 7vw, 3rem);
-  aspect-ratio: 1;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: color-mix(in srgb, currentColor 12%, #101a22);
-}
-.risk-phone svg { width: 54%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
-.risk-phone i { position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; opacity: 0; }
-.risk-tool { color: #d5e3da; font: 600 .7rem/1 'DM Sans', sans-serif; letter-spacing: .06em; }
-.risk-flag {
-  position: absolute;
-  top: -.2rem;
-  right: calc(100% + .5rem);
-  padding: .22rem .5rem;
-  border-radius: 99px;
-  background: #ff9d8f;
-  color: #2a1012;
-  font-size: .62rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.operations-agent-lane::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.risk-watch + .operations-agent-lane::after { background: linear-gradient(#b9dcae1c, transparent 85%); }
-.risk-watch + .operations-agent-lane + .operations-agent-lane::after { background: linear-gradient(#ff9d8f24, transparent 85%); opacity: 1; }
 
-/* One loop is one watch: the signal stays calm while the code is checked, then spikes at 24% and the call goes out. */
+.ops-map {
+  --gap-x: clamp(2.6rem, 7vw, 5.5rem);
+  --gap-y: clamp(1.7rem, 4.5svh, 2.6rem);
+  display: grid;
+  grid-template: "orca team human" "dots twilio human" "state state ." / minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .8fr);
+  gap: var(--gap-y) var(--gap-x);
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 1.8rem) clamp(.6rem, 3vw, 1.6rem);
+  background: radial-gradient(circle, #b8d2bd2a 1px, transparent 1.3px) 0 0 / 18px 18px;
+  border-block: 1px solid #7b9c8135;
+}
+
+/* Every node is on the map from the start, dim; --on lights it when the story reaches it. */
+.ops-node {
+  --on: 0;
+  --tone: #c8dfb7;
+  --fill: #1d3029;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: .65rem;
+  min-width: 0;
+  padding: .7rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--tone) calc(var(--on) * 100%), #61798070);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--fill) calc(var(--on) * 100%), #0d141b);
+  box-shadow: 0 0 calc(var(--on) * 1rem) color-mix(in srgb, var(--tone) 14%, transparent);
+  color: color-mix(in srgb, #edfae4 calc(var(--on) * 100%), #7c939d);
+}
+.ops-node b { font-size: clamp(.74rem, 1.5vw, .95rem); font-weight: 600; line-height: 1.25; }
+.ops-node small { grid-column: 2; color: #94afbd; font-size: .7rem; line-height: 1.3; }
+.ops-node .operations-agent-icon { grid-row: span 2; }
+.ops-orca { grid-area: orca; --on: calc(var(--team) - .5 * var(--watch)); }
+.ops-dots { grid-area: dots; --on: var(--watch); }
+.ops-twilio { grid-area: twilio; --on: var(--relay); --tone: #f0bfb0; --fill: #32292a; }
+
+/* The code Orca Bots writes: two lines added, one removed. */
+.ops-diff { grid-column: 1 / -1; display: grid; gap: 3px; margin-top: .55rem; }
+.ops-diff i { height: 3px; border-radius: 2px; background: #9fd39a; transform: scaleX(clamp(0, calc(var(--code) * 3 - var(--k, 0)), 1)); transform-origin: left; }
+.ops-diff i:nth-child(1) { width: 72%; }
+.ops-diff i:nth-child(2) { --k: 1; width: 46%; background: #e79a8d; }
+.ops-diff i:nth-child(3) { --k: 2; width: 60%; }
+
+/* The line between the person and Orca Bots reaches across the gaps on both sides. */
+.ops-team { grid-area: team; position: relative; align-self: center; height: 1px; margin-inline: calc(var(--gap-x) * -1); background: color-mix(in srgb, #d3e7bb calc(var(--team) * 60%), #5e7b8559); }
+.ops-chip { position: absolute; top: 50%; padding: .22rem .55rem; border-radius: 99px; background: #dfeccc; color: #16211b; font-size: clamp(.6rem, 1.2vw, .72rem); font-weight: 600; white-space: nowrap; translate: -50% -50%; }
+/* A chip is seen only on its way: it fades in after leaving and out before arriving. */
+.ops-task { left: calc(88% - var(--task) * 76%); opacity: clamp(0, calc(5 * var(--task) * (1 - var(--task))), 1); }
+.ops-change { left: calc(12% + var(--change) * 76%); opacity: clamp(0, calc(5 * var(--change) * (1 - var(--change))), 1); }
+
+/* The person is where both stories end: the review above, the call below. */
+.ops-human { grid-area: human; --on: var(--team); --tone: color-mix(in srgb, #ffb4a6 calc(var(--ring) * 100%), #c8dfb7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; padding-inline: .4rem; text-align: center; }
+.ops-person { width: clamp(1.7rem, 4vw, 2.3rem); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.ops-review { padding: .16rem .5rem; border: 1px solid #b9dcae80; border-radius: 99px; color: #cfe8c2; font-size: .66rem; white-space: nowrap; opacity: var(--review); scale: calc(.8 + .2 * var(--review)); }
+.ops-review::before { content: "\2713\a0"; }
+.ops-phone { position: relative; display: grid; place-items: center; width: clamp(1.9rem, 5vw, 2.5rem); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; background: #32292a; color: #ffb4a6; opacity: var(--ring); scale: calc(.7 + .3 * var(--ring)); }
+.ops-phone svg { width: 54%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.ops-phone i { position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; opacity: 0; }
+
+/* A wire starts at the edge of its node and crosses the gap to the next one. --lit colours it, --go carries the urgent signal along it. */
+.ops-wire { --lit: 0; --go: 0; --wire: #ff9d8f; position: absolute; color: color-mix(in srgb, var(--wire) calc(var(--lit) * 100%), #5e7b8559); background: currentColor; }
+.ops-wire-alarm, .ops-wire-call { top: 50%; left: 100%; width: var(--gap-x); height: 1px; }
+.ops-wire-alarm { --lit: var(--alarm); --go: var(--relay); }
+.ops-wire-call { --lit: var(--dial); --go: var(--dial); }
+/* Dashed, because it is a look and not a message; the signal climbs it once something is wrong. */
+.ops-wire-watch { --wire: #b9dcae; --lit: var(--watch); --go: var(--up); top: 100%; left: clamp(1.3rem, 22%, 2.2rem); width: 1px; height: var(--gap-y); background: repeating-linear-gradient(currentColor 0 4px, transparent 4px 9px) 0 0 / 1px 9px; }
+.ops-wire::after { content: ""; position: absolute; top: 50%; left: calc(var(--go) * 100%); width: .5rem; aspect-ratio: 1; border-radius: 50%; background: #ff9d8f; box-shadow: 0 0 .7rem #ff9d8f; translate: -50% -50%; opacity: clamp(0, calc(5 * var(--go) * (1 - var(--go))), 1); }
+.ops-wire-watch::after { top: calc(100% - var(--go) * 100%); left: 50%; }
+/* A wire is named only once it is in use. */
+.ops-wire em { position: absolute; bottom: .4rem; left: 50%; font-size: clamp(.58rem, 1.1vw, .68rem); font-style: normal; white-space: nowrap; translate: -50% 0; opacity: var(--lit); }
+.ops-wire-watch em { bottom: auto; top: 50%; left: .55rem; translate: 0 -50%; }
+
+/* What Dots looks at: cluster nodes and orders. */
+.ops-state { grid-area: state; --on: var(--watch); display: flex; flex-wrap: wrap; gap: .5rem clamp(.9rem, 3vw, 2rem); overflow: hidden; }
+.ops-state span { display: flex; align-items: center; gap: 5px; }
+.ops-state b { margin-right: .3rem; font-size: clamp(.62rem, 1.2vw, .74rem); font-weight: 500; }
+/* One strip, painted up to where the watch has reached and cut into cells by a mask. */
+.ops-cells { width: 126px; height: 9px; background: linear-gradient(90deg, #9fd39a calc(var(--scan) * 100%), #4c6166 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 13px); mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 13px); }
+.ops-orders { width: 120px; -webkit-mask: repeating-linear-gradient(90deg, #000 0 20px, transparent 20px 25px); mask: repeating-linear-gradient(90deg, #000 0 20px, transparent 20px 25px); }
+/* The order that goes wrong. */
+.ops-bad { width: 20px; height: 9px; background: color-mix(in srgb, #ff8a7a calc(var(--alarm) * 100%), #4c6166); box-shadow: 0 0 calc(var(--alarm) * .7rem) #ff8a7a; }
+/* The watch passing over the panel, until something is wrong. */
+.ops-state::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 22%; background: linear-gradient(90deg, transparent, #b9dcae26, transparent); opacity: calc(var(--watch) * (1 - var(--alarm))); translate: -100% 0; }
+
+/* The captions use a plain dot here; the last one is the call. */
+.ops-watch .sandbox-scroll-steps { word-break: keep-all; }
+.sandbox-scroll.ops-watch .sandbox-scroll-steps li::before { width: 8px; height: 8px; border-radius: 50%; background: #b5d4a0; }
+.sandbox-scroll.ops-watch .sandbox-scroll-steps li:nth-child(3)::before { background: #ff9d8f; }
+
+@media (max-width: 600px) {
+  .ops-node { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: .3rem; padding: .55rem .35rem; text-align: center; }
+  .ops-node small { display: none; }
+  .ops-node .operations-agent-icon { grid-row: auto; }
+  .ops-diff { justify-self: stretch; margin-top: .2rem; }
+  /* The person's column has to hold the review badge. */
+  .ops-map { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .ops-review { padding: .12rem .4rem; font-size: .6rem; }
+  .ops-state { padding: .6rem .7rem; }
+  /* Whole cells only: six nodes and three orders fit beside their labels. */
+  .ops-cells { width: 74px; }
+  .ops-orders { width: 70px; }
+}
+
+/* A laptop-height window: the frame gives up its padding so the map and its caption stay above the timeline. */
+@media (max-height: 700px) {
+  .ops-watch .sandbox-scroll-pin { padding-block: 1.1rem; }
+  .ops-map { padding-block: .8rem; }
+}
+
+/* The parts that keep moving while the scroll rests: the look, the sweep and the ringing phone. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js body:not(.motion-paused) .risk-dial::after { animation: risk-turn var(--risk-loop) linear infinite; }
-  html.js body:not(.motion-paused) .risk-trace { animation: risk-scroll var(--risk-loop) linear infinite; }
-  html.js body:not(.motion-paused) .risk-call { animation: risk-alarm var(--risk-loop) linear infinite; }
-  html.js body:not(.motion-paused) .risk-flag { animation: risk-flag var(--risk-loop) linear infinite; }
-  html.js body:not(.motion-paused) .risk-phone svg { animation: risk-shake var(--risk-loop) linear infinite; }
-  html.js body:not(.motion-paused) .risk-phone i { animation: risk-ring 1.3s ease-out infinite, risk-ringing var(--risk-loop) step-end infinite; }
-  html.js body:not(.motion-paused) .risk-phone i + i { animation-delay: .65s, 0s; }
-  html.js body:not(.motion-paused) .risk-watch + .operations-agent-lane::after { animation: risk-checking var(--risk-loop) linear infinite; }
-  html.js body:not(.motion-paused) .risk-watch + .operations-agent-lane + .operations-agent-lane::after { animation: risk-calling var(--risk-loop) linear infinite; }
+  html.js body:not(.motion-paused) .ops-wire-watch { animation: ops-flow .9s linear infinite; }
+  html.js body:not(.motion-paused) .ops-state::after { animation: ops-sweep 2.6s linear infinite; }
+  html.js body:not(.motion-paused) .ops-phone svg { animation: ops-shake 1.3s ease-in-out infinite; }
+  html.js body:not(.motion-paused) .ops-phone i { animation: ops-ring 1.3s ease-out infinite; }
+  html.js body:not(.motion-paused) .ops-phone i + i { animation-delay: .65s; }
 }
-@keyframes risk-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
-@keyframes risk-scroll { from { transform: translateX(0); } to { transform: translateX(-400px); } }
-@keyframes risk-alarm { 0%, 25%, 68%, 100% { color: #9db8a3; } 29%, 62% { color: #ffb4a6; } }
-@keyframes risk-flag { 0%, 25%, 66%, 100% { opacity: 0; transform: translateY(.35rem) scale(.9); } 29%, 61% { opacity: 1; transform: none; } }
-@keyframes risk-shake {
-  0%, 28%, 37%, 45%, 54%, 100% { rotate: 0deg; }
-  29.5%, 32.5%, 35.5%, 46.5%, 49.5%, 52.5% { rotate: -14deg; }
-  31%, 34%, 48%, 51% { rotate: 13deg; }
-}
-@keyframes risk-ring { from { opacity: .75; scale: 1; } to { opacity: 0; scale: 2.1; } }
-@keyframes risk-ringing { 0%, 63% { visibility: hidden; } 28% { visibility: visible; } }
-@keyframes risk-checking { 0%, 24%, 100% { opacity: 0; } 5%, 19% { opacity: 1; } }
-@keyframes risk-calling { 0%, 25%, 68%, 100% { opacity: 0; } 30%, 62% { opacity: 1; } }
+@keyframes ops-flow { to { background-position-y: 9px; } }
+@keyframes ops-sweep { to { translate: 460% 0; } }
+@keyframes ops-shake { 0%, 50%, 100% { rotate: 0deg; } 10%, 30% { rotate: -14deg; } 20%, 40% { rotate: 13deg; } }
+@keyframes ops-ring { from { opacity: .75; scale: 1; } to { opacity: 0; scale: 2.1; } }

@@ -6,6 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#080a10"><meta name="description" content="최영민의 포트폴리오 — 하나의 질문에서 시작해, 검증 가능한 AI 시스템으로.">
 <title>최영민 · Cosmos 포트폴리오</title>
+<script src="i18n-en.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,15 +18,15 @@
 <link rel="stylesheet" href="paper-escape.css?v=136">
 <link rel="stylesheet" href="diversification.css?v=142">
 <link rel="stylesheet" href="portfolio-data.css?v=142">
-<link rel="stylesheet" href="portfolio-operations.css?v=144">
+<link rel="stylesheet" href="portfolio-operations.css?v=147">
 <script src="flower3d.js?v=136" defer></script>
 <script src="scroll-progress.js?v=1" defer></script>
-<script src="app.js?v=142" defer></script>
+<script src="app.js?v=143" defer></script>
 <link rel="stylesheet" href="listener-scene.css?v=2">
-<link rel="stylesheet" href="sandbox-scroll.css?v=4">
-<link rel="stylesheet" href="scroll-guide.css?v=2">
+<link rel="stylesheet" href="sandbox-scroll.css?v=5">
+<link rel="stylesheet" href="scroll-guide.css?v=4">
 <script src="listener-scene.js?v=2" defer></script>
-<script src="sandbox-scroll.js?v=2" defer></script>
+<script src="sandbox-scroll.js?v=3" defer></script>
 <script src="paper-orbit.js?v=136" defer></script>
 <script src="paper-sheets.js?v=136" defer></script>
 <script src="paper-blackhole.js?v=136" defer></script>
@@ -37,7 +39,7 @@
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <canvas id="universe" aria-hidden="true"></canvas><div class="nebula" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
-<header><a class="brand" href="#hello" aria-label="첫 화면"><span class="brand-mark">✳</span> YOUNGMIN CHOI</a><div class="header-right"><span class="availability"><i></i> <span class="location">COSMOS PORTFOLIO</span></span><button id="motion" aria-pressed="false" aria-label="애니메이션 멈추기">MOTION <span>ON</span></button></div></header>
+<header><a class="brand" href="#hello" aria-label="첫 화면"><span class="brand-mark">✳</span> YOUNGMIN CHOI</a><div class="header-right"><span class="availability"><i></i> <span class="location">COSMOS PORTFOLIO</span></span><div class="lang-toggle" role="group" aria-label="언어 선택" hidden><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button id="motion" aria-pressed="false" aria-label="애니메이션 멈추기">MOTION <span>ON</span></button></div></header>
 <div class="flower-stage" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><svg id="flower" viewBox="0 0 700 850"><defs><linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f2e8"/><stop offset=".4" stop-color="#d1d0c9"/><stop offset=".7" stop-color="#9b9d98"/><stop offset="1" stop-color="#5a605e"/></linearGradient><radialGradient id="heart"><stop stop-color="#aaa58d"/><stop offset=".75" stop-color="#5f6257"/><stop offset="1" stop-color="#282e2b"/></radialGradient><linearGradient id="stem"><stop stop-color="#616e62"/><stop offset="1" stop-color="#202a27"/></linearGradient><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".075" numOctaves="3" seed="8" result="noise"/><feColorMatrix in="noise" type="saturate" values="0" result="mono"/><feComposite in="mono" in2="SourceGraphic" operator="in" result="texture"/><feBlend in="SourceGraphic" in2="texture" mode="soft-light"/></filter><path id="petal-shape" d="M350 355 C319 329 295 290 294 228 C292 199 302 159 315 163 C320 146 331 148 337 157 C345 137 358 140 364 153 C374 141 386 151 387 164 C405 155 415 179 413 206 C413 275 390 326 350 355Z"/></defs><g id="stalk"><path d="M350 352 C338 495 384 592 357 842" fill="none" stroke="url(#stem)" stroke-width="7"/><path d="M360 665 Q390 585 472 576 Q445 645 360 665Z" fill="#26352a" stroke="#4b5c4b" stroke-width="1"/><path d="M360 728 Q310 653 264 667 Q290 709 360 728Z" fill="#26352a" stroke="#4b5c4b" stroke-width="1"/></g><g id="petals"></g><g id="flower-heart"><circle cx="350" cy="355" r="44" fill="#181e1b"/><circle cx="350" cy="355" r="39" fill="url(#heart)"/><g id="seeds"></g></g></svg></div>
 <nav class="timeline" aria-label="챕터 이동">
   <a href="#hello" class="active" aria-current="step"><span>인사</span><i aria-hidden="true"></i></a>
@@ -421,41 +423,50 @@
   <div class="stage-opener" data-stage="4" data-rise>
     <p class="stage-kicker"><b>04</b> / 04<span class="stage-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
     <h2 id="operations-title">운영 확인</h2>
-    <p class="stage-lead">Orca Bots와 OpenAI Dots가 24시간 리스크를 관리합니다.</p>
+    <p class="stage-lead">Orca Bots와 함께 개발하고, OpenAI Dots가 24시간 지켜봅니다.</p>
   </div>
   <div class="operations-inner">
-    <div class="operations-agents" id="agent-control" data-scene="24시간 리스크 관리" data-rise>
-      <h3>코드를 확인하고, 위급한 순간에는 전화를 겁니다.</h3>
-      <div class="operations-agent-lanes">
-        <div class="risk-watch" aria-hidden="true">
-          <div class="risk-dial"><span>24h</span></div>
-          <svg class="risk-signal" viewBox="0 0 200 40" preserveAspectRatio="none">
-            <line class="risk-limit" x1="0" y1="14" x2="200" y2="14"/>
-            <g class="risk-trace">
-              <path class="risk-calm" d="M0 26.3L6 26.1L12 27.6L18 23.9L24 22.8L30 23.7L36 25.7L42 28.2L48 24.9L54 24.6L60 21.3L66 26.2L72 25.5L78 28.5L84 23.4L90 23.8L96 22.5L102 26.5L108 27.1L114 26.1L120 24L126 22L132 25.4L138 25.7L144 28.5L150 23.5L156 24.3L162 21.7L168 27L174 26.2L180 27.4L186 23.2L192 23L198 24.1L204 26.4L210 27.9L216 24.4L222 24.1L228 21.7L234 26.7L240 25.8L246 28.1L252 22.7L258 23.8L264 22.8L270 27.2L276 26.9L282 25.7L288 23.3L294 22.3L300 25.8L305 21L309 7L312 3L316 11L320 24L325 29.5L331 22.6L336 27.6L342 26.1L348 27L354 22.5L360 23.3L366 24.5L372 26.9L378 27.5L384 24L390 23.7L396 22.1L406 26.1L412 27.6L418 23.9L424 22.8L430 23.7L436 25.7L442 28.2L448 24.9L454 24.6L460 21.3L466 26.2L472 25.5L478 28.5L484 23.4L490 23.8L496 22.5L502 26.5L508 27.1L514 26.1L520 24L526 22L532 25.4L538 25.7L544 28.5L550 23.5L556 24.3L562 21.7L568 27L574 26.2L580 27.4L586 23.2L592 23L598 24.1L604 26.4L610 27.9L616 24.4L622 24.1L628 21.7L634 26.7L640 25.8L646 28.1L652 22.7L658 23.8L664 22.8L670 27.2L676 26.9L682 25.7L688 23.3L694 22.3L700 25.8L705 21L709 7L712 3L716 11L720 24L725 29.5L731 22.6L736 27.6L742 26.1L748 27L754 22.5L760 23.3L766 24.5L772 26.9L778 27.5L784 24L790 23.7L796 22.1"/>
-              <path class="risk-spike" d="M300 25.8L305 21L309 7L312 3L316 11L320 24L325 29.5L331 22.6M700 25.8L705 21L709 7L712 3L716 11L720 24L725 29.5L731 22.6"/>
-            </g>
-          </svg>
-          <div class="risk-call">
-            <span class="risk-flag">위급</span>
-            <span class="risk-phone"><i></i><i></i><svg viewBox="0 0 24 24"><path d="M6.3 3.5h2.9l1.5 3.9-1.9 1.4c1 2.3 2.7 4 5 5l1.4-1.9 3.9 1.5v2.9c0 1-.8 1.8-1.8 1.8C10.6 18.1 4.5 12 4.5 5.3c0-1 .8-1.8 1.8-1.8z"/></svg></span>
-            <span class="risk-tool">Twilio</span>
-          </div>
-        </div>
-        <div class="operations-agent-lane">
-          <div class="operations-agent-tool">
+    <section class="sandbox-scroll ops-watch" id="agent-control" aria-labelledby="operations-watch-title" data-scroll-story data-steps="3" data-scene="24시간 리스크 관리">
+      <div class="sandbox-scroll-pin">
+        <span class="story-meter" data-story-meter aria-hidden="true"></span>
+        <h3 id="operations-watch-title">개발 협업에서 위급 전화까지</h3>
+        <div class="ops-map" aria-hidden="true">
+          <div class="ops-node ops-orca">
             <span class="operations-agent-icon"><img src="assets/brands/orca.svg" width="24" height="24" alt=""></span>
-            <div><h4>Orca Bots</h4><p>코드 변경을 확인합니다.</p></div>
+            <b>Orca Bots</b><small>코드 구현</small>
+            <span class="ops-diff"><i></i><i></i><i></i></span>
           </div>
-        </div>
-        <div class="operations-agent-lane">
-          <div class="operations-agent-tool">
+          <div class="ops-team"><span class="ops-chip ops-task">작업</span><span class="ops-chip ops-change">코드 변경</span></div>
+          <div class="ops-node ops-human">
+            <svg class="ops-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1.5a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V21"/></svg>
+            <b>사람</b>
+            <span class="ops-review">검토</span>
+            <span class="ops-phone"><i></i><i></i><svg viewBox="0 0 24 24"><path d="M6.3 3.5h2.9l1.5 3.9-1.9 1.4c1 2.3 2.7 4 5 5l1.4-1.9 3.9 1.5v2.9c0 1-.8 1.8-1.8 1.8C10.6 18.1 4.5 12 4.5 5.3c0-1 .8-1.8 1.8-1.8z"/></svg></span>
+          </div>
+          <div class="ops-node ops-dots">
             <span class="operations-agent-icon"><img src="assets/brands/openai-dots.png" width="24" height="24" alt=""></span>
-            <div><h4>OpenAI Dots</h4><p>위급한 순간, Twilio로 전화를 겁니다.</p></div>
+            <b>OpenAI Dots</b><small>24시간 감시</small>
+            <i class="ops-wire ops-wire-watch"><em>감시</em></i>
+            <i class="ops-wire ops-wire-alarm"><em>위급</em></i>
+          </div>
+          <div class="ops-node ops-twilio">
+            <span class="operations-agent-icon"><img class="integration-mono" src="assets/brands/twilio.svg" width="24" height="24" alt=""></span>
+            <b>Twilio</b><small>전화 발신</small>
+            <i class="ops-wire ops-wire-call"><em>전화</em></i>
+          </div>
+          <div class="ops-node ops-state">
+            <span><b>클러스터</b><i class="ops-cells"></i></span>
+            <span><b>주문</b><i class="ops-cells ops-orders"></i><i class="ops-bad"></i></span>
           </div>
         </div>
+        <ol class="sandbox-scroll-steps">
+          <li><strong>사람과 Orca Bots가 함께 개발합니다.</strong><span>작업을 맡기고 · 코드 변경을 함께 검토</span></li>
+          <li><strong>OpenAI Dots가 클러스터와 주문 상태를 감시합니다.</strong><span>24시간 · 이상이 없는지 확인</span></li>
+          <li><strong>위급한 상황에는 Twilio로 사람에게 전화를 겁니다.</strong><span>이상 감지 → 전화 → 사람이 확인</span></li>
+        </ol>
+        <div class="sandbox-scroll-progress" aria-hidden="true"><i></i></div>
       </div>
-    </div>
+    </section>
     <details id="infrastructure-details" class="operations-stack" data-scene="기술 스택">
       <summary class="operations-stack-intro"><h3 id="operations-stack-title">COSMOS 기술 스택</h3><span class="operations-stack-toggle" aria-hidden="true"></span></summary>
       <dl class="operations-stack-list">

@@ -24,6 +24,30 @@ header::before {
 }
 .availability { font-size: 11px; letter-spacing: .06em; color: #c3ccc4; white-space: nowrap; }
 
+/* Language choice. It stays hidden until i18n.js is there to answer it. */
+.lang-toggle:not([hidden]) { display: inline-flex; border: 1px solid #ffffff20; }
+.lang-toggle button {
+  position: relative;
+  min-width: 34px;
+  padding: 8px 9px;
+  border: 0;
+  background: transparent;
+  color: #969ca4;
+  font: 500 10px/1.2 'DM Sans', sans-serif;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: color .2s ease-out, background-color .2s ease-out;
+}
+/* A taller target than the button looks, without reaching into its neighbour. */
+.lang-toggle button::after { content: ""; position: absolute; inset: -8px 0; }
+.lang-toggle button:hover { color: #edeee9; }
+.lang-toggle button[aria-pressed="true"] { background: #dfe3d724; color: #f2f4ec; }
+.lang-toggle button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .header-right { gap: 10px; }
+  .lang-toggle button { min-width: 30px; padding: 7px; font-size: 9px; }
+}
+
 /* Chapter timeline: one segment per chapter, as long as the chapter itself, with a notch where each scene starts. */
 .timeline {
   position: fixed;
@@ -269,7 +293,6 @@ html.js body:not(.motion-paused) .cosmos-story .stage-map li::after { scale: var
 .chapter.portfolio-operations { padding-top: 0; padding-inline: 0; }
 .chapter.portfolio-operations::before { background: radial-gradient(ellipse at 90% 55rem, #172a2b, transparent 45%), #080c13; }
 .operations-inner { box-sizing: content-box; padding-inline: clamp(1.25rem, 8vw, 7rem); }
-.operations-agents { margin-top: 0; }
 .order-flow { --fade-from: 0rem; --fade-to: 9rem; padding-block: 8rem 12rem; }
 .order-flow::before { background: #0c1218; }
 

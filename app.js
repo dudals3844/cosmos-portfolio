@@ -55,7 +55,8 @@
     const oc = off.getContext('2d', { willReadFrequently: true });
     const fs = parseFloat(style.fontSize), lh = parseFloat(style.lineHeight);
     oc.fillStyle = '#fff'; oc.textBaseline = 'alphabetic'; oc.letterSpacing = style.letterSpacing; oc.textAlign = 'center';
-    const lines = ['안녕하세요.', '최영민입니다.', '잘 부탁드립니다.'];
+    // The stars spell whatever the heading says, so they follow the language it is shown in.
+    const lines = [...h1.childNodes].map(node => node.textContent.trim()).filter(Boolean);
     lines.forEach((line, i) => {
       oc.font = `${i === 1 ? 700 : 300} ${fs}px ${style.fontFamily}`;
       const metrics = oc.measureText(line);

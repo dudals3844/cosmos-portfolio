@@ -1,6 +1,7 @@
 'use strict';
 (() => {
-  const scene = document.querySelector('.sandbox-scroll');
+  // The operations scene borrows this scene's classes for its frame, and times its own motion in CSS.
+  const scene = document.querySelector('.sandbox-scroll:not(.ops-watch)');
   if (!scene) return;
 
   // name: [caption, from, to] — the share of that caption's scroll the phase plays over,
