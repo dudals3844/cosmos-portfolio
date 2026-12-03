@@ -17,7 +17,7 @@
 <script src="flower3d.js?v=136" defer></script>
 <script src="app.js?v=140" defer></script>
 <link rel="stylesheet" href="listener-scene.css?v=2">
-<link rel="stylesheet" href="sandbox-scroll.css?v=2">
+<link rel="stylesheet" href="sandbox-scroll.css?v=3">
 <script src="listener-scene.js?v=2" defer></script>
 <script src="sandbox-scroll.js?v=1" defer></script>
 <script src="scroll-story.js?v=1" defer></script>
@@ -176,9 +176,9 @@
           <div class="sandbox-scroll-visual" aria-hidden="true">
             <div class="sandbox-scroll-data">
               <span class="sandbox-scroll-token sandbox-scroll-full"><b>전체 데이터</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 L6 24 L11 28 L18 19 L24 21 L30 13 L36 16 L44 14 L49 23 L56 21 L61 25 L68 18 L72 21 L79 13 L85 15 L91 9 L100 12"/></svg><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 L8 16 L14 10 L21 15 L28 12 L34 22 L40 20 L45 25 L52 19 L60 20 L65 11 L71 13 L77 8 L85 11 L91 6 L100 8"/></svg></span></span>
-              <span class="sandbox-scroll-token sandbox-scroll-is"><b>IS</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 L6 24 L11 28 L18 19 L24 21 L30 13 L36 16 L44 14 L49 23 L56 21 L61 25 L68 18 L72 21 L79 13 L85 15 L91 9 L100 12"/></svg></span></span>
+              <span class="sandbox-scroll-token sandbox-scroll-is"><b>In Sample</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 L6 24 L11 28 L18 19 L24 21 L30 13 L36 16 L44 14 L49 23 L56 21 L61 25 L68 18 L72 21 L79 13 L85 15 L91 9 L100 12"/></svg></span></span>
               <span class="sandbox-scroll-cut"></span>
-              <span class="sandbox-scroll-token sandbox-scroll-oos"><b>OOS</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 L8 16 L14 10 L21 15 L28 12 L34 22 L40 20 L45 25 L52 19 L60 20 L65 11 L71 13 L77 8 L85 11 L91 6 L100 8"/></svg></span></span>
+              <span class="sandbox-scroll-token sandbox-scroll-oos"><b>Out of Sample</b><span class="sandbox-strip"><svg class="sandbox-trace" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 L8 16 L14 10 L21 15 L28 12 L34 22 L40 20 L45 25 L52 19 L60 20 L65 11 L71 13 L77 8 L85 11 L91 6 L100 8"/></svg></span></span>
             </div>
             <div class="sandbox-scroll-controller">
               <span class="sandbox-scroll-chip"><i></i><i></i><i></i></span>Kepler
@@ -203,11 +203,11 @@
             <div class="sandbox-scroll-eval"><span>독립 평가 Job</span><span class="sandbox-scroll-commit">고정 커밋</span></div>
           </div>
           <ol class="sandbox-scroll-steps">
-            <li><strong>데이터를 IS와 OOS로 자릅니다.</strong><span>연구 구간과 별도 평가 구간</span></li>
-            <li><strong>IS만 샌드박스 안에 넣습니다.</strong><span>Kubernetes Job에 읽기 전용으로 마운트</span></li>
+            <li><strong>데이터를 In Sample와 Out of Sample로 자릅니다.</strong><span>연구 구간과 별도 평가 구간</span></li>
+            <li><strong>In Sample만 샌드박스 안에 넣습니다.</strong><span>Kubernetes Job에 읽기 전용으로 마운트</span></li>
             <li><strong>샌드박스의 접근 범위를 제한합니다.</strong><span>gVisor 커널 격리 · 연구 통신은 허용된 게이트웨이만</span></li>
-            <li><strong>Kepler가 에이전트에게 분석을 요청합니다.</strong><span>샌드박스 안의 IS 데이터로 연구</span></li>
-            <li><strong>고정한 Git 커밋을 OOS로 검증합니다.</strong><span>독립 평가 Job에 OOS 마운트 · 외부 통신 차단</span></li>
+            <li><strong>Kepler가 에이전트에게 분석을 요청합니다.</strong><span>샌드박스 안의 In Sample 데이터로 연구</span></li>
+            <li><strong>고정한 Git 커밋을 Out of Sample로 검증합니다.</strong><span>독립 평가 Job에 Out of Sample 마운트 · 외부 통신 차단</span></li>
           </ol>
           <div class="sandbox-scroll-progress" aria-hidden="true"><i></i></div>
         </div>
@@ -221,7 +221,7 @@
           </ol>
           <div class="sandbox-compare-flow">
             <div class="sandbox-fixed">
-              <strong>같은 전략 · 동일 IS 데이터·거래일 · 동일 비용</strong>
+              <strong>같은 전략 · 동일 In Sample 데이터·거래일 · 동일 비용</strong>
             </div>
             <div class="sandbox-rail sandbox-rail-split" aria-hidden="true"><i></i><i></i></div>
             <ul class="sandbox-variants">
@@ -448,7 +448,7 @@
         </div>
         <div>
           <dt>백테스트·LLM 평가</dt>
-          <dd><p class="operations-tools">Cosmos Python 라이브러리 · Kepler 평가기 · Git 커밋 고정 · IS/OOS · LLM-as-a-Judge · JSON Schema</p><p>같은 비용·기간으로 전략을 비교하고, 고정된 코드의 정량 평가와 심사 사유를 기록합니다.</p></dd>
+          <dd><p class="operations-tools">Cosmos Python 라이브러리 · Kepler 평가기 · Git 커밋 고정 · In Sample · Out of Sample · LLM-as-a-Judge · JSON Schema</p><p>같은 비용·기간으로 전략을 비교하고, 고정된 코드의 정량 평가와 심사 사유를 기록합니다.</p></dd>
         </div>
         <div>
           <dt>연구 상태·이력</dt>

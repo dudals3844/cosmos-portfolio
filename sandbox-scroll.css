@@ -220,3 +220,9 @@
 .sandbox-trace path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .sandbox-agent-icon { display: block; width: clamp(24px, 4.5vw, 50px); }
 .sandbox-scroll-agent { filter: drop-shadow(0 0 calc(7px * var(--analysis, 0)) rgb(169 222 190 / .28)); }
+.sandbox-scroll-is b, .sandbox-scroll-oos b {
+  inset-inline:0;
+  text-align:center;
+  white-space:nowrap;
+  font:650 clamp(.55rem,1.7vw,.92rem)/1.1 system-ui,sans-serif;
+}
