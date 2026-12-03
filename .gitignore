@@ -15,4 +15,5 @@ kubeconfig*.yml
 __pycache__/
 *.pyc
 .omc/
+.claude/
 reference/

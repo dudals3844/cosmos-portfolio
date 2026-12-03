@@ -63,12 +63,14 @@
   const endLabel=label('더 안정적인 흐름',common.x+common.w,0,'mix-title',plot,'end');
   const legend=chapter.querySelector('.mix-legend');
   data.labels.forEach((text,i)=>{const item=document.createElement('span'),line=document.createElement('i');line.style.background=colors[i];item.append(line,document.createTextNode(text));legend.append(item);});
-  let scheduled=false,current=-1;
+  let scheduled=false,current=-1,storyProgress=0;
+  // scroll-story.js owns the scene's progress, so the curves glide like every other scroll scene.
+  sequence.addEventListener('storyprogress',event=>{storyProgress=event.detail.progress;update();});
   const staticMode=()=>reduced.matches||document.body.classList.contains('motion-paused');
   function update(){
     scheduled=false;
     const stationary=staticMode();
-    const progress=stationary?1:clamp(-sequence.getBoundingClientRect().top/Math.max(1,sequence.offsetHeight-innerHeight));
+    const progress=stationary?1:storyProgress;
     const stage=progress<.31?0:progress<.70?1:2;
     const merge=ease((progress-.30)/.48),axes=ease((progress-.39)/.18),reveal=ease((progress-.64)/.34);
     cards.forEach(card=>card.style.opacity=String(1-merge));
@@ -97,7 +99,6 @@
     const clone=plot.cloneNode(true);clone.querySelector('title').id='mix-plot-title-zoom';clone.querySelector('desc').id='mix-plot-description-zoom';clone.setAttribute('aria-labelledby','mix-plot-title-zoom mix-plot-description-zoom');dialog.querySelector('.mix-zoom-surface').replaceChildren(clone);dialog.showModal();
   });
   dialog.querySelector('.mix-close').addEventListener('click',()=>dialog.close());
-  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
   reduced.addEventListener('change',schedule);document.querySelector('#motion')?.addEventListener('click',schedule);
   document.fonts.ready.then(schedule);update();
 })();

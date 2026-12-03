@@ -1,0 +1,411 @@
+/* Orientation and transitions shared by the whole scroll: the chapter timeline, stage openers, the system map,
+   the closing, and how steps hand over inside a pinned scene. Loaded last so it can refine the scene stylesheets. */
+:root {
+  --guide-ease: cubic-bezier(.2, .7, .2, 1);
+  --guide-accent: #c4d7b2;
+  --timeline-height: 4.1rem;
+}
+/* A link or button that takes keyboard focus is scrolled clear of the fixed timeline. */
+html { scroll-padding-bottom: calc(var(--timeline-height) + 1rem); }
+
+/* Header: content sliding underneath is blurred away instead of colliding with the brand. */
+header { background: none; }
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  background: linear-gradient(#080a10f2, #080a10b8 55%, transparent);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+  pointer-events: none;
+}
+.availability { font-size: 11px; letter-spacing: .06em; color: #c3ccc4; white-space: nowrap; }
+
+/* Chapter timeline: one segment per chapter, as long as the chapter itself, with a notch where each scene starts. */
+.timeline {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 9;
+  display: flex;
+  gap: 5px;
+  padding: 1.6rem 4.4vw .85rem;
+  background: linear-gradient(transparent, #080a10eb 62%);
+}
+.timeline a {
+  position: relative;
+  flex: 1 1 0;
+  /* The shortest chapters still get a segment wide enough to tap. */
+  min-width: 1.75rem;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: flex-end;
+  color: #717d86;
+  font-size: 11px;
+  letter-spacing: .02em;
+  transition: color .25s ease;
+}
+.timeline a:focus-visible { outline-offset: 2px; }
+.timeline span { position: absolute; left: 0; bottom: .75rem; white-space: nowrap; }
+.timeline b { margin-right: .35em; font-weight: 500; font-variant-numeric: tabular-nums; color: #8b9a8a; transition: color .25s ease; }
+.timeline i {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #c9d6c024;
+  transition: transform .2s ease;
+  transform-origin: bottom;
+}
+.timeline i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--guide-accent);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+}
+.timeline u { position: absolute; top: 0; bottom: 0; width: 2px; background: #080a10; }
+.timeline a:hover, .timeline a.active { color: #e6ecdf; }
+.timeline a:hover b, .timeline a.active b { color: var(--guide-accent); }
+.timeline a:hover i { transform: scaleY(1.9); }
+@media (max-width: 760px) {
+  .timeline { padding: 1.4rem 6vw .7rem; gap: 3px; }
+  .timeline span { opacity: 0; font-size: 10.5px; transition: opacity .25s ease; }
+  .timeline a.active span { opacity: 1; }
+  /* The last chapters are short segments at the right edge: their label grows leftwards instead of off the screen. */
+  .timeline a:nth-last-child(-n+2) span { left: auto; right: 0; }
+}
+
+/* Greeting: clears the stage as the first screen scrolls away, instead of dimming in one step. */
+.hero-note { font-size: 11px; color: #8a95a0; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js body:not(.motion-paused) .hero .chapter-content {
+    opacity: calc(1 - var(--hero-exit, 0));
+    transform: translateY(calc(var(--hero-exit, 0) * -8svh)) scale(calc(1 - var(--hero-exit, 0) * .05));
+    transition: none;
+  }
+}
+
+/* COSMOS: wordmark on top, galaxy in the middle, one beat of copy at a time underneath. */
+.cosmos-story { height: 440svh; scroll-margin-top: -70px; }
+/* Share of its full size the wordmark starts at: about 30px before it grows. */
+.cosmos-pin { --name-min: .375; }
+.asset-star { left: 0; top: 0; will-change: transform; }
+/* With motion off the copy lies over the galaxy, so the asset labels step back behind it. */
+body.motion-paused .asset-constellation { opacity: .38; }
+.name-reason h3 { text-wrap: balance; }
+.name-reason p { text-wrap: pretty; }
+html.js body:not(.motion-paused) .cosmos-wordmark {
+  top: 55svh;
+  transform: translateY(calc(var(--name-grow, 0) * -42svh)) scale(calc(var(--name-min) + (1 - var(--name-min)) * var(--name-grow, 0)));
+  transform-origin: 50% 0;
+  /* Not promoted to its own layer: that would keep the first, small raster and the grown wordmark would look soft. */
+  will-change: auto;
+}
+html.js body:not(.motion-paused) .cosmos-wordmark h2 { font-size: min(80px, 12vw); }
+html.js body:not(.motion-paused) .name-reasons {
+  top: min(64svh, calc(100svh - 17rem));
+  left: 50%;
+  right: auto;
+  width: min(88vw, 54rem);
+  max-width: none;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+html.js body:not(.motion-paused) .name-reasons::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem -12%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #05070cd9, transparent 70%);
+  pointer-events: none;
+}
+/* --d is -1 for a beat already passed, 0 for the current one, 1 for one still to come: beats leave upwards and arrive from below. */
+html.js body:not(.motion-paused) .name-reason {
+  --d: clamp(-1, calc(var(--i) - var(--story-step, 0)), 1);
+  grid-area: 1 / 1;
+  top: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: calc(1 - var(--d) * var(--d));
+  transform: translateY(calc(var(--d) * 2.2rem));
+  filter: blur(calc(var(--d) * var(--d) * 7px));
+  visibility: hidden;
+  transition: opacity .5s ease, transform .75s var(--guide-ease), filter .5s ease, visibility 0s .5s;
+}
+.name-reason:nth-child(1) { --i: 1; }
+.name-reason:nth-child(2) { --i: 2; }
+.name-reason:nth-child(3) { --i: 3; }
+html.js body:not(.motion-paused) .cosmos-story[data-step="1"] .name-reason:nth-child(1),
+html.js body:not(.motion-paused) .cosmos-story[data-step="2"] .name-reason:nth-child(2),
+html.js body:not(.motion-paused) .cosmos-story[data-step="3"] .name-reason:nth-child(3) { visibility: visible; transition-delay: 0s; }
+html.js body:not(.motion-paused) .name-reason p { max-width: 42rem; margin-inline: auto; }
+/* The scene dips to the page colour before the next chapter rises. */
+html.js body:not(.motion-paused) .cosmos-story::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26svh;
+  z-index: 2;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .cosmos-story { height: 430svh; }
+  .cosmos-pin { --name-min: .64; }
+  html.js body:not(.motion-paused) .name-reasons { top: min(58svh, calc(100svh - 21rem)); width: 86vw; }
+}
+
+/* System map: the four stages of Cosmos, shown as the last beat of the COSMOS scene and again in the closing. */
+.stage-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.stage-map li { position: relative; padding-top: 1rem; }
+.stage-map li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #c8d9b34d; transform-origin: left; }
+.stage-map li::after { content: ""; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--guide-accent); box-shadow: 0 0 10px #c4d7b28c; }
+.stage-map a { display: grid; gap: .3rem; padding: .15rem .9rem .5rem 0; }
+.stage-map b { font: 500 .7rem/1.2 'DM Sans', sans-serif; letter-spacing: .14em; color: #9aac94; font-variant-numeric: tabular-nums; }
+.stage-map strong { font-size: clamp(.95rem, 1.3vw, 1.15rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.4; color: #e6eedf; word-break: keep-all; transition: color .2s ease; }
+.stage-map span { font-size: .78rem; line-height: 1.5; color: #9fb0b6; word-break: keep-all; }
+.stage-map a:hover strong, .stage-map a:focus-visible strong { color: #fff; }
+.stage-map li:nth-child(1) { --n: 0; }
+.stage-map li:nth-child(2) { --n: 1; }
+.stage-map li:nth-child(3) { --n: 2; }
+.stage-map li:nth-child(4) { --n: 3; }
+/* In the COSMOS scene the stages light up one after another as the last beat scrolls, then hold. */
+html.js body:not(.motion-paused) .cosmos-story .stage-map li {
+  --lit: clamp(0, calc((var(--story-progress, 0) - .74) * 25 - var(--n)), 1);
+  opacity: calc(.22 + .78 * var(--lit));
+  transform: translateY(calc((1 - var(--lit)) * .7rem));
+}
+html.js body:not(.motion-paused) .cosmos-story .stage-map li::before { transform: scaleX(var(--lit)); }
+html.js body:not(.motion-paused) .cosmos-story .stage-map li::after { scale: var(--lit); }
+@media (max-width: 760px) {
+  .stage-map { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.1rem; margin-top: 1.1rem; }
+  .stage-map strong { font-size: .95rem; }
+  .stage-map span { font-size: .72rem; }
+}
+
+/* Stage openers: every chapter of the system begins the same way, beside the flower. */
+.stage-opener {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.15rem;
+  min-height: 82svh;
+  margin: 0 8vw;
+  padding: 8rem 0 4rem;
+}
+.stage-opener .stage-kicker, .closing .stage-kicker {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0;
+  font: 500 .78rem/1 'DM Sans', sans-serif;
+  letter-spacing: .16em;
+  color: #9aac94;
+  font-variant-numeric: tabular-nums;
+}
+.stage-kicker b { font-size: .95rem; font-weight: 600; letter-spacing: .08em; color: #e3ebd8; }
+.stage-pips { display: flex; gap: 5px; margin-left: .3rem; }
+.stage-pips i { width: 22px; height: 2px; border-radius: 2px; background: #c8d9b333; }
+.stage-opener[data-stage="1"] .stage-pips i:nth-child(-n+1),
+.stage-opener[data-stage="2"] .stage-pips i:nth-child(-n+2),
+.stage-opener[data-stage="3"] .stage-pips i:nth-child(-n+3),
+.stage-opener[data-stage="4"] .stage-pips i:nth-child(-n+4) { background: var(--guide-accent); }
+.stage-opener h2 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.06em;
+  color: #f0f3ea;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.stage-opener .stage-lead {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
+  line-height: 1.85;
+  color: #bcc9cb;
+  word-break: keep-all;
+  text-wrap: pretty;
+  text-shadow: 0 1px 14px #05070c;
+}
+@media (min-width: 1100px) {
+  .stage-opener, .closing-inner { margin-left: 31vw; }
+}
+
+/* Chapters with their own backdrop fade in below the opener and out at the end, so no chapter starts with a hard edge. */
+.chapter:is(.portfolio-data, .portfolio-operations), .order-flow { background: none; isolation: isolate; }
+.chapter:is(.portfolio-data, .portfolio-operations)::before, .order-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--fade-from, 44svh), #000 var(--fade-to, 86svh), #000 calc(100% - 9rem), transparent);
+  mask-image: linear-gradient(to bottom, transparent var(--fade-from, 44svh), #000 var(--fade-to, 86svh), #000 calc(100% - 9rem), transparent);
+}
+/* Bottom padding is longer than the 9rem fade-out, so the backdrop only thins out below the last block. */
+.chapter.portfolio-data { padding-top: 0; padding-bottom: 13rem; }
+.chapter.portfolio-data::before { background: radial-gradient(ellipse at 20% 60rem, #26332c95, transparent 64%), #0a1016; }
+.chapter.portfolio-operations { padding-top: 0; padding-inline: 0; }
+.chapter.portfolio-operations::before { background: radial-gradient(ellipse at 90% 55rem, #172a2b, transparent 45%), #080c13; }
+.operations-inner { box-sizing: content-box; padding-inline: clamp(1.25rem, 8vw, 7rem); }
+.operations-agents { margin-top: 0; }
+.order-flow { --fade-from: 0rem; --fade-to: 9rem; padding-block: 8rem 12rem; }
+.order-flow::before { background: #0c1218; }
+
+/* Closing: the four stages once more, with the flower blooming again beside them. */
+.chapter.closing { display: block; min-height: 100svh; padding: 0; }
+.closing-inner {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.3rem;
+  min-height: 100svh;
+  margin-right: 8vw;
+  padding: 8rem 0 7.5rem;
+}
+.closing h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.5vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.05em;
+  color: #f0f3ea;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.closing .stage-map { max-width: 52rem; margin-top: .9rem; }
+.closing .closing-thanks { margin: .4rem 0 0; font-size: 1rem; line-height: 1.8; color: #bcc9cb; }
+.closing .journey-link { margin-top: 0; gap: 12px; }
+@media (max-width: 1099px) { .closing-inner { margin-left: 8vw; } }
+
+/* Reveal: static blocks rise into place once, child after child, the first time they are seen. */
+[data-rise] > :nth-child(2) { --rise-order: 1; }
+[data-rise] > :nth-child(3) { --rise-order: 2; }
+[data-rise] > :nth-child(4) { --rise-order: 3; }
+[data-rise] > :nth-child(5) { --rise-order: 4; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js.can-rise body:not(.motion-paused) [data-rise] > * {
+    opacity: 0;
+    transform: translateY(1.6rem);
+    transition: opacity .7s ease, transform .9s var(--guide-ease);
+    transition-delay: calc(var(--rise-order, 0) * 90ms);
+  }
+  html.js.can-rise body:not(.motion-paused) [data-rise].has-risen > * { opacity: 1; transform: none; }
+}
+
+/* Pinned scenes: a step counter, the pin centred in the free height, and steps that hand over instead of cutting. */
+.story-meter { display: none; }
+.listener-captions li:nth-child(1), .sandbox-scroll-steps li:nth-child(1), .ops-stage:nth-child(1) { --i: 0; }
+.listener-captions li:nth-child(2), .sandbox-scroll-steps li:nth-child(2), .ops-stage:nth-child(2) { --i: 1; }
+.listener-captions li:nth-child(3), .sandbox-scroll-steps li:nth-child(3), .ops-stage:nth-child(3) { --i: 2; }
+.listener-captions li:nth-child(4), .sandbox-scroll-steps li:nth-child(4), .ops-stage:nth-child(4) { --i: 3; }
+.sandbox-scroll-steps li:nth-child(5) { --i: 4; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  html.js body:not(.motion-paused) .story-meter {
+    display: block;
+    width: max-content;
+    margin: 0 0 .7rem;
+    padding: .38rem .7rem;
+    border: 1px solid #9db3a045;
+    border-radius: 99px;
+    font: 500 .7rem/1 'DM Sans', sans-serif;
+    letter-spacing: .14em;
+    color: #a9bfab;
+    font-variant-numeric: tabular-nums;
+  }
+  html.js body:not(.motion-paused) :is(.listener-pin, .research-motion-pin, .operations-pin),
+  html.js:not(:has(body.motion-paused)) .sandbox-scroll .sandbox-scroll-pin {
+    top: max(5.5rem, calc((100svh - var(--pin-height, 100svh)) / 2 + 1rem));
+  }
+  html.js body:not(.motion-paused) .listener-captions {
+    margin-top: .7rem;
+    font-size: clamp(.95rem, 1.5vw, 1.15rem);
+    color: #dfe9e2;
+  }
+  html.js body:not(.motion-paused) .listener-captions li {
+    --d: clamp(-1, calc(var(--i) - var(--story-step, 0)), 1);
+    visibility: visible;
+    opacity: calc(1 - var(--d) * var(--d));
+    transform: translateY(calc(var(--d) * .8rem));
+    transition: opacity .35s ease, transform .5s var(--guide-ease);
+  }
+  html.js body:not(.motion-paused) .sandbox-scroll-steps li {
+    --d: clamp(-1, calc(var(--i) - var(--story-step, 0)), 1);
+    transform: translateY(calc(var(--d) * .8rem));
+    transition: opacity .35s ease, transform .5s var(--guide-ease);
+  }
+  html.js body:not(.motion-paused) .ops-stage {
+    --d: clamp(-1, calc(var(--i) - var(--story-step, 0)), 1);
+    visibility: visible;
+    opacity: calc(1 - var(--d) * var(--d));
+    transform: translateX(calc(var(--d) * 2.4rem)) scale(calc(1 - var(--d) * var(--d) * .03));
+    transition: opacity .4s ease, transform .6s var(--guide-ease);
+  }
+  html.js body:not(.motion-paused) .paper-beats > div:not([hidden]) { animation: beat-in .55s var(--guide-ease) both; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (min-width: 700px) {
+  html.js body:not(.motion-paused) .story-meter {
+    position: absolute;
+    top: clamp(1rem, 3.2vw, 2.6rem);
+    right: clamp(1rem, 3.2vw, 2.6rem);
+    margin: 0;
+  }
+}
+@keyframes beat-in {
+  from { opacity: 0; transform: translateY(1rem); filter: blur(5px); }
+}
+
+/* Strategy mix: the chapter title now lives in the opener, so the pinned scene fits a laptop-height window. */
+.mix-pin { padding-bottom: calc(var(--timeline-height) + .6rem); }
+.mix-heading { margin: 0; font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 500; line-height: 1.3; letter-spacing: -.04em; color: #e3ecd9; word-break: keep-all; }
+.mix-plot { max-height: min(48svh, calc(100svh - 29rem)); }
+.mix-steps button { font-size: 12.5px; }
+.mix-steps button span { font-size: 10px; }
+.mix-visual-caption { font-size: 11px; letter-spacing: .02em; color: #9bb0ae; }
+.mix-legend { font-size: 10.5px; }
+.mix-phase-label { font-size: 11.5px; }
+.mix-bottom { font-size: 9px; }
+.mix-footnote { font-size: 10px !important; }
+@media (max-width: 760px) {
+  .mix-plot { max-height: 30svh; }
+  .mix-steps button { font-size: 10.5px; }
+  .mix-visual-caption { font-size: 9px; }
+}
+
+/* Paper scene: its step trail is readable, and clears the timeline. */
+.paper-steps { bottom: calc(var(--timeline-height) + 2.9rem); font-size: 12.5px; color: #8d9f96; }
+.paper-steps li.is-done { color: #dcebcb; }
+.paper-guide { bottom: calc(var(--timeline-height) + .7rem); font-size: 11px; }
+@media (max-width: 760px) {
+  .paper-steps { font-size: 10.5px; }
+  .paper-guide { font-size: 10px; }
+}
+
+/* Phone: the flower stands mid-screen, so opener copy sits below its head and the closing leaves it a gap. */
+.stage-opener h2, .closing h2 { text-shadow: 0 2px 22px #05070ccc; }
+@media (max-width: 760px) {
+  .stage-opener { align-content: end; min-height: 88svh; padding-bottom: 6rem; }
+  .closing-inner { align-content: start; padding-block: 6.5rem 5.5rem; }
+  .closing h2 { margin-bottom: 25svh; }
+}

@@ -24,7 +24,9 @@ HTML·CSS·JavaScript·Canvas·WebGL로 구성하며 별도 서버가 필요하�
 
 페이지의 meta CSP는 자체 JavaScript만 허용하고 API 연결·폼 제출·임베드를 차단합니다. 애니메이션을 위해 인라인 스타일은 허용하며, 글꼴은 Google Fonts를 사용합니다.
 
-포트폴리오는 COSMOS 이름의 유래, 시장 데이터 수집·정제, 샌드박스 연구·검증, 전략 실행·주문, 운영 화면과 기술 스택 순서로 이어집니다. 각 소제목에서 Listener의 시세 요청, In Sample 분리·마운트와 에이전트 분석, 별도 Out of Sample 평가, Trader의 주문·체결 왕복을 스크롤 위치에 맞춰 보여줍니다. 운영 섹션은 Orca Bots와 OpenAI Dots를 소개하고, 예약 실행부터 지표·로그·알림과 Manager까지 스크롤에 맞춰 보여줍니다. 기술 스택은 제목을 눌러 펼칩니다.
+포트폴리오는 COSMOS 이름의 유래, 시장 데이터 수집·정제, 샌드박스 연구·검증, 전략 실행·주문, 운영 화면과 기술 스택, 맺음 순서로 이어집니다. COSMOS 장면의 마지막 박자가 네 단계 지도를 먼저 보여주고, 각 단계는 같은 형식의 오프너(01–04 / 04)로 시작합니다. 화면 아래 타임라인은 챕터 길이에 비례한 구간과 장면 눈금으로 현재 위치를 보여주고, 헤더는 지금 보고 있는 장면 이름을 표시합니다.
+
+스크롤 장면은 `scroll-story.js` 하나가 구동합니다. `[data-scroll-story]` 트랙마다 진행률(`--story-progress`)과 단계(`data-step`, `--story-step`)를 내려주며, 단계는 `data-steps`(균등 분할) 또는 `data-beats`(시작 진행률 목록)로 정합니다. 진행률 계산은 DOM이 없는 `scroll-progress.js`에 있고 `tests/scroll-progress.test.js`로 검증합니다. 타임라인·오프너·단계 전환 스타일은 마지막에 불러오는 `scroll-guide.css`에 있습니다. 각 소제목에서 Listener의 시세 요청, In Sample 분리·마운트와 에이전트 분석, 별도 Out of Sample 평가, Trader의 주문·체결 왕복을 스크롤 위치에 맞춰 보여줍니다. 운영 섹션은 Orca Bots와 OpenAI Dots를 소개하고, 예약 실행부터 지표·로그·알림과 Manager까지 스크롤에 맞춰 보여줍니다. 기술 스택은 제목을 눌러 펼칩니다.
 
 신호 A/B 장면은 조건 고정, 핵심 신호 분기, 비용 차감 후 누적수익 비교, 사전 등록 기준에 따른 판정을 스크롤로 보여줍니다. 정량 지표와 LLM 심사 근거가 연구 원장으로 이어집니다.
 

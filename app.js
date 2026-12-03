@@ -1,9 +1,12 @@
 'use strict';
 (() => {
+  const math = window.ScrollProgress;
+  // Without the scroll math the page keeps its script-free layout, which shows every scene in full.
+  if (!math) { console.warn('Scroll scenes stay still: scroll-progress.js did not load.'); return; }
   document.documentElement.classList.add('js');
   const $ = (q) => document.querySelector(q);
   const sections = [...document.querySelectorAll('.chapter')];
-  const nav = [...document.querySelectorAll('.chapter-nav a')];
+  const nav = [...document.querySelectorAll('.timeline a')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduced.matches;
   let seed = 37;
@@ -37,6 +40,8 @@
   const galaxyCanvas = $('#name-galaxy'), galaxyContext = galaxyCanvas?.getContext('2d');
   let galaxyBuffer = null, galaxyOrbitStars = [], galaxyTime = 0, galaxyLastTime = null;
   const assetStars = [...document.querySelectorAll('.asset-star')];
+  const assetDots = assetStars.map(star => star.querySelector('i')), assetLabels = assetStars.map(star => star.querySelector('span'));
+  let assetLabelWidths = [];
   let width = innerWidth, height = innerHeight, dpr = 1;
   let stars = [], particles = [], textWidth = 0, textHeight = 0;
   let pointer = { x: -1000, y: -1000 }, scrollProgress = 0, current = -1;
@@ -178,14 +183,13 @@
       const y = height*.51 + orbitX*Math.sin(diskTilt) + orbitY*Math.cos(diskTilt);
       const phase=(galaxyTime+i*2800)%19600;
       const pulse=paused?.72:phase<4800?Math.pow(Math.sin(Math.PI*phase/4800),1.65):0;
-      star.style.left=`${x}px`;star.style.top=`${y}px`;
-      star.style.transform='none';
-      const label=star.querySelector('span');
-      const labelWidth=label.offsetWidth;
-      label.style.left=x+labelWidth+14>width-15?`${-labelWidth-12}px`:'12px';
-      star.querySelector('i').style.opacity=(.12+pulse*.88).toFixed(3);
-      star.querySelector('i').style.scale=(.7+pulse*.65).toFixed(3);
-      star.querySelector('span').style.opacity=pulse.toFixed(3);
+      // Moved with a transform and measured once, so the orbit never forces layout inside the frame loop.
+      star.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      const labelWidth=assetLabelWidths[i]||0;
+      assetLabels[i].style.left=x+labelWidth+14>width-15?`${-labelWidth-12}px`:'12px';
+      assetDots[i].style.opacity=(.12+pulse*.88).toFixed(3);
+      assetDots[i].style.scale=(.7+pulse*.65).toFixed(3);
+      assetLabels[i].style.opacity=pulse.toFixed(3);
       star.classList.toggle('is-twinkling',pulse>.35);
     });
   }
@@ -193,47 +197,59 @@
     width = innerWidth; height = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
     sky.width = width * dpr; sky.height = height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = Array.from({ length: Math.min(650, Math.floor(width * height / 2000)) }, () => ({ x: random() * width, y: random() * height, r: .25 + random() ** 3 * 1.5, alpha: .15 + random() * .6, phase: random() * 7 }));
-    buildNameGalaxy(); sampleText(); updateScroll(); render(performance.now());
+    assetLabelWidths = assetLabels.map(label => label.offsetWidth);
+    buildNameGalaxy(); sampleText(); measureChapters(); updateScroll(); render(performance.now());
   }
+  // The wordmark grows and rises until the first copy beat begins (the first data-beats value of the scene).
+  const NAME_GROW_END = .3;
+  const nameStory = $('.cosmos-story'), namePin = $('.cosmos-pin');
+  let nameProgress = 0;
+  // scroll-story.js owns the scene's progress and switches its copy beats; only the wordmark and galaxy follow it here.
+  nameStory.addEventListener('storyprogress', event => { nameProgress = event.detail.progress; updateNameStory(); });
   function updateNameStory() {
-    const story = document.querySelector('.cosmos-story');
-    if (!story) return;
-    const pin = story.querySelector('.cosmos-pin');
-    const progress = paused ? 1 : Math.max(0, Math.min(1, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
-    const grow = Math.min(1, progress / .30);
+    const grow = paused ? 1 : Math.min(1, nameProgress / NAME_GROW_END);
     const eased = grow * grow * (3 - 2 * grow);
-    const minFont = 30;
-    const maxFont = Math.min(104, innerWidth * .14);
-    story.querySelector('.cosmos-wordmark h2').style.fontSize = `${minFont + (maxFont - minFont) * eased}px`;
-    pin.style.setProperty('--name-top', `${55 - eased * 40}svh`);
-    pin.style.setProperty('--name-progress', `${progress * 100}%`);
-    pin.style.setProperty('--scene-opacity', `${.96 * eased}`);
+    namePin.style.setProperty('--name-grow', eased.toFixed(4));
+    namePin.style.setProperty('--scene-opacity', `${.96 * eased}`);
     if (galaxyCanvas) galaxyCanvas.style.opacity = `${eased * .72}`;
-    story.querySelectorAll('.name-reason').forEach((reason, i) => {
-      const reveal = Math.max(0, Math.min(1, (progress - (.39 + i * .24)) / .15));
-      const smooth = reveal * reveal * (3 - 2 * reveal);
-      reason.style.setProperty('--reason-opacity', smooth.toFixed(3));
-      reason.style.setProperty('--reason-y', `${(1 - smooth) * 38}px`);
-      reason.classList.toggle('is-revealed', reveal > .98);
+  }
+  // Share of a screen the greeting needs to clear the stage as the page starts to scroll.
+  const HERO_EXIT_SPAN = .7;
+  const hero = $('.hero'), place = $('.location');
+  let spans = [], scenes = [], shownPlace = '';
+  function measureChapters() {
+    spans = sections.map(section => ({ top: section.offsetTop, height: section.offsetHeight }));
+    scenes = [...document.querySelectorAll('[data-scene]')].map(el => {
+      const top = el.getBoundingClientRect().top + scrollY;
+      return { name: el.dataset.scene, top, bottom: top + el.offsetHeight, chapter: sections.indexOf(el.closest('.chapter')) };
+    });
+    nav.forEach((link, i) => {
+      // Each segment is as long as its chapter, so the bar reads like the page's own scrollbar, with a tick where each scene starts.
+      link.style.flexGrow = String(spans[i].height);
+      const bar = link.querySelector('i');
+      bar.replaceChildren(...scenes.filter(scene => scene.chapter === i && scene.top > spans[i].top + 1).map(scene => {
+        const tick = document.createElement('u');
+        tick.style.left = `${((scene.top - spans[i].top) / spans[i].height * 100).toFixed(2)}%`;
+        return tick;
+      }));
     });
   }
   function updateScroll() {
-    const middle = scrollY + innerHeight * .5;
-    let active = 0;
-    sections.forEach((s, i) => { if (middle >= s.offsetTop) active = i; });
+    const maxScroll = document.documentElement.scrollHeight - innerHeight;
+    const point = math.playhead(scrollY, maxScroll, innerHeight);
+    const active = math.spanAt(point, spans);
     if (active !== current) {
       current = active;
       sections.forEach((s, i) => s.classList.toggle('active', i === active));
       nav.forEach((a, i) => { a.classList.toggle('active', i === active); if (i === active) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-      $('.current-chapter').textContent = sections[active].dataset.title;
-      $('.progress-label').textContent = `${String(active).padStart(2, '0')} / ${String(sections.length - 1).padStart(2, '0')}`;
-      $('.caption-number').textContent = `${String(active + 1).padStart(2, '0')} — ${String(sections.length).padStart(2, '0')}`;
     }
-    const lastChapter = sections[sections.length - 1];
-    const mainEnd = lastChapter.offsetTop + lastChapter.offsetHeight;
-    scrollProgress = Math.min(1, Math.max(0, scrollY / Math.max(1, mainEnd - innerHeight)));
-    $('#progress').style.width = `${scrollProgress * 100}%`;
-    updateNameStory();
+    math.fills(point, spans).forEach((fill, i) => nav[i].style.setProperty('--fill', fill.toFixed(4)));
+    const middle = scrollY + innerHeight * .5;
+    const scene = scenes.find(candidate => candidate.chapter === active && middle >= candidate.top && middle < candidate.bottom);
+    const title = sections[active].dataset.title, nextPlace = scene ? `${title} · ${scene.name}` : title;
+    if (nextPlace !== shownPlace) { shownPlace = nextPlace; place.textContent = nextPlace; }
+    hero.style.setProperty('--hero-exit', math.clamp01(scrollY / (innerHeight * HERO_EXIT_SPAN)).toFixed(3));
+    scrollProgress = maxScroll > 0 ? math.clamp01(scrollY / maxScroll) : 0;
     if (paused) render(performance.now());
   }
   function drawPetals(t) {
@@ -332,6 +348,8 @@
   }
   $('#motion').addEventListener('click', () => { paused = !paused; syncMotion(); });
   reduced.addEventListener('change', () => { paused = reduced.matches; syncMotion(); });
+  // scroll-story.js stamps data-step on its scenes. If it never ran, show the still layout rather than scenes stuck before their first step.
+  window.addEventListener('load', () => { if (!nameStory.dataset.step) { paused = true; syncMotion(); } });
   document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && !paused) raf = requestAnimationFrame(frame); });
   window.addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
   document.addEventListener('pointerleave', () => { pointer = { x: -1000, y: -1000 }; });
@@ -339,14 +357,20 @@
   window.addEventListener('scroll', () => { if (!scrollScheduled) { scrollScheduled = true; requestAnimationFrame(() => { updateScroll(); scrollScheduled = false; }); } }, { passive: true });
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); });
+  // Blocks marked data-rise rise into place once, the first time they scroll into view.
   if ('IntersectionObserver' in window) {
-    const sceneObserver = new IntersectionObserver(entries => {
+    document.documentElement.classList.add('can-rise');
+    const riseObserver = new IntersectionObserver((entries, observer) => {
       for (const entry of entries) {
-        entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('has-risen');
+        observer.unobserve(entry.target);
       }
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('[data-motion-scene]').forEach(scene => sceneObserver.observe(scene));
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-rise]').forEach(block => riseObserver.observe(block));
   }
   resize(); syncMotion();
-  document.fonts.ready.then(() => { sampleText(); render(performance.now()); });
+  // Chapters change height when motion is toggled, fonts arrive or the tech stack opens; the timeline follows.
+  new ResizeObserver(() => { measureChapters(); updateScroll(); }).observe($('main'));
+  document.fonts.ready.then(() => { assetLabelWidths = assetLabels.map(label => label.offsetWidth); sampleText(); render(performance.now()); });
 })();
