@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const english = require('../i18n-en.js');
 const { ATTRIBUTES, key, swap } = require('../i18n.js');
 
@@ -73,4 +74,53 @@ test('no Korean is left in an attribute the page does not translate', () => {
 test('an entry named like a built-in property is not mistaken for a translation', () => {
   assert.equal(swap('constructor', {}), null);
   assert.equal(swap('toString', {}), null);
+});
+
+// The switch needs a page to act on. This stands in for the few parts of one that i18n.js touches,
+// and holds each cross-fade until land() is called, the way a browser holds it for a frame.
+function pageWithToggle() {
+  const listeners = {};
+  const waiting = [];
+  const html = { nodeType: 1, lang: 'ko', getAttribute: () => null };
+  const buttons = ['ko', 'en'].map(lang => ({ dataset: { lang }, setAttribute(name, value) { this[name] = value; } }));
+  const location = { href: 'http://localhost/', search: '' };
+  const page = vm.createContext({
+    I18nEnglish: {}, URL, URLSearchParams, Event, location,
+    Node: { TEXT_NODE: 3, ELEMENT_NODE: 1 },
+    NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4 },
+    MutationObserver: class { observe() {} disconnect() {} },
+    matchMedia: () => ({ matches: false }),
+    setTimeout: done => done(),
+    dispatchEvent() {},
+    history: { state: null, replaceState(state, title, url) { Object.assign(location, { href: url.href, search: url.search }); } },
+    document: {
+      documentElement: html,
+      body: { classList: { contains: () => false } },
+      addEventListener(type, listener) { listeners[type] = listener; },
+      createTreeWalker: () => ({ nextNode: () => null }),
+      querySelectorAll: () => buttons,
+      startViewTransition(update) { waiting.push(update); return { ready: Promise.resolve() }; },
+    },
+  });
+  page.window = page;
+  vm.runInContext(read('i18n.js'), page);
+  return {
+    click: lang => listeners.click({ target: { closest: () => buttons.find(button => button.dataset.lang === lang) } }),
+    land: () => waiting.splice(0).forEach(update => update()),
+    state: () => ({ lang: html.lang, pressed: buttons.find(button => button['aria-pressed'] === 'true')?.dataset.lang, search: location.search }),
+  };
+}
+
+test('quick clicks on the language buttons end in the language clicked last', () => {
+  for (const [clicks, last] of [[['en', 'ko'], 'ko'], [['en', 'ko', 'en'], 'en'], [['en', 'en', 'ko'], 'ko']]) {
+    // Arrange
+    const page = pageWithToggle();
+
+    // Act: every click comes before the first switch has landed.
+    clicks.forEach(page.click);
+    page.land();
+
+    // Assert
+    assert.deepEqual(page.state(), { lang: last, pressed: last, search: last === 'en' ? '?lang=en' : '' }, clicks.join(', '));
+  }
 });

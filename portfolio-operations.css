@@ -223,6 +223,11 @@
   .ops-cells { width: 74px; }
   .ops-orders { width: 70px; }
 }
+/* Narrow phones: "Review" is wider than the person's column can hold with room to spare, so in English the check stands alone. */
+@media (max-width: 374px) {
+  .ops-review:lang(en) { font-size: 0; }
+  .ops-review:lang(en)::before { content: "\2713"; font-size: .66rem; }
+}
 
 /* A laptop-height window: the frame gives up its padding so the map and its caption stay above the timeline. */
 @media (max-height: 700px) {
