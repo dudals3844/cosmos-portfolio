@@ -8,7 +8,7 @@
 <title>최영민 · Cosmos 포트폴리오</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=138">
-<link rel="stylesheet" href="research-system.css?v=143">
+<link rel="stylesheet" href="research-system.css?v=144">
 <link rel="stylesheet" href="paper-blackhole.css?v=136">
 <link rel="stylesheet" href="paper-escape.css?v=136">
 <link rel="stylesheet" href="diversification.css?v=142">
@@ -241,9 +241,14 @@
               <span>Kepler · 비용 차감 후 누적수익</span>
               <strong class="experiment-delta"><span>A 순수익</span><b>−</b><span>B 순수익</span><b>=</b><span>신호 기여분</span></strong>
             </div>
+            <svg class="experiment-verdict-rail" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+              <path class="verdict-guide" d="M200 0v4q0 5-6 5H109q-10 0-10 7v7M200 0v4q0 5 6 5h85q10 0 10 7v7"/>
+              <path class="verdict-path verdict-keep" pathLength="1" d="M200 0v4q0 5-6 5H109q-10 0-10 7v7"/>
+              <path class="verdict-path verdict-remove" pathLength="1" d="M200 0v4q0 5 6 5h85q10 0 10 7v7"/>
+            </svg>
             <div class="experiment-verdicts">
-              <div><span>사전 등록 기준 이상</span><strong>A · 신호 유지</strong></div>
-              <div><span>사전 등록 기준 미달</span><strong>B · 신호 제거</strong></div>
+              <div class="verdict-keep"><span>사전 등록 기준 이상</span><strong><span aria-hidden="true">✓</span> A · 신호 유지</strong></div>
+              <div class="verdict-remove"><span>사전 등록 기준 미달</span><strong><span aria-hidden="true">×</span> B · 신호 제거</strong></div>
             </div>
           </div>
           <div class="research-motion-progress" aria-hidden="true"></div>
@@ -252,34 +257,32 @@
 
       <section class="research-motion evaluation-story" data-scroll-story data-steps="3" aria-labelledby="sandbox-evaluation-title">
         <div class="research-motion-pin evaluation-panel">
-          <h3 id="sandbox-evaluation-title">수치와 심사 근거를 함께 기록합니다.</h3>
-
-          <div class="evaluation-stage evaluation-measure">
-            <span class="evaluation-stage-label">Kepler 평가기</span>
-            <ul class="evaluation-metrics" aria-label="백테스트 평가 지표">
-              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M2 16L11 12L20 14L29 7L37 9L46 4"/></svg>비용 차감 수익</li>
-              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M7 17V10m11 7V6m11 11v-4m11 4V4"/></svg>거래 횟수</li>
-              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M3 13l8-4 8 2 10-3 8 4 8-3"/></svg>구간별 안정성</li>
-              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M3 16l9-7 7 3 10-7 8 3 8-4M3 12l9-6 7 7 10 1 8-5 8 3"/></svg>기존 전략과 상관</li>
-            </ul>
-          </div>
-
-          <div class="evaluation-connector evaluation-to-review"><i aria-hidden="true"></i><span>정량 기준을 통과한 후보</span></div>
-
-          <div class="evaluation-stage evaluation-review">
-            <span class="evaluation-stage-label">LLM-as-a-Judge</span>
-            <p>평가 기록과 반복 실험 횟수를 읽고 심사 근거를 남깁니다.</p>
-          </div>
-
-          <div class="evaluation-connector evaluation-to-ledger"><i aria-hidden="true"></i></div>
-
-          <div class="evaluation-stage evaluation-log">
-            <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
-              <path d="M11 5h14l7 7v22H11zM25 5v8h7M16 19h11m-11 6h11m-11 5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <div><span class="evaluation-stage-label">연구 원장</span><p>정량 지표 <i aria-hidden="true">+</i> 심사 근거</p></div>
-          </div>
-          <div class="research-motion-progress" aria-hidden="true"></div>
+          <h3 id="sandbox-evaluation-title">평가 결과가 연구 기록으로</h3>
+          <ol class="evaluation-timeline">
+            <li class="evaluation-stage evaluation-measure">
+              <h4>정량 평가 <small>Kepler</small></h4>
+              <ul class="evaluation-metrics" aria-label="백테스트 평가 지표">
+                <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M2 16L11 12L20 14L29 7L37 9L46 4"/></svg>비용 차감 수익</li>
+                <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M7 17V10m11 7V6m11 11v-4m11 4V4"/></svg>거래 횟수</li>
+                <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M3 13l8-4 8 2 10-3 8 4 8-3"/></svg>구간별 안정성</li>
+                <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M3 16l9-7 7 3 10-7 8 3 8-4M3 12l9-6 7 7 10 1 8-5 8 3"/></svg>기존 전략과 상관</li>
+              </ul>
+            </li>
+            <li class="evaluation-stage evaluation-review">
+              <h4>근거 심사 <small>LLM-as-a-Judge</small></h4>
+              <div class="evaluation-evidence">
+                <p>정량 기준을 통과한 후보</p>
+                <div class="evidence-flow"><span>평가 기록 · 반복 실험 횟수</span><i aria-hidden="true"></i><strong>심사 근거</strong></div>
+              </div>
+            </li>
+            <li class="evaluation-stage evaluation-log">
+              <h4>결과 저장 <small>연구 원장</small></h4>
+              <div class="evaluation-entry">
+                <svg viewBox="0 0 32 36" width="28" height="32" aria-hidden="true"><path d="M6 2h12l8 8v24H6zM18 2v9h8M11 18h10m-10 5h10m-10 5h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <dl><div><dt>정량 지표</dt><dd>백테스트 결과</dd></div><div><dt>심사 근거</dt><dd>LLM 판단 기록</dd></div></dl>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
     </div>
