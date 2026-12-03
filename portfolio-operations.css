@@ -264,3 +264,59 @@
 @keyframes ops-sweep { to { translate: 460% 0; } }
 @keyframes ops-shake { 0%, 50%, 100% { rotate: 0deg; } 10%, 30% { rotate: -14deg; } 20%, 40% { rotate: 13deg; } }
 @keyframes ops-ring { from { opacity: .75; scale: 1; } to { opacity: 0; scale: 2.1; } }
+
+/* Where Cosmos runs: one Kubernetes cluster, its master node and trading node in the cloud, its research worker a computer at home.
+   It shares the frame, captions and timing of the scene below (.ops-watch); --at counts captions and rests at 3 without motion. */
+.ops-fleet {
+  --master: clamp(0, calc(var(--at) / .25), 1);
+  --join: clamp(0, calc((var(--at) - .4) / .45), 1);
+  --research: clamp(0, calc((var(--at) - 1) / .2), 1);
+  --jobs: clamp(0, calc((var(--at) - 1.15) / .7), 1);
+  --trade: clamp(0, calc((var(--at) - 2) / .2), 1);
+  --deploy: clamp(0, calc((var(--at) - 2.1) / .45), 1);
+  --steady: clamp(0, calc((var(--at) - 2.6) / .15), 1);
+}
+.sandbox-scroll.ops-fleet .sandbox-scroll-steps li:nth-child(3)::before { background: #b5d4a0; }
+/* The zones are boxes behind the nodes, each named on its top edge. */
+.fleet-map { grid-template: "research master trader" auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); padding-top: 2.4rem; }
+.fleet-zone { grid-row: 1; z-index: 0; margin: -1.6rem -.55rem -.55rem; padding: .3rem .6rem; border: 1px dashed #7b9c8170; border-radius: .9rem; color: #94afbd; font-size: clamp(.6rem, 1.2vw, .72rem); letter-spacing: .06em; }
+.fleet-zone-local { grid-column: 1; }
+.fleet-zone-cloud { grid-column: 2 / 4; }
+.fleet-map .ops-node { grid-row: 1; z-index: 1; }
+.fleet-research { grid-area: research; --on: var(--research); }
+.fleet-master { grid-area: master; --on: var(--master); }
+.fleet-trader { grid-area: trader; --on: var(--trade); }
+.fleet-map .operations-agent-icon svg { width: 58%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* The research jobs fill the worker one after another. */
+.fleet-jobs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: .55rem; }
+.fleet-jobs i { --done: clamp(0, calc(var(--jobs) * 6 - var(--k, 0)), 1); height: 6px; border-radius: 2px; background: color-mix(in srgb, #9fd39a calc(var(--done) * 100%), #4c6166); }
+.fleet-jobs i:nth-child(2) { --k: 1; } .fleet-jobs i:nth-child(3) { --k: 2; } .fleet-jobs i:nth-child(4) { --k: 3; }
+.fleet-jobs i:nth-child(5) { --k: 4; } .fleet-jobs i:nth-child(6) { --k: 5; }
+/* A wire leaves its node's right edge for the next node: drawn as it is made, with a deployment travelling on the second. */
+.fleet-wire { --lit: 0; --go: 0; position: absolute; top: 50%; left: 100%; width: var(--gap-x); height: 1px; background: #5e7b8559; }
+.fleet-wire::before { content: ""; position: absolute; inset: 0; background: #b9dcae; transform: scaleX(var(--lit)); transform-origin: left; }
+.fleet-wire::after { content: ""; position: absolute; top: 50%; left: calc(var(--go) * 100%); width: .5rem; aspect-ratio: 1; border-radius: 50%; background: #dfeccc; box-shadow: 0 0 .7rem #b9dcae; translate: -50% -50%; opacity: clamp(0, calc(5 * var(--go) * (1 - var(--go))), 1); }
+.fleet-wire em { position: absolute; bottom: .4rem; left: 50%; color: #b9dcae; font-size: clamp(.58rem, 1.1vw, .68rem); font-style: normal; white-space: nowrap; translate: -50% 0; opacity: var(--lit); }
+.fleet-wire-join { --lit: var(--join); }
+.fleet-wire-deploy { --lit: var(--deploy); --go: var(--deploy); }
+/* The trading node's pulse is drawn in as it starts, then holds steady. */
+.fleet-beat { grid-column: 1 / -1; width: 100%; height: 1rem; margin-top: .5rem; fill: none; stroke: #9fd39a; stroke-width: 1.4; stroke-linejoin: round; clip-path: inset(0 calc(100% * (1 - var(--trade))) 0 0); }
+.fleet-ok { grid-column: 1 / -1; justify-self: start; margin-top: .4rem; padding: .12rem .45rem; border: 1px solid #b9dcae80; border-radius: 99px; color: #cfe8c2; font-size: .64rem; opacity: var(--steady); }
+.fleet-ok::before { content: ""; display: inline-block; width: .4rem; aspect-ratio: 1; margin-right: .3rem; border-radius: 50%; background: #9fd39a; vertical-align: .05em; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(:has(body.motion-paused)) .fleet-ok::before { animation: fleet-beat 1.6s ease-in-out infinite; }
+}
+@keyframes fleet-beat { 50% { opacity: .35; } }
+@media (max-width: 600px) {
+  /* Three columns on a phone: narrower gaps give the names their width, and a name breaks between words only. */
+  .fleet-map { --gap-x: 1.7rem; padding-top: 2rem; word-break: keep-all; }
+  .fleet-map .ops-node b { font-size: .7rem; }
+  .fleet-zone { margin: -1.4rem -.35rem -.35rem; padding: .25rem .4rem; }
+  .fleet-jobs { justify-self: stretch; }
+  .fleet-ok { justify-self: center; padding: .1rem .3rem; font-size: .56rem; white-space: nowrap; }
+  .fleet-ok::before { width: .32rem; margin-right: .2rem; }
+}
+/* The smallest phones have no room for the wire names; the captions say the same. */
+@media (max-width: 400px) {
+  .fleet-wire em { display: none; }
+}
