@@ -68,15 +68,16 @@
       }
       const [client, redis, broker] = devices.map(bounds);
       const targets = peers.map(bounds);
-      const origin = bounds(devices[2].parentElement).bottom + 5;
-      const joint = (origin + targets[0].top) / 2;
+      // Broker fans out to the vendor column on its left through one vertical spine.
+      const origin = broker.left - 4;
+      const joint = (origin + targets[0].right) / 2;
       const draw = (line, d) => line.setAttribute('d', d);
-      draw(links[0], `M ${client.right + 4} ${client.y} L ${redis.left - 4} ${redis.y}`);
-      draw(links[1], `M ${redis.right + 4} ${redis.y} L ${broker.left - 4} ${broker.y}`);
-      draw(manifold, `M ${broker.x} ${origin} V ${joint} M ${targets[0].x} ${joint} H ${targets.at(-1).x}`);
-      targets.forEach((p, i) => draw(drops[i], `M ${p.x} ${joint} V ${p.top - 5}`));
+      draw(links[0], `M ${client.left - 4} ${client.y} L ${redis.right + 4} ${redis.y}`);
+      draw(links[1], `M ${redis.left - 4} ${redis.y} L ${broker.right + 4} ${broker.y}`);
+      draw(manifold, `M ${origin} ${broker.y} H ${joint} M ${joint} ${targets[0].y} V ${targets.at(-1).y}`);
+      targets.forEach((p, i) => draw(drops[i], `M ${joint} ${p.y} H ${p.right + 5}`));
       const dest = targets[example];
-      draw(branch, `M ${broker.x} ${origin} V ${joint} H ${dest.x} V ${dest.top - 5}`);
+      draw(branch, `M ${origin} ${broker.y} H ${joint} V ${dest.y} H ${dest.right + 5}`);
       svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
       lengths = route.map(line => line.getTotalLength());
       render();
