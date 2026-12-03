@@ -8,12 +8,12 @@
 <title>최영민 · Cosmos 포트폴리오</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=138">
-<link rel="stylesheet" href="research-system.css?v=142">
+<link rel="stylesheet" href="research-system.css?v=143">
 <link rel="stylesheet" href="paper-blackhole.css?v=136">
 <link rel="stylesheet" href="paper-escape.css?v=136">
 <link rel="stylesheet" href="diversification.css?v=142">
 <link rel="stylesheet" href="portfolio-data.css?v=142">
-<link rel="stylesheet" href="portfolio-operations.css?v=140">
+<link rel="stylesheet" href="portfolio-operations.css?v=143">
 <script src="flower3d.js?v=136" defer></script>
 <script src="app.js?v=140" defer></script>
 <link rel="stylesheet" href="listener-scene.css?v=2">
@@ -212,86 +212,75 @@
           <div class="sandbox-scroll-progress" aria-hidden="true"><i></i></div>
         </div>
       </section>
-      <section class="sandbox-step" aria-labelledby="sandbox-comparison-title">
-        <div class="sandbox-step-intro">
-          <h3 id="sandbox-comparison-title">A와 B 사이에서 한 가지 조건을 바꿉니다.</h3>
-        </div>
-        <div class="sandbox-comparisons">
-          <article class="sandbox-comparison" data-motion-scene>
-            <h4>실제 구현 · 신호 A/B 테스트</h4>
-            <p>등록한 가설의 핵심 신호가 전략에 얼마나 기여하는지 확인합니다.</p>
-            <div class="sandbox-compare-flow">
-              <div class="sandbox-fixed">
-                <span>공통 조건</span>
-                <strong>같은 전략 · 데이터 · 거래일 · 거래비용</strong>
-              </div>
-              <div class="sandbox-rail sandbox-rail-split" aria-hidden="true"><i></i><i></i></div>
-              <ul class="sandbox-variants">
-                <li>
-                  <span class="sandbox-variant-id">A</span>
-                  <span class="sandbox-switch sandbox-switch-on" aria-hidden="true"></span>
-                  <strong>핵심 신호 켜기</strong>
-                </li>
-                <li>
-                  <span class="sandbox-variant-id">B</span>
-                  <span class="sandbox-switch" aria-hidden="true"></span>
-                  <strong>핵심 신호 끄기</strong>
-                </li>
-              </ul>
-              <div class="sandbox-rail sandbox-rail-join" aria-hidden="true"><i></i><i></i></div>
-              <div class="sandbox-compare-result">
-                <span>비교 기준</span>
-                <strong>비용 차감 후 누적수익 차이</strong>
-              </div>
+      <section class="research-motion experiment-story" data-scroll-story data-steps="4" aria-labelledby="sandbox-comparison-title">
+        <div class="research-motion-pin sandbox-comparison">
+          <h3 id="sandbox-comparison-title">신호 A/B 테스트</h3>
+          <p class="experiment-question">핵심 신호 하나가 비용을 빼고도 수익에 기여했을까?</p>
+          <ol class="experiment-stages" aria-label="신호 테스트 순서">
+            <li>조건 고정</li><li>신호 켜기·끄기</li><li>순수익 비교</li><li>채택 판정</li>
+          </ol>
+          <div class="sandbox-compare-flow">
+            <div class="sandbox-fixed">
+              <strong>같은 전략 · 동일 IS 데이터·거래일 · 동일 비용</strong>
             </div>
-            <p>두 전략의 누적수익 차이가 비용 차감 후 사전 등록 기준 이상인지 확인합니다.</p>
-          </article>
-          <article class="sandbox-comparison sandbox-comparison-example" data-motion-scene>
-            <h4>실험 설계 예시 · 연구 모델 A/B</h4>
-            <p>같은 과제를 주고 전략을 작성하는 모델만 바꿉니다.</p>
-            <div class="sandbox-compare-flow">
-              <div class="sandbox-fixed">
-                <span>공통 조건</span>
-                <strong>같은 가설 · 스냅샷 · 도구 · 네트워크 권한 · 시도 예산</strong>
-              </div>
-              <div class="sandbox-rail sandbox-rail-split" aria-hidden="true"><i></i><i></i></div>
-              <ul class="sandbox-variants">
-                <li>
-                  <span class="sandbox-variant-id">A</span>
-                  <span class="sandbox-model" aria-hidden="true">⟨/⟩</span>
-                  <strong>연구 모델 A로 구현</strong>
-                </li>
-                <li>
-                  <span class="sandbox-variant-id">B</span>
-                  <span class="sandbox-model" aria-hidden="true">⟨/⟩</span>
-                  <strong>연구 모델 B로 구현</strong>
-                </li>
-              </ul>
-              <div class="sandbox-rail sandbox-rail-join" aria-hidden="true"><i></i><i></i></div>
-              <div class="sandbox-compare-result">
-                <span>공통 평가기</span>
-                <strong>비용 민감도 · 구간별 안정성</strong>
-              </div>
+            <div class="sandbox-rail sandbox-rail-split" aria-hidden="true"><i></i><i></i></div>
+            <ul class="sandbox-variants">
+              <li>
+                <span class="sandbox-variant-id">A · 본 전략</span>
+                <span class="sandbox-switch sandbox-switch-on" aria-hidden="true"></span>
+                <strong>핵심 신호 켜기</strong>
+              </li>
+              <li>
+                <span class="sandbox-variant-id">B · 대조군</span>
+                <span class="sandbox-switch" aria-hidden="true"></span>
+                <strong>핵심 신호 끄기</strong>
+              </li>
+            </ul>
+            <div class="sandbox-rail sandbox-rail-join" aria-hidden="true"><i></i><i></i></div>
+            <div class="sandbox-compare-result">
+              <span>Kepler · 비용 차감 후 누적수익</span>
+              <strong class="experiment-delta"><span>A 순수익</span><b>−</b><span>B 순수익</span><b>=</b><span>신호 기여분</span></strong>
             </div>
-            <p>두 구현을 동일한 평가기로 측정합니다.</p>
-          </article>
+            <div class="experiment-verdicts">
+              <div><span>사전 등록 기준 이상</span><strong>A · 신호 유지</strong></div>
+              <div><span>사전 등록 기준 미달</span><strong>B · 신호 제거</strong></div>
+            </div>
+          </div>
+          <div class="research-motion-progress" aria-hidden="true"></div>
         </div>
       </section>
 
-      <section class="sandbox-step" aria-labelledby="sandbox-evaluation-title">
-        <div class="sandbox-step-intro">
+      <section class="research-motion evaluation-story" data-scroll-story data-steps="3" aria-labelledby="sandbox-evaluation-title">
+        <div class="research-motion-pin evaluation-panel">
           <h3 id="sandbox-evaluation-title">수치와 심사 근거를 함께 기록합니다.</h3>
+
+          <div class="evaluation-stage evaluation-measure">
+            <span class="evaluation-stage-label">Kepler 평가기</span>
+            <ul class="evaluation-metrics" aria-label="백테스트 평가 지표">
+              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M2 16L11 12L20 14L29 7L37 9L46 4"/></svg>비용 차감 수익</li>
+              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M7 17V10m11 7V6m11 11v-4m11 4V4"/></svg>거래 횟수</li>
+              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M3 13l8-4 8 2 10-3 8 4 8-3"/></svg>구간별 안정성</li>
+              <li><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M3 16l9-7 7 3 10-7 8 3 8-4M3 12l9-6 7 7 10 1 8-5 8 3"/></svg>기존 전략과 상관</li>
+            </ul>
+          </div>
+
+          <div class="evaluation-connector evaluation-to-review"><i aria-hidden="true"></i><span>정량 기준을 통과한 후보</span></div>
+
+          <div class="evaluation-stage evaluation-review">
+            <span class="evaluation-stage-label">LLM-as-a-Judge</span>
+            <p>평가 기록과 반복 실험 횟수를 읽고 심사 근거를 남깁니다.</p>
+          </div>
+
+          <div class="evaluation-connector evaluation-to-ledger"><i aria-hidden="true"></i></div>
+
+          <div class="evaluation-stage evaluation-log">
+            <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+              <path d="M11 5h14l7 7v22H11zM25 5v8h7M16 19h11m-11 6h11m-11 5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div><span class="evaluation-stage-label">연구 원장</span><p>정량 지표 <i aria-hidden="true">+</i> 심사 근거</p></div>
+          </div>
+          <div class="research-motion-progress" aria-hidden="true"></div>
         </div>
-        <dl class="sandbox-evaluation">
-          <div>
-            <dt>정량 평가</dt>
-            <dd>Kepler 평가기가 비용 차감 후 수익, 거래 횟수, 구간별 안정성, 기존 전략과의 상관을 계산합니다.</dd>
-          </div>
-          <div>
-            <dt>LLM-as-a-Judge</dt>
-            <dd>정량 기준을 통과한 후보를 하나씩 검토합니다. 평가 기록과 반복 실험 횟수를 읽고 판단 근거를 남깁니다.</dd>
-          </div>
-        </dl>
       </section>
     </div>
   </article>
@@ -378,71 +367,68 @@
   <div class="operations-inner">
     <div class="operations-intro">
       <h2 id="operations-title">운영 확인</h2>
-      <p>에이전트에게 맡긴 작업은 Paperclip과 OpenAI Dots에서 이어집니다. 코드 변경은 Orca ADE에서 함께 진행하고, 거래와 연구 결과는 Manager에서 확인합니다.</p>
+      <p>Orca Bots와 OpenAI Dots로 작업하고, Manager에서 거래와 연구 결과를 확인합니다.</p>
     </div>
     <div class="operations-agents" id="agent-control" data-motion-scene>
-      <h3>에이전트에게 일을 맡기고, 코드 변경을 함께 진행합니다.</h3>
+      <h3>에이전트에게 일을 맡깁니다.</h3>
       <div class="operations-agent-lanes">
         <div class="operations-agent-lane">
-          <h4>반복 업무</h4>
-          <div class="operations-agent-track">
-            <div class="operations-agent-tool">
-              <span class="operations-agent-icon"><img src="assets/brands/paperclip.svg" width="24" height="24" alt=""></span>
-              <div><strong>Paperclip</strong><p>작업을 등록하고 에이전트에 배정합니다.</p></div>
-            </div>
-            <div class="operations-agent-link" aria-hidden="true"><span></span></div>
-            <div class="operations-agent-tool">
-              <span class="operations-agent-icon"><img src="assets/brands/openai-dots.png" width="24" height="24" alt=""></span>
-              <div><strong>OpenAI Dots</strong><p>배정된 작업을 추론하고 도구로 실행합니다.</p></div>
-            </div>
-          </div>
-        </div>
-        <div class="operations-agent-lane operations-code-lane">
           <div class="operations-agent-tool">
             <span class="operations-agent-icon"><img src="assets/brands/orca.svg" width="24" height="24" alt=""></span>
-            <div><h4>Orca ADE</h4><p>사람과 Paperclip 에이전트가 코드 변경을 함께 구현하고 검토합니다.</p></div>
+            <div><h4>Orca Bots</h4><p>개발 작업을 맡기고 Orca에서 코드 변경을 검토합니다.</p></div>
           </div>
-          <ol class="operations-code-steps" aria-label="Orca ADE에서 코드 변경을 검토하는 흐름">
-            <li>작업 범위 정하기</li>
-            <li>코드 구현</li>
-            <li>변경 사항 검토</li>
-          </ol>
+        </div>
+        <div class="operations-agent-lane">
+          <div class="operations-agent-tool">
+            <span class="operations-agent-icon"><img src="assets/brands/openai-dots.png" width="24" height="24" alt=""></span>
+            <div><h4>OpenAI Dots</h4><p>반복 업무를 도구로 실행합니다.</p></div>
+          </div>
         </div>
       </div>
     </div>
-    <h3 class="operations-work-title">예약된 작업이 실행되면 Manager에서 결과를 봅니다.</h3>
-    <div class="operations-overview" id="automation-flow" data-motion-scene>
-      <ol class="operations-flow" aria-label="예약 실행부터 운영 확인까지">
-        <li>
-          <h3>작업 예약</h3>
-          <p>Argo Workflows가 수집·정제와 전략 작업을 정해진 일정에 시작합니다.</p>
-        </li>
-        <li>
-          <h3>실행 상태 기록</h3>
-          <p>Prometheus가 지표를 수집하고 Loki가 로그를 모읍니다. Grafana에서 두 기록을 함께 조회합니다.</p>
-        </li>
-        <li>
-          <h3>완료와 오류 알림</h3>
-          <p>Argo Events가 작업 완료 이벤트를 Slack에 전달합니다. Alertmanager는 경보를 운영자에게 전달합니다.</p>
-        </li>
-      </ol>
-      <div class="operations-console">
-        <div class="operations-console-heading">
-          <h3>Manager</h3>
-          <span>대시보드 구성도</span>
+    <section class="operations-story" id="automation-flow" aria-labelledby="operations-work-title" data-scroll-story data-steps="4">
+      <div class="operations-pin">
+        <h3 id="operations-work-title">예약 작업에서 운영 확인까지</h3>
+        <ol class="ops-progress" aria-hidden="true">
+          <li>예약 실행</li><li>지표·로그</li><li>알림</li><li>Manager</li>
+        </ol>
+        <div class="ops-frames">
+          <div class="ops-stage">
+            <h4>정해진 시간에 실행</h4>
+            <div class="ops-timer" aria-hidden="true"><i></i></div>
+            <span class="ops-tool">Argo Workflows</span>
+            <div class="ops-lanes">
+              <span>수집·정제</span><span>전략 실행</span>
+            </div>
+          </div>
+          <div class="ops-stage">
+            <h4>지표와 로그를 함께 조회</h4>
+            <div class="ops-telemetry">
+              <div><span class="ops-tool">Prometheus · 지표</span><div class="ops-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div><span class="ops-tool">Loki · 로그</span><div class="ops-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            </div>
+            <span class="ops-tool ops-destination">Grafana</span>
+          </div>
+          <div class="ops-stage">
+            <h4>완료와 오류 알림</h4>
+            <div class="ops-alerts">
+              <div><span>Argo Events</span><span class="ops-arrow" aria-hidden="true"></span><strong>Slack · 작업 완료</strong></div>
+              <div><span>Alertmanager</span><span class="ops-arrow" aria-hidden="true"></span><strong>운영자 · 경보</strong></div>
+            </div>
+          </div>
+          <div class="ops-stage">
+            <h4>Manager</h4>
+            <dl class="ops-dashboard">
+              <div><dt>계좌</dt><dd>잔고와 포지션</dd><span class="ops-bars" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div><dt>자산</dt><dd>계좌별 자산 추이</dd><svg viewBox="0 0 72 20" aria-hidden="true"><path d="M1 18 L12 15 L20 16 L30 8 L41 12 L52 5 L63 6 L71 1"/></svg></div>
+              <div><dt>연구</dt><dd>Kepler 진행과 평가 결과</dd><span class="ops-lines" aria-hidden="true"><i></i><i></i></span></div>
+            </dl>
+          </div>
         </div>
-        <dl>
-          <div><dt>계좌</dt><dd>잔고와 포지션</dd></div>
-          <div><dt>자산</dt><dd>계좌별 자산 추이</dd></div>
-          <div><dt>연구</dt><dd>Kepler 진행과 평가 결과</dd></div>
-        </dl>
       </div>
-    </div>
-    <div id="infrastructure-details" class="operations-stack" aria-labelledby="operations-stack-title">
-      <div class="operations-stack-intro">
-        <h3 id="operations-stack-title">COSMOS 기술 스택</h3>
-        <p>수집부터 연구·집행·운영까지, 각 기술이 맡는 역할입니다.</p>
-      </div>
+    </section>
+    <details id="infrastructure-details" class="operations-stack">
+      <summary class="operations-stack-intro"><h3 id="operations-stack-title">COSMOS 기술 스택</h3><span class="operations-stack-toggle" aria-hidden="true"></span></summary>
       <dl class="operations-stack-list">
         <div>
           <dt>시장 데이터 수집</dt>
@@ -474,7 +460,7 @@
         </div>
         <div>
           <dt>운영 대시보드·협업 도구</dt>
-          <dd><p class="operations-tools">Manager · FastAPI · Uvicorn · Jinja2 · Tailwind CSS · SQLite/aiosqlite · Redis · Paperclip · OpenAI Dots · Orca ADE</p><p>계좌와 연구 결과를 조회하고, 에이전트 업무와 코드 변경을 관리합니다.</p></dd>
+          <dd><p class="operations-tools">Manager · FastAPI · Uvicorn · Jinja2 · Tailwind CSS · SQLite/aiosqlite · Redis · Orca Bots · OpenAI Dots</p><p>계좌와 연구 결과를 조회하고, 에이전트 업무와 코드 변경을 관리합니다.</p></dd>
         </div>
         <div>
           <dt>배포·스케줄링</dt>
@@ -485,7 +471,7 @@
           <dd><p class="operations-tools">Prometheus · Grafana · Loki · Alertmanager · Argo Events · Slack</p><p>지표와 로그를 조회하고 워크플로 상태와 경보를 운영자에게 전달합니다.</p></dd>
         </div>
       </dl>
-    </div>
+    </details>
   </div>
 </section>
 </main>

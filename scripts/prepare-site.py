@@ -11,7 +11,7 @@ PUBLIC_FILES = (
     "diversification.js", "diversification.css",
     "listener-scene.css", "listener-scene.js", "sandbox-scroll.css", "sandbox-scroll.js", "scroll-story.js",
     "assets/diversification-demo.js", "assets/favicon.svg",
-    "assets/brands/paperclip.svg", "assets/brands/openai-dots.png", "assets/brands/orca.svg",
+    "assets/brands/openai-dots.png", "assets/brands/orca.svg",
     "assets/brown_mud_02.jpg", "assets/CREDITS.md",
 )
 
