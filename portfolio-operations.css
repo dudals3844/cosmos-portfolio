@@ -265,86 +265,143 @@
 @keyframes ops-shake { 0%, 50%, 100% { rotate: 0deg; } 10%, 30% { rotate: -14deg; } 20%, 40% { rotate: 13deg; } }
 @keyframes ops-ring { from { opacity: .75; scale: 1; } to { opacity: 0; scale: 2.1; } }
 
-/* Where Cosmos runs: one Kubernetes cluster, its master node and trading node in the cloud, its research worker a computer at home.
-   It shares the frame, captions and timing of the scene below (.ops-watch); --at counts captions and rests at 3 without motion. */
+/* The cloud and the local worker share one fixed map. Each link is traced once,
+   using the same scroll position as its caption. Motion off shows the completed map. */
 .ops-fleet {
-  --master: clamp(0, calc(var(--at) / .25), 1);
-  --join: clamp(0, calc((var(--at) - .4) / .45), 1);
-  --research: clamp(0, calc((var(--at) - 1) / .2), 1);
-  --jobs: clamp(0, calc((var(--at) - 1.15) / .7), 1);
-  --trade: clamp(0, calc((var(--at) - 2) / .2), 1);
-  --deploy: clamp(0, calc((var(--at) - 2.1) / .45), 1);
-  --steady: clamp(0, calc((var(--at) - 2.6) / .15), 1);
+  --boot: clamp(0, calc(var(--at) / .65), 1);
+  --join-travel: clamp(0, calc((var(--at) - 1) / .7), 1);
+  --research-work: clamp(0, calc((var(--at) - 1.12) / .66), 1);
+  --trade-travel: clamp(0, calc((var(--at) - 2) / .56), 1);
+  --trading: clamp(0, calc((var(--at) - 2.45) / .34), 1);
+  --fleet-blue: #a3cfdc;
+  --fleet-green: #b5d4ad;
 }
-.sandbox-scroll.ops-fleet .sandbox-scroll-steps li:nth-child(3)::before { background: #b5d4a0; }
-/* The zones are boxes behind the nodes, each named on its top edge. */
-.fleet-map { grid-template: "research master trader" auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); padding-top: 3.3rem; }
-.fleet-zone { grid-row: 1; z-index: 0; margin: -1.6rem -.55rem -.55rem; padding: .3rem .6rem; border: 1px dashed #7b9c8170; border-radius: .9rem; color: #94afbd; font-size: clamp(.6rem, 1.2vw, .72rem); letter-spacing: .06em; }
-.fleet-zone-local { grid-column: 1; }
-/* The cloud zone is a soft cloud: one silhouette drawn three times (shadowed body, lit middle, bright rim), each roughened
-   by turbulence noise so its edge is fluffy (after css-tricks.com/drawing-realistic-clouds-with-svg-and-css).
-   The filters never animate, only the layers drift at different speeds, which is cheap and reads as depth.
-   It fades in with the master node; a few sparks rise through it while motion is on. */
-.fleet-zone-cloud { grid-column: 2 / 4; position: relative; isolation: isolate; border: 0; text-align: center; color: #cfe4ee; }
-.fleet-cloud { position: absolute; inset: -2.9rem -.6rem -.3rem; z-index: -1; width: calc(100% + 1.2rem); height: calc(100% + 3.2rem); overflow: visible; pointer-events: none;
-  opacity: calc(.2 + .8 * var(--master)); scale: calc(.95 + .05 * var(--master)); }
-.fleet-cloud-back { fill: #2f5468; opacity: .78; }
-.fleet-cloud-mid { fill: #7fa8bd; opacity: .3; }
-.fleet-cloud-rim { fill: #eaf6fb; opacity: .17; }
-.fleet-sparks { fill: #d9f1ff; opacity: 0; }
-.fleet-cloud-phone { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not(:has(body.motion-paused)) .fleet-cloud use { animation: fleet-drift 14s ease-in-out infinite alternate; }
-  html.js:not(:has(body.motion-paused)) .fleet-cloud-mid { animation-duration: 10s; animation-delay: -4s; }
-  html.js:not(:has(body.motion-paused)) .fleet-cloud-rim { animation-duration: 7s; animation-delay: -2s; }
-  html.js:not(:has(body.motion-paused)) .fleet-sparks { opacity: var(--master); }
-  html.js:not(:has(body.motion-paused)) .fleet-sparks circle { animation: fleet-spark 4.5s ease-out infinite; }
-  html.js:not(:has(body.motion-paused)) .fleet-sparks circle:nth-child(2) { animation-delay: -1.2s; }
-  html.js:not(:has(body.motion-paused)) .fleet-sparks circle:nth-child(3) { animation-delay: -2.4s; }
-  html.js:not(:has(body.motion-paused)) .fleet-sparks circle:nth-child(4) { animation-delay: -3.5s; }
+.ops-fleet h3 { word-break: keep-all; text-wrap: balance; }
+.fleet-map {
+  position: relative;
+  width: min(100%, 52rem);
+  margin-inline: auto;
+  background: radial-gradient(circle, #8daaa12c 1px, transparent 1.3px) center / 18px 18px;
+  border-block: 1px solid var(--operations-rule);
 }
-@keyframes fleet-drift { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
-@keyframes fleet-spark { from { transform: translateY(30px); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(-60px); opacity: 0; } }
-@media (max-width: 600px) {
-  .fleet-cloud { inset: -2.4rem -.4rem -.2rem; width: calc(100% + .8rem); height: calc(100% + 2.6rem); }
-  .fleet-cloud-wide { display: none; }
-  .fleet-cloud-phone { display: inline; }
+.fleet-library { position: absolute; overflow: hidden; }
+.fleet-drawing { display: block; width: 100%; height: auto; }
+.fleet-small { display: none; }
+.fleet-cloud-boundary { fill: #192d36; stroke: #729eac; stroke-width: 1.2; }
+.fleet-local-boundary { fill: #192821; stroke: #819f88; stroke-dasharray: 4 5; }
+.fleet-route {
+  fill: none;
+  stroke: #91a6a5;
+  stroke-opacity: .67;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: .012 .023;
 }
-.fleet-map .ops-node { grid-row: 1; z-index: 1; }
-.fleet-research { grid-area: research; --on: var(--research); }
-.fleet-master { grid-area: master; --on: var(--master); }
-.fleet-trader { grid-area: trader; --on: var(--trade); }
-.fleet-map .operations-agent-icon svg { width: 58%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-/* The research jobs fill the worker one after another. */
-.fleet-jobs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: .55rem; }
-.fleet-jobs i { --done: clamp(0, calc(var(--jobs) * 6 - var(--k, 0)), 1); height: 6px; border-radius: 2px; background: color-mix(in srgb, #9fd39a calc(var(--done) * 100%), #4c6166); }
-.fleet-jobs i:nth-child(2) { --k: 1; } .fleet-jobs i:nth-child(3) { --k: 2; } .fleet-jobs i:nth-child(4) { --k: 3; }
-.fleet-jobs i:nth-child(5) { --k: 4; } .fleet-jobs i:nth-child(6) { --k: 5; }
-/* A wire leaves its node's right edge for the next node: drawn as it is made, with a deployment travelling on the second. */
-.fleet-wire { --lit: 0; --go: 0; position: absolute; top: 50%; left: 100%; width: var(--gap-x); height: 1px; background: #5e7b8559; }
-.fleet-wire::before { content: ""; position: absolute; inset: 0; background: #b9dcae; transform: scaleX(var(--lit)); transform-origin: left; }
-.fleet-wire::after { content: ""; position: absolute; top: 50%; left: calc(var(--go) * 100%); width: .5rem; aspect-ratio: 1; border-radius: 50%; background: #dfeccc; box-shadow: 0 0 .7rem #b9dcae; translate: -50% -50%; opacity: clamp(0, calc(5 * var(--go) * (1 - var(--go))), 1); }
-.fleet-wire em { position: absolute; bottom: .4rem; left: 50%; color: #b9dcae; font-size: clamp(.58rem, 1.1vw, .68rem); font-style: normal; white-space: nowrap; translate: -50% 0; opacity: var(--lit); }
-.fleet-wire-join { --lit: var(--join); }
-.fleet-wire-deploy { --lit: var(--deploy); --go: var(--deploy); }
-/* The trading node's pulse is drawn in as it starts, then holds steady. */
-.fleet-beat { grid-column: 1 / -1; width: 100%; height: 1rem; margin-top: .5rem; fill: none; stroke: #9fd39a; stroke-width: 1.4; stroke-linejoin: round; clip-path: inset(0 calc(100% * (1 - var(--trade))) 0 0); }
-.fleet-ok { grid-column: 1 / -1; justify-self: start; margin-top: .4rem; padding: .12rem .45rem; border: 1px solid #b9dcae80; border-radius: 99px; color: #cfe8c2; font-size: .64rem; opacity: var(--steady); }
-.fleet-ok::before { content: ""; display: inline-block; width: .4rem; aspect-ratio: 1; margin-right: .3rem; border-radius: 50%; background: #9fd39a; vertical-align: .05em; }
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not(:has(body.motion-paused)) .fleet-ok::before { animation: fleet-beat 1.6s ease-in-out infinite; }
+.fleet-join { --travel: var(--join-travel); color: var(--fleet-green); }
+.fleet-trade { --travel: var(--trade-travel); color: var(--fleet-blue); }
+.fleet-trail {
+  stroke: currentColor;
+  stroke-opacity: .96;
+  stroke-width: 1.8;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--travel));
 }
-@keyframes fleet-beat { 50% { opacity: .35; } }
-@media (max-width: 600px) {
-  /* Three columns on a phone: narrower gaps give the names their width, and a name breaks between words only. */
-  .fleet-map { --gap-x: 1.7rem; padding-top: 2.7rem; word-break: keep-all; }
-  .fleet-map .ops-node b { font-size: .7rem; }
-  .fleet-zone { margin: -1.4rem -.35rem -.35rem; padding: .25rem .4rem; }
-  .fleet-jobs { justify-self: stretch; }
-  .fleet-ok { justify-self: center; padding: .1rem .3rem; font-size: .56rem; white-space: nowrap; }
-  .fleet-ok::before { width: .32rem; margin-right: .2rem; }
+.fleet-signal {
+  stroke: #eff8e9;
+  stroke-opacity: 1;
+  stroke-width: 4;
+  stroke-dasharray: .045 1.05;
+  stroke-dashoffset: calc(-.955 * var(--travel));
+  opacity: clamp(0, calc(6 * var(--travel) * (1 - var(--travel))), 1);
 }
-/* The smallest phones have no room for the wire names; the captions say the same. */
-@media (max-width: 400px) {
-  .fleet-wire em { display: none; }
+.fleet-master { --lit: var(--boot); --tone: var(--fleet-blue); }
+.fleet-research { --lit: var(--research-work); --tone: var(--fleet-green); }
+.fleet-trader { --lit: var(--trading); --tone: var(--fleet-blue); }
+.fleet-device {
+  fill: color-mix(in srgb, var(--tone) calc(5% + var(--lit) * 12%), #122025);
+  stroke: color-mix(in srgb, var(--tone) calc(38% + var(--lit) * 62%), #617a7d);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fleet-detail, .fleet-vent, .fleet-work-trace { fill: none; }
+.fleet-vent { opacity: .55; }
+.fleet-boot-line {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: clamp(0, calc(1 - 2 * var(--boot)), 1);
+}
+.fleet-boot-second { stroke-dashoffset: clamp(0, calc(2 - 2 * var(--boot)), 1); }
+.fleet-lamps { stroke: none; fill: var(--tone); opacity: calc(.3 + .7 * var(--lit)); }
+.fleet-work-trace { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--lit)); }
+.fleet-orders { opacity: calc(.32 + .68 * var(--lit)); }
+.fleet-orders g {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(clamp(.3, calc(3 * var(--lit) - var(--index, 0)), 1));
+}
+.fleet-orders g:nth-child(2) { --index: 1; }
+.fleet-orders g:nth-child(3) { --index: 2; }
+.fleet-candles { stroke-width: 5; }
+.fleet-zone, .fleet-label {
+  position: absolute;
+  translate: -50% 0;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.fleet-zone {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  font-size: clamp(.8rem, 1.5vw, .96rem);
+  font-weight: 500;
+}
+.fleet-zone svg {
+  width: 1.22em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+.fleet-zone-cloud { top: 17%; left: 66%; color: var(--fleet-blue); }
+.fleet-zone-local { top: 24%; left: 14.75%; color: var(--fleet-green); }
+.fleet-label {
+  top: 67%;
+  display: grid;
+  justify-items: center;
+  gap: .2em;
+  color: #e0ebe3;
+  font-size: clamp(.875rem, 1.6vw, 1.05rem);
+}
+.fleet-label b { font-weight: 600; }
+.fleet-label small { color: #b1c3c1; font-size: .85em; }
+.fleet-label-master { left: 54.625%; }
+.fleet-label-trader { left: 81.5%; }
+.fleet-label-research { left: 14.75%; }
+.sandbox-scroll.ops-fleet .sandbox-scroll-steps li::before,
+.sandbox-scroll.ops-fleet .sandbox-scroll-steps li:nth-child(3)::before {
+  background: var(--fleet-blue); border-color: var(--fleet-blue);
+}
+.sandbox-scroll.ops-fleet .sandbox-scroll-steps li:nth-child(2)::before {
+  background: var(--fleet-green); border-color: var(--fleet-green);
+}
+
+/* Stack the two environments on phones; all node labels stay at reading size. */
+@media (max-width: 680px) {
+  .fleet-map { width: min(100%, 25rem); }
+  .fleet-wide { display: none; }
+  .fleet-small { display: block; }
+  .fleet-zone-cloud { left: 50%; top: 12%; }
+  .fleet-zone-local, .fleet-label-research { left: 42%; translate: 0; }
+  .fleet-zone-local { top: 69%; }
+  .fleet-label-research { top: 78%; justify-items: start; }
+  .fleet-label-master, .fleet-label-trader { top: 44%; }
+  .fleet-label-master { left: 27.94%; }
+  .fleet-label-trader { left: 70%; }
+}
+@media (max-width: 360px) {
+  .fleet-zone-local, .fleet-label-research { left: 39%; }
+  .fleet-label { gap: .05em; }
+  .fleet-label-master, .fleet-label-trader { top: 43%; }
 }

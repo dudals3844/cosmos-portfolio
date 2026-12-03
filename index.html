@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#080a10"><meta name="description" content="최영민의 포트폴리오 — 하나의 질문에서 시작해, 검증 가능한 AI 시스템으로.">
 <title>최영민 · Cosmos 포트폴리오</title>
-<script src="i18n-en.js?v=6"></script>
+<script src="i18n-en.js?v=7"></script>
 <script src="i18n.js?v=4"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="paper-escape.css?v=136">
 <link rel="stylesheet" href="diversification.css?v=142">
 <link rel="stylesheet" href="portfolio-data.css?v=142">
-<link rel="stylesheet" href="portfolio-operations.css?v=154">
+<link rel="stylesheet" href="portfolio-operations.css?v=156">
 <script src="flower3d.js?v=136" defer></script>
 <script src="scroll-progress.js?v=1" defer></script>
 <script src="app.js?v=143" defer></script>
@@ -430,26 +430,66 @@
       <div class="sandbox-scroll-pin">
         <span class="story-meter" data-story-meter aria-hidden="true"></span>
         <h3 id="operations-fleet-title">클라우드와 로컬을 하나의 클러스터로</h3>
-        <div class="ops-map fleet-map" aria-hidden="true">
-          <span class="fleet-zone fleet-zone-local">로컬</span>
-          <span class="fleet-zone fleet-zone-cloud"><svg class="fleet-cloud" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fleet-fluff-a" x="-20%" y="-40%" width="140%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="46"/><feGaussianBlur stdDeviation="5"/></filter><filter id="fleet-fluff-b" x="-20%" y="-40%" width="140%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="21"/><feDisplacementMap in="SourceGraphic" scale="34"/><feGaussianBlur stdDeviation="7"/></filter><g id="fleet-shape-wide"><ellipse cx="300" cy="236" rx="282" ry="62"/><circle cx="72" cy="206" r="52"/><circle cx="160" cy="166" r="74"/><circle cx="278" cy="122" r="96"/><circle cx="414" cy="142" r="80"/><circle cx="524" cy="192" r="58"/></g><g id="fleet-shape-phone"><ellipse cx="300" cy="236" rx="290" ry="66"/><ellipse cx="150" cy="178" rx="150" ry="62"/><ellipse cx="450" cy="170" rx="150" ry="66"/><ellipse cx="300" cy="118" rx="226" ry="88"/></g></defs><g class="fleet-cloud-wide"><g transform="translate(0 6)"><use class="fleet-cloud-back" href="#fleet-shape-wide" filter="url(#fleet-fluff-a)"/></g><g transform="translate(30 -6) scale(.9)"><use class="fleet-cloud-mid" href="#fleet-shape-wide" filter="url(#fleet-fluff-b)"/></g><g transform="translate(70 -14) scale(.78)"><use class="fleet-cloud-rim" href="#fleet-shape-wide" filter="url(#fleet-fluff-b)"/></g></g><g class="fleet-cloud-phone"><g transform="translate(0 6)"><use class="fleet-cloud-back" href="#fleet-shape-phone" filter="url(#fleet-fluff-a)"/></g><g transform="translate(30 -6) scale(.9)"><use class="fleet-cloud-mid" href="#fleet-shape-phone" filter="url(#fleet-fluff-b)"/></g><g transform="translate(70 -14) scale(.78)"><use class="fleet-cloud-rim" href="#fleet-shape-phone" filter="url(#fleet-fluff-b)"/></g></g><g class="fleet-sparks"><circle cx="300" cy="110" r="2.4"/><circle cx="262" cy="150" r="1.8"/><circle cx="342" cy="138" r="2"/><circle cx="318" cy="180" r="1.6"/></g></svg>클라우드</span>
-          <div class="ops-node fleet-research">
-            <span class="operations-agent-icon"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg></span>
-            <b>연구용 컴퓨터</b><small>연구 작업</small>
-            <span class="fleet-jobs"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <i class="fleet-wire fleet-wire-join"><em>연결</em></i>
-          </div>
-          <div class="ops-node fleet-master">
-            <span class="operations-agent-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01"/></svg></span>
-            <b>마스터 노드</b><small>컨트롤 플레인</small>
-            <i class="fleet-wire fleet-wire-deploy"><em>배포</em></i>
-          </div>
-          <div class="ops-node fleet-trader">
-            <span class="operations-agent-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01"/></svg></span>
-            <b>거래 노드</b><small>주문 실행</small>
-            <svg class="fleet-beat" viewBox="0 0 60 16" preserveAspectRatio="none"><path pathLength="1" d="M1 9h14l3-6 4 11 3-5h10l3-4 3 7 3-2h15"/></svg>
-            <span class="fleet-ok">정상</span>
-          </div>
+        <div class="fleet-map" aria-hidden="true">
+          <svg class="fleet-library" width="0" height="0" focusable="false">
+            <defs>
+              <symbol id="fleet-cloud" viewBox="0 0 500 212" preserveAspectRatio="none">
+                <path d="M68 207C32 207 7 183 7 151c0-25 14-46 38-55-4-33 22-59 56-57 18-26 52-34 79-20 28-21 70-17 94 9 26-12 57-5 75 13 37-13 75 8 81 43 35 0 62 27 62 60 0 36-26 63-65 63Z"/>
+              </symbol>
+              <g id="fleet-control" class="fleet-device">
+                <rect x="-33" y="-28" width="66" height="23" rx="5"/>
+                <rect x="-33" y="0" width="66" height="23" rx="5"/>
+                <path d="M-9 24v6H9v-6m-28 7h38" class="fleet-detail"/>
+                <path d="M-9-16h29M-9 12h29" class="fleet-vent"/>
+                <path d="M-9-16h29" pathLength="1" class="fleet-boot-line"/>
+                <path d="M-9 12h29" pathLength="1" class="fleet-boot-line fleet-boot-second"/>
+                <g class="fleet-lamps"><circle cx="-22" cy="-16" r="2.2"/><circle cx="-22" cy="12" r="2.2"/></g>
+              </g>
+              <g id="fleet-worker" class="fleet-device">
+                <rect x="-34" y="-28" width="68" height="43" rx="5"/>
+                <path d="M-5 16v8m10-8v8m-19 2h28" class="fleet-detail"/>
+                <path d="M-26-19h11m-11 5h6" class="fleet-vent"/>
+                <path class="fleet-work-trace" pathLength="1" d="m-25 4 10-6 6 3 9-9 7 4 14-12"/>
+              </g>
+              <g id="fleet-execution" class="fleet-device">
+                <rect x="-32" y="-28" width="64" height="54" rx="5"/>
+                <path d="M-32 13h64M-11 20h29" class="fleet-vent"/>
+                <g class="fleet-orders">
+                  <g><path d="M-17 4v-17"/><path d="M-17-1v-6" class="fleet-candles"/></g>
+                  <g><path d="M0 4v-22"/><path d="M0-3v-8" class="fleet-candles"/></g>
+                  <g><path d="M17-2v-20"/><path d="M17-7v-7" class="fleet-candles"/></g>
+                </g>
+                <circle class="fleet-lamps" cx="-21" cy="20" r="2"/>
+              </g>
+              <path id="fleet-join-wide" pathLength="1" d="M152 124h66q8 0 14-6l12-12q6-6 14-6h83q8 0 14 6l12 12q6 6 14 6h22"/>
+              <path id="fleet-trade-wide" pathLength="1" d="M470 124h150"/>
+              <path id="fleet-join-small" pathLength="1" d="M52 209H34q-9 0-9-9V93q0-9 9-9h35"/>
+              <path id="fleet-trade-small" pathLength="1" d="M120 84h94"/>
+            </defs>
+          </svg>
+          <svg class="fleet-drawing fleet-wide" viewBox="0 0 800 242" focusable="false">
+            <rect class="fleet-local-boundary" x="19" y="47" width="202" height="170" rx="18"/>
+            <use href="#fleet-cloud" class="fleet-cloud-boundary" x="267" y="3" width="520" height="220"/>
+            <g class="fleet-route fleet-join"><use href="#fleet-join-wide"/><use class="fleet-trail" href="#fleet-join-wide"/><use class="fleet-signal" href="#fleet-join-wide"/></g>
+            <g class="fleet-route fleet-trade"><use href="#fleet-trade-wide"/><use class="fleet-trail" href="#fleet-trade-wide"/><use class="fleet-signal" href="#fleet-trade-wide"/></g>
+            <use href="#fleet-worker" class="fleet-research" transform="translate(118 124)"/>
+            <use href="#fleet-control" class="fleet-master" transform="translate(437 124)"/>
+            <use href="#fleet-execution" class="fleet-trader" transform="translate(652 124)"/>
+          </svg>
+          <svg class="fleet-drawing fleet-small" viewBox="0 0 340 256" focusable="false">
+            <use href="#fleet-cloud" class="fleet-cloud-boundary" x="2" y="0" width="336" height="164"/>
+            <rect class="fleet-local-boundary" x="10" y="169" width="320" height="80" rx="13"/>
+            <g class="fleet-route fleet-join"><use href="#fleet-join-small"/><use class="fleet-trail" href="#fleet-join-small"/><use class="fleet-signal" href="#fleet-join-small"/></g>
+            <g class="fleet-route fleet-trade"><use href="#fleet-trade-small"/><use class="fleet-trail" href="#fleet-trade-small"/><use class="fleet-signal" href="#fleet-trade-small"/></g>
+            <use href="#fleet-worker" class="fleet-research" transform="translate(79 209) scale(.8)"/>
+            <use href="#fleet-control" class="fleet-master" transform="translate(95 84) scale(.75)"/>
+            <use href="#fleet-execution" class="fleet-trader" transform="translate(238 84) scale(.75)"/>
+          </svg>
+          <span class="fleet-zone fleet-zone-cloud"><svg viewBox="0 0 24 16"><path d="M6 14a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.5-1A5 5 0 1 1 19 14Z"/></svg>클라우드</span>
+          <span class="fleet-zone fleet-zone-local"><svg viewBox="0 0 24 18"><path d="m2 9 10-7 10 7M5 7v9h14V7"/></svg>로컬</span>
+          <span class="fleet-label fleet-label-master"><b>마스터 노드</b><small>컨트롤 플레인</small></span>
+          <span class="fleet-label fleet-label-trader"><b>거래 노드</b><small>주문 실행</small></span>
+          <span class="fleet-label fleet-label-research"><b>연구용 컴퓨터</b><small>연구 작업</small></span>
         </div>
         <ol class="sandbox-scroll-steps">
           <li><strong>마스터 노드는 클라우드에 둡니다.</strong><span>Kubernetes 컨트롤 플레인 · Pulumi로 구성</span></li>
