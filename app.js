@@ -200,14 +200,11 @@
     if (!story) return;
     const pin = story.querySelector('.cosmos-pin');
     const progress = paused ? 1 : Math.max(0, Math.min(1, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
-    const grow = Math.max(0, Math.min(1, (progress - .08) / .26));
-    const intro = Math.max(0, Math.min(1, 1 - (progress - .03) / .16));
+    const grow = Math.min(1, progress / .30);
     const eased = grow * grow * (3 - 2 * grow);
     const minFont = 30;
     const maxFont = Math.min(104, innerWidth * .14);
     story.querySelector('.cosmos-wordmark h2').style.fontSize = `${minFont + (maxFont - minFont) * eased}px`;
-    pin.style.setProperty('--intro-opacity', intro.toFixed(3));
-    pin.style.setProperty('--wordmark-opacity', String(Math.min(1, grow * 3)));
     pin.style.setProperty('--name-top', `${55 - eased * 40}svh`);
     pin.style.setProperty('--name-progress', `${progress * 100}%`);
     pin.style.setProperty('--scene-opacity', `${.96 * eased}`);
