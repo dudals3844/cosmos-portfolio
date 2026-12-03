@@ -628,6 +628,8 @@ body.motion-paused .decision-hub rect{animation:none}
 .evaluation-metrics li {
   display:grid;
   gap:.28rem;
+  /* A label that wraps makes its neighbours taller; theirs stay under the chart instead of sinking to the middle. */
+  align-content:start;
   justify-items:start;
   padding:.08rem .45rem;
   border-inline-start:1px solid #738d812e;
@@ -801,6 +803,12 @@ body.motion-paused .decision-hub rect{animation:none}
   stroke-width:1.7;
   stroke-linecap:round;
   stroke-linejoin:round;
+}
+/* Four across, each metric has the room to read as a small chart, and the row stands as tall as the two below it.
+   A window too short to hold the taller frame above the timeline keeps the compact row. */
+@media (min-width:651px) and (min-height:600px) {
+  .evaluation-metrics li { gap:.55rem; padding-block:.4rem; }
+  .evaluation-metrics svg { width:4.2rem; height:1.75rem; stroke-width:1.05; }
 }
 @media (prefers-reduced-motion:no-preference) and (min-height:540px) {
   html.js body:not(.motion-paused) .evaluation-metrics svg {
