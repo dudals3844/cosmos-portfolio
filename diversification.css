@@ -149,3 +149,61 @@ html:not(.js) .mix-copy article,body.motion-paused .mix-copy article{margin-bott
   .order-flow ol { grid-template-columns: 1fr; }
   .order-flow li { padding: 20px 0; border-bottom: 1px solid #84988733; }
 }
+
+/* Follow the same order from allocation to account update. */
+.order-flow ol {
+  position: relative;
+  --route-color: #ddedb1;
+}
+.order-flow li { position: relative; padding-top: 30px; }
+.order-flow li::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--route-color);
+  background: #334339;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .order-flow ol.is-in-view::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    height: 3px;
+    width: 12%;
+    background: linear-gradient(90deg, transparent, var(--route-color));
+    animation: order-transit 4.8s ease-in-out infinite;
+  }
+}
+@keyframes order-transit {
+  0%, 10% { left: 0; width: 0; opacity: 0; }
+  18% { opacity: 1; }
+  47%, 54% { left: 24%; width: 9.33%; }
+  82% { left: 57.33%; width: 9.33%; opacity: 1; }
+  95%, 100% { left: 66.66%; width: 0; opacity: 0; }
+}
+@media (max-width: 760px) {
+  .order-flow ol { border-top: 0; border-left: 1px solid #84988766; }
+  .order-flow li { padding: 0 0 28px 22px; border: 0; }
+  .order-flow li::before { left: -5px; top: .35em; }
+  .order-flow li:last-child { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  body:not(.motion-paused) .order-flow ol.is-in-view::before {
+    left: -2px;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, var(--route-color));
+    animation-name: order-transit-down;
+  }
+}
+@keyframes order-transit-down {
+  0%, 10% { top: 0; height: 0; opacity: 0; }
+  18% { opacity: 1; }
+  45%, 55% { top: 28%; height: 8%; }
+  80% { top: 64%; height: 8%; opacity: 1; }
+  95%, 100% { top: 73%; height: 0; opacity: 0; }
+}

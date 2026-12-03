@@ -8,14 +8,14 @@
 <title>최영민 · Cosmos 포트폴리오</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=138">
-<link rel="stylesheet" href="research-system.css?v=139">
+<link rel="stylesheet" href="research-system.css?v=140">
 <link rel="stylesheet" href="paper-blackhole.css?v=136">
 <link rel="stylesheet" href="paper-escape.css?v=136">
-<link rel="stylesheet" href="diversification.css?v=139">
-<link rel="stylesheet" href="portfolio-data.css?v=139">
-<link rel="stylesheet" href="portfolio-operations.css?v=139">
+<link rel="stylesheet" href="diversification.css?v=140">
+<link rel="stylesheet" href="portfolio-data.css?v=140">
+<link rel="stylesheet" href="portfolio-operations.css?v=140">
 <script src="flower3d.js?v=136" defer></script>
-<script src="app.js?v=138" defer></script>
+<script src="app.js?v=140" defer></script>
 <script src="paper-orbit.js?v=136" defer></script>
 <script src="paper-sheets.js?v=136" defer></script>
 <script src="paper-blackhole.js?v=136" defer></script>
@@ -31,7 +31,7 @@
 <nav class="chapter-nav" aria-label="챕터 이동">
   <a href="#hello" class="active" aria-label="인사" title="인사"><span>00</span><i></i></a>
   <a href="#cosmos-name" aria-label="포트폴리오 이름" title="포트폴리오 이름"><span>01</span><i></i></a>
-  <a href="#data" aria-label="전체 구조와 시장 데이터" title="전체 구조와 시장 데이터"><span>02</span><i></i></a>
+  <a href="#data" aria-label="시장 데이터 수집·정제" title="시장 데이터 수집·정제"><span>02</span><i></i></a>
   <a href="#agents" aria-label="샌드박스 연구와 검증" title="샌드박스 연구와 검증"><span>03</span><i></i></a>
   <a href="#diversification" aria-label="전략 실행과 주문" title="전략 실행과 주문"><span>04</span><i></i></a>
   <a href="#automation" aria-label="운영 화면과 기술 스택" title="운영 화면과 기술 스택"><span>05</span><i></i></a>
@@ -58,92 +58,51 @@
     <div class="naming-progress" aria-hidden="true"><span>SCROLL TO DISCOVER</span><i></i></div>
   </div>
 </section>
-<section class="chapter portfolio-data" id="data" data-title="데이터 수집·정제" aria-labelledby="portfolio-flow-title">
+<section class="chapter portfolio-data" id="data" data-title="데이터 수집·정제" aria-labelledby="portfolio-data-title">
   <div class="portfolio-data-inner">
-    <h2 id="portfolio-flow-title">시장 데이터에서 전략 운영까지</h2>
-    <p class="portfolio-data-lead">COSMOS는 시장 데이터를 모으고, 투자 아이디어를 검증하고, 전략의 실행과 주문 결과를 확인하는 시스템입니다.</p>
+    <h2 id="portfolio-data-title">시장 데이터 수집·정제</h2>
+    <p class="portfolio-data-lead">거래소와 데이터 제공처마다 가격과 거래량을 보내는 시각이 다릅니다. 같은 시점의 자산을 비교할 수 있도록 공통 시간축으로 정렬합니다.</p>
 
-    <nav class="portfolio-flow" aria-label="COSMOS 전체 흐름">
-      <ol>
-        <li>
-          <a href="#data-pipeline">
-            <strong>수집·정제</strong>
-            <span>Listener · Preprocessor</span>
-            <b aria-hidden="true">↗</b>
-          </a>
-        </li>
-        <li>
-          <a href="#agents">
-            <strong>연구·검증</strong>
-            <span>RAGFlow · Kepler</span>
-            <b aria-hidden="true">↗</b>
-          </a>
-        </li>
-        <li>
-          <a href="#diversification">
-            <strong>전략·주문</strong>
-            <span>Thinker · Trader</span>
-            <b aria-hidden="true">↗</b>
-          </a>
-        </li>
-        <li>
-          <a href="#automation">
-            <strong>운영 확인</strong>
-            <span>Manager</span>
-            <b aria-hidden="true">↗</b>
-          </a>
-        </li>
-      </ol>
-    </nav>
-
-    <div class="portfolio-data-pipeline" id="data-pipeline">
-      <div class="portfolio-data-copy">
-        <h3>시장 데이터를 전략이 읽을 수 있는 형태로 만듭니다</h3>
-        <p>거래소와 데이터 제공처마다 가격을 보내는 형식과 주기가 다릅니다. Listener가 원본을 수집하면 Preprocessor가 종목과 시각을 맞춰 하나의 연구용 데이터셋으로 만듭니다.</p>
+    <figure class="portfolio-data-scene" id="data-pipeline" data-motion-scene aria-labelledby="data-timeline-caption">
+      <figcaption id="data-timeline-caption">
+        <strong>흩어진 시세를 하나의 시간축으로</strong>
+        <span>Listener 수집 <span aria-hidden="true">→</span> Preprocessor 정렬</span>
+      </figcaption>
+      <div class="data-timeline" aria-hidden="true">
+        <div class="data-timeline-labels"><span>거래소 A</span><span>거래소 B</span><span>제공처 C</span></div>
+        <div class="data-timeline-values">
+          <div class="data-timeline-grid"></div>
+          <div class="data-timeline-row"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="data-timeline-row"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="data-timeline-row"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <span class="data-timeline-axis">시간</span>
+        <div class="data-timeline-ticks"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div>
       </div>
-      <ol class="portfolio-data-stages" aria-label="시장 데이터 처리 순서">
-        <li>
-          <div class="portfolio-data-steps">
-            <h4>Listener</h4>
-            <p>공급처별 어댑터로 가격과 거래량을 수집하고, 원본과 수집 상태를 스트림에 전달합니다.</p>
-            <ul class="portfolio-data-tools" aria-label="수집 기술 스택">
-              <li>Python</li>
-              <li>Client / Broker</li>
-              <li>Redis Streams</li>
-            </ul>
-          </div>
-          <div class="portfolio-data-sample portfolio-data-source" aria-hidden="true">
-            <b>공급처별 시계열</b>
-            <span><i></i><i></i><i></i><i></i><i></i></span>
-            <span><i></i><i></i><i></i><i></i><i></i></span>
-            <span><i></i><i></i><i></i><i></i><i></i></span>
-          </div>
-        </li>
-        <li>
-          <div class="portfolio-data-steps">
-            <h4>Preprocessor</h4>
-            <p>데이터를 공통 시간축에 정렬하고 수익률과 거래량 패널을 만듭니다. 연구와 전략 실행이 이 정제 데이터를 읽습니다.</p>
-            <ul class="portfolio-data-tools" aria-label="정제·저장 기술 스택">
-              <li>pandas</li>
-              <li>PyArrow</li>
-              <li>Parquet</li>
-              <li>LZ4</li>
-            </ul>
-          </div>
-          <div class="portfolio-data-sample portfolio-data-aligned" aria-hidden="true">
-            <b>공통 시간축</b>
-            <span><i></i><i></i><i></i><i></i><i></i></span>
-            <span><i></i><i></i><i></i><i></i><i></i></span>
-            <span><i></i><i></i><i></i><i></i><i></i></span>
-          </div>
-        </li>
-      </ol>
+    </figure>
+
+    <div class="portfolio-data-services">
+      <article>
+        <h3>Listener</h3>
+        <p>공급처별 어댑터로 가격과 거래량을 수집하고, 원본과 수집 상태를 스트림에 전달합니다.</p>
+        <ul class="portfolio-data-tools" aria-label="수집 기술 스택">
+          <li>Python</li><li>Client / Broker</li><li>Redis Streams</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Preprocessor</h3>
+        <p>종목과 시각을 맞추고 수익률과 거래량 패널을 만듭니다. 연구와 전략 실행이 이 데이터를 읽습니다.</p>
+        <ul class="portfolio-data-tools" aria-label="정제·저장 기술 스택">
+          <li>pandas</li><li>PyArrow</li><li>Parquet</li><li>LZ4</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
-<section id="agents" class="chapter system-chapter" data-title="샌드박스 연구">
+<section id="agents" class="chapter system-chapter" data-title="연구·검증" aria-labelledby="research-title">
   <div class="system-intro">
-    <h2>같은 가설을 격리된 환경에서 비교합니다.</h2>
+    <h2 id="research-title">연구·검증</h2>
+    <p class="research-lead">같은 가설을 격리된 환경에서 비교합니다.</p>
     <p>논문에서 아이디어를 찾고 가설과 판정 기준을 먼저 기록합니다. Kepler는 연구용 데이터만 샌드박스에 제공하고, 평가 환경에서 고정된 코드를 검증합니다.</p>
   </div>
   <article id="research-case" class="research-case" aria-label="샌드박스 연구 과정">
@@ -175,20 +134,30 @@
           <h3 id="sandbox-isolation-title">연구 데이터와 평가 데이터를 분리합니다.</h3>
           <p>Kepler가 연구 구간의 스냅샷을 고정합니다. 에이전트는 격리된 Kubernetes Job에서 이 데이터로 전략을 작성합니다.</p>
         </div>
-        <ol class="sandbox-steps">
-          <li>
+        <ol class="sandbox-steps" data-motion-scene>
+          <li class="sandbox-job">
+            <span class="sandbox-job-kind">연구 Job</span>
             <strong>연구 구간 (IS)</strong>
-            <p>연구 샌드박스에서 가설을 구현하고 대조군과 비교합니다.</p>
+            <div class="sandbox-mount"><span aria-hidden="true">↓</span> IS 마운트 <small>읽기 전용</small></div>
+            <p>에이전트는 이 데이터로 가설을 구현하고 비교합니다. 연구 네트워크는 허용된 게이트만 사용합니다.</p>
           </li>
-          <li>
+          <li class="sandbox-freeze">
+            <span class="sandbox-job-kind">연구 종료</span>
             <strong>코드 버전 고정</strong>
-            <p>검증할 전략의 Git 커밋을 확정합니다.</p>
+            <div class="sandbox-mount"><span aria-hidden="true">◇</span> 검증할 Git 커밋</div>
+            <p>연구 Job이 끝나면 Git 커밋을 고정해 독립 평가기로 넘깁니다.</p>
           </li>
-          <li>
+          <li class="sandbox-job">
+            <span class="sandbox-job-kind">독립 평가 Job</span>
             <strong>별도 평가 구간 (OOS)</strong>
-            <p>독립 평가기가 연구 중 볼 수 없었던 데이터에서 같은 코드를 실행합니다.</p>
+            <div class="sandbox-mount"><span aria-hidden="true">↓</span> OOS 마운트 <small>읽기 전용</small></div>
+            <p>별도 평가 Job이 OOS 데이터를 연결해 고정된 코드를 실행합니다. 평가 Job의 외부 통신은 차단합니다.</p>
           </li>
         </ol>
+        <div class="sandbox-boundaries" data-motion-scene>
+          <p><strong>커널 격리 · gVisor</strong> 사용자 공간 커널이 시스템 호출을 중개해 에이전트 코드와 호스트 커널을 격리합니다.<span class="isolation-route" aria-hidden="true"><b>에이전트</b><i></i><b>gVisor 중개</b></span></p>
+          <p><strong>네트워크 격리 · NetworkPolicy</strong> 연구 Job은 허용된 게이트로 통신합니다. 평가 Job은 외부 연결을 차단한 채 실행됩니다.<span class="isolation-route isolation-block" aria-hidden="true"><b>평가 Job</b><i></i><b>외부 연결 차단</b></span></p>
+        </div>
       </section>
 
       <section class="sandbox-step" aria-labelledby="sandbox-comparison-title">
@@ -196,25 +165,63 @@
           <h3 id="sandbox-comparison-title">A와 B 사이에서 한 가지 조건을 바꿉니다.</h3>
         </div>
         <div class="sandbox-comparisons">
-          <article class="sandbox-comparison">
+          <article class="sandbox-comparison" data-motion-scene>
             <h4>실제 구현 · 신호 A/B 테스트</h4>
             <p>등록한 가설의 핵심 신호가 전략에 얼마나 기여하는지 확인합니다.</p>
-            <ul class="sandbox-variants">
-              <li><span>A</span><strong>핵심 신호를 켠 전략</strong></li>
-              <li><span>B</span><strong>같은 전략에서 신호를 끈 대조군</strong></li>
-            </ul>
-            <p><strong>고정 조건</strong> · 데이터, 연구 구간의 거래일, 거래비용</p>
-            <p><strong>비교 기준</strong> · 비용 차감 후 누적수익의 차이가 사전 등록 기준 이상인지 확인</p>
+            <div class="sandbox-compare-flow">
+              <div class="sandbox-fixed">
+                <span>공통 조건</span>
+                <strong>같은 전략 · 데이터 · 거래일 · 거래비용</strong>
+              </div>
+              <div class="sandbox-rail sandbox-rail-split" aria-hidden="true"><i></i><i></i></div>
+              <ul class="sandbox-variants">
+                <li>
+                  <span class="sandbox-variant-id">A</span>
+                  <span class="sandbox-switch sandbox-switch-on" aria-hidden="true"></span>
+                  <strong>핵심 신호 켜기</strong>
+                </li>
+                <li>
+                  <span class="sandbox-variant-id">B</span>
+                  <span class="sandbox-switch" aria-hidden="true"></span>
+                  <strong>핵심 신호 끄기</strong>
+                </li>
+              </ul>
+              <div class="sandbox-rail sandbox-rail-join" aria-hidden="true"><i></i><i></i></div>
+              <div class="sandbox-compare-result">
+                <span>비교 기준</span>
+                <strong>비용 차감 후 누적수익 차이</strong>
+              </div>
+            </div>
+            <p>두 전략의 누적수익 차이가 비용 차감 후 사전 등록 기준 이상인지 확인합니다.</p>
           </article>
-          <article class="sandbox-comparison sandbox-comparison-example">
+          <article class="sandbox-comparison sandbox-comparison-example" data-motion-scene>
             <h4>실험 설계 예시 · 연구 모델 A/B</h4>
-            <p>분리된 두 샌드박스에 같은 과제를 주고, 전략을 작성하는 모델만 바꿉니다.</p>
-            <ul class="sandbox-variants">
-              <li><span>A</span><strong>연구 모델 A가 구현한 전략</strong></li>
-              <li><span>B</span><strong>연구 모델 B가 구현한 전략</strong></li>
-            </ul>
-            <p><strong>고정 조건</strong> · 가설, 스냅샷, 도구, 시도 예산, 평가기</p>
-            <p><strong>비교 기준</strong> · 같은 평가기로 두 구현의 비용 민감도와 구간별 안정성 비교</p>
+            <p>두 샌드박스의 데이터와 도구, 네트워크 권한을 동일하게 맞춥니다. 같은 과제에서 연구 모델만 바꿔 구현 결과의 차이를 살펴보는 예시입니다.</p>
+            <div class="sandbox-compare-flow">
+              <div class="sandbox-fixed">
+                <span>공통 조건</span>
+                <strong>같은 가설 · 스냅샷 · 도구 · 네트워크 권한 · 시도 예산</strong>
+              </div>
+              <div class="sandbox-rail sandbox-rail-split" aria-hidden="true"><i></i><i></i></div>
+              <ul class="sandbox-variants">
+                <li>
+                  <span class="sandbox-variant-id">A</span>
+                  <span class="sandbox-model" aria-hidden="true">⟨/⟩</span>
+                  <strong>연구 모델 A로 구현</strong>
+                </li>
+                <li>
+                  <span class="sandbox-variant-id">B</span>
+                  <span class="sandbox-model" aria-hidden="true">⟨/⟩</span>
+                  <strong>연구 모델 B로 구현</strong>
+                </li>
+              </ul>
+              <div class="sandbox-rail sandbox-rail-join" aria-hidden="true"><i></i><i></i></div>
+              <div class="sandbox-compare-result">
+                <span>공통 평가기</span>
+                <strong>비용 민감도 · 구간별 안정성</strong>
+              </div>
+            </div>
+            <p>두 모델이 작성한 전략을 같은 평가기에 넣어 비교합니다.</p>
           </article>
         </div>
       </section>
@@ -239,9 +246,8 @@
 </section>
 <section id="diversification" class="chapter diversification-chapter" data-title="전략 실행과 주문">
   <div id="diversification-flow" class="mix-sequence"><div class="mix-pin">
-    <div class="mix-eyebrow"><span>전략 실행 · Thinker</span><span>전략 결합 개념도</span></div>
-    <h2>여러 전략을 하나의 목표 비중으로 모읍니다.</h2>
-    <p class="mix-intro">Thinker는 입력 데이터의 최신성을 확인하고 전략별 배분을 계산합니다. 아래 그래프는 여러 전략을 함께 운용하는 원리를 보여줍니다.</p>
+    <h2>전략·주문</h2>
+    <p class="mix-intro">Thinker는 입력 데이터의 최신성을 확인하고 전략별 배분을 계산합니다. 여러 전략이 서로 다른 시기에 움직이면 결합한 포트폴리오의 흐름도 달라집니다.</p>
     <nav class="mix-steps" aria-label="전략 결합 과정"><button type="button" data-mix-stage="0" aria-current="step"><span>01</span> 개별 전략</button><i aria-hidden="true">→</i><button type="button" data-mix-stage="1"><span>02</span> 다른 움직임</button><i aria-hidden="true">→</i><button type="button" data-mix-stage="2"><span>03</span> 하나로 결합</button></nav>
     <div class="mix-body">
       <div class="mix-visual"><div class="mix-visual-caption"><span>여러 전략의 움직임 → 함께 운용하는 흐름</span><button class="mix-expand" type="button">그래프 확대 ↗</button></div>
@@ -260,7 +266,7 @@
   <dialog id="mix-chart-dialog" aria-labelledby="mix-chart-dialog-title"><div class="map-dialog-head"><h3 id="mix-chart-dialog-title">전략 결합 예시 그래프</h3><button type="button" class="mix-close">닫기 ×</button></div><div class="mix-zoom-surface"></div><p>전략의 움직임을 단순화한 개념도입니다. 실제 성과가 아닙니다. 모바일에서는 좌우로 움직여 볼 수 있습니다.</p></dialog>
   <article class="order-flow" aria-labelledby="order-title">
     <h3 id="order-title">목표 비중이 주문과 체결로 이어집니다.</h3>
-    <ol>
+    <ol data-motion-scene>
       <li><span>Thinker</span><h4>목표 비중</h4><p>현재 보유량과 목표 비중을 비교해 조정할 주문 수량을 계산합니다.</p></li>
       <li><span>Trader Client → Broker</span><h4>주문 요청</h4><p>Client가 주문 요청을 Redis Streams에 기록하면 Broker가 해당 증권사나 거래소의 API로 전달합니다.</p></li>
       <li><span>Trader → Manager</span><h4>체결과 잔고</h4><p>주문 상태와 체결·잔고가 이벤트로 돌아옵니다. Manager가 계좌별 포지션과 자산을 집계합니다.</p></li>
@@ -271,10 +277,41 @@
 <section id="automation" class="chapter portfolio-operations" data-title="운영과 기술 스택" aria-labelledby="operations-title">
   <div class="operations-inner">
     <div class="operations-intro">
-      <h2 id="operations-title">운영자는 한 화면에서<br>결과를 확인합니다.</h2>
-      <p>정해진 시간에 데이터 수집과 전략 실행이 시작됩니다. 작업 상태와 경고는 운영 도구에 남고, Manager에서는 계좌별 잔고와 포지션, 자산 추이, Kepler 연구 진행과 결과를 확인합니다.</p>
+      <h2 id="operations-title">운영 확인</h2>
+      <p>에이전트에게 맡긴 작업은 Paperclip과 OpenAI Dots에서 이어집니다. 코드 변경은 Orca ADE에서 함께 진행하고, 거래와 연구 결과는 Manager에서 확인합니다.</p>
     </div>
-    <div class="operations-overview" id="automation-flow">
+    <div class="operations-agents" id="agent-control" data-motion-scene>
+      <h3>에이전트에게 일을 맡기고, 코드 변경을 함께 진행합니다.</h3>
+      <div class="operations-agent-lanes">
+        <div class="operations-agent-lane">
+          <h4>반복 업무</h4>
+          <div class="operations-agent-track">
+            <div class="operations-agent-tool">
+              <span class="operations-agent-icon"><img src="assets/brands/paperclip.svg" width="24" height="24" alt=""></span>
+              <div><strong>Paperclip</strong><p>작업을 등록하고 에이전트에 배정합니다.</p></div>
+            </div>
+            <div class="operations-agent-link" aria-hidden="true"><span></span></div>
+            <div class="operations-agent-tool">
+              <span class="operations-agent-icon"><img src="assets/brands/openai-dots.png" width="24" height="24" alt=""></span>
+              <div><strong>OpenAI Dots</strong><p>배정된 작업을 추론하고 도구로 실행합니다.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="operations-agent-lane operations-code-lane">
+          <div class="operations-agent-tool">
+            <span class="operations-agent-icon"><img src="assets/brands/orca.svg" width="24" height="24" alt=""></span>
+            <div><h4>Orca ADE</h4><p>사람과 Paperclip 에이전트가 코드 변경을 함께 구현하고 검토합니다.</p></div>
+          </div>
+          <ol class="operations-code-steps" aria-label="Orca ADE에서 코드 변경을 검토하는 흐름">
+            <li>작업 범위 정하기</li>
+            <li>코드 구현</li>
+            <li>변경 사항 검토</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <h3 class="operations-work-title">예약된 작업이 실행되면 Manager에서 결과를 봅니다.</h3>
+    <div class="operations-overview" id="automation-flow" data-motion-scene>
       <ol class="operations-flow" aria-label="예약 실행부터 운영 확인까지">
         <li>
           <h3>작업 예약</h3>
@@ -321,7 +358,7 @@
         </div>
         <div>
           <dt>에이전트 실행·격리</dt>
-          <dd><p class="operations-tools">Claude Code 헤드리스 실행 · 역할별 모델 라우팅 · Docker · Kubernetes Job/Pod · NetworkPolicy · 데이터 스냅샷</p><p>연구와 리뷰에 모델을 지정하고, 작업마다 격리 환경을 만들어 연구 데이터와 평가 데이터에 대한 접근을 나눕니다.</p></dd>
+          <dd><p class="operations-tools">Claude Code 헤드리스 실행 · 역할별 모델 라우팅 · Docker · Kubernetes Job/Pod · gVisor · NetworkPolicy · 데이터 스냅샷</p><p>연구와 리뷰에 모델을 지정하고, 작업마다 격리 환경을 만들어 연구 데이터와 평가 데이터에 대한 접근을 나눕니다.</p></dd>
         </div>
         <div>
           <dt>백테스트·LLM 평가</dt>
@@ -336,8 +373,8 @@
           <dd><p class="operations-tools">Thinker · 메타 얼로케이터 · 데이터 최신성 검사 · Trader Client/Broker · REST · WebSocket · Redis Streams</p><p>전략별 배분을 계산하고 주문을 제출한 뒤 체결과 잔고 상태를 받습니다.</p></dd>
         </div>
         <div>
-          <dt>운영 대시보드</dt>
-          <dd><p class="operations-tools">Manager · FastAPI · Uvicorn · Jinja2 · Tailwind CSS · SQLite/aiosqlite · Redis</p><p>계좌·포지션·자산 추이와 연구 결과를 웹에서 조회합니다.</p></dd>
+          <dt>운영 대시보드·협업 도구</dt>
+          <dd><p class="operations-tools">Manager · FastAPI · Uvicorn · Jinja2 · Tailwind CSS · SQLite/aiosqlite · Redis · Paperclip · OpenAI Dots · Orca ADE</p><p>계좌와 연구 결과를 조회하고, 에이전트 업무와 코드 변경을 관리합니다.</p></dd>
         </div>
         <div>
           <dt>배포·스케줄링</dt>

@@ -339,6 +339,14 @@
   window.addEventListener('scroll', () => { if (!scrollScheduled) { scrollScheduled = true; requestAnimationFrame(() => { updateScroll(); scrollScheduled = false; }); } }, { passive: true });
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); });
+  if ('IntersectionObserver' in window) {
+    const sceneObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-motion-scene]').forEach(scene => sceneObserver.observe(scene));
+  }
   resize(); syncMotion();
   document.fonts.ready.then(() => { sampleText(); render(performance.now()); });
 })();

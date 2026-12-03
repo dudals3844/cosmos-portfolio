@@ -10,6 +10,7 @@ PUBLIC_FILES = (
     "paper-orbit.js", "paper-sheets.js", "paper-blackhole.js", "paper-blackhole.css", "paper-escape.js", "paper-escape.css",
     "diversification.js", "diversification.css",
     "assets/diversification-demo.js", "assets/favicon.svg",
+    "assets/brands/paperclip.svg", "assets/brands/openai-dots.png", "assets/brands/orca.svg",
     "assets/brown_mud_02.jpg", "assets/CREDITS.md",
 )
 
