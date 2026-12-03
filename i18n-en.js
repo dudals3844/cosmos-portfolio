@@ -25,7 +25,7 @@
     '안녕하세요.': 'Hello.',
     '최영민입니다.': 'I\'m Youngmin Choi.',
     '잘 부탁드립니다.': 'Nice to meet you.',
-    '저의 포트폴리오 COSMOS를 소개합니다': 'Welcome to my portfolio, COSMOS',
+    '저의 포트폴리오 Cosmos를 소개합니다': 'Welcome to my portfolio, Cosmos',
     '스크롤을 내려주세요': 'Scroll down',
     '인사말 위로 마우스를 움직여 보세요.': 'Move your mouse over the greeting.',
 
@@ -260,7 +260,7 @@
     '위급한 상황에는 Twilio로 사람에게 전화를 겁니다.': 'When it is urgent, it phones a human through Twilio.',
     '이상 감지 → 전화 → 사람이 확인': 'Problem found → phone call → a human checks',
     '기술 스택': 'Tech stack',
-    'COSMOS 기술 스택': 'COSMOS tech stack',
+    'Cosmos 기술 스택': 'Cosmos tech stack',
     '시장 데이터 수집': 'Market data collection',
     'Python · Listener Client/Broker · 공급처별 어댑터 · Redis Streams': 'Python · Listener Client/Broker · per-vendor adapters · Redis Streams',
     '수집 요청과 진행 상태를 전달하고 원본 데이터 이벤트를 받습니다.': 'Passes collection requests and progress, and receives raw data events.',

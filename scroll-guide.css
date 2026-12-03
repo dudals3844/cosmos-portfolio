@@ -115,7 +115,7 @@ header::before {
   }
 }
 
-/* COSMOS: wordmark on top, galaxy in the middle, one beat of copy at a time underneath. */
+/* Cosmos: wordmark on top, galaxy in the middle, one beat of copy at a time underneath. */
 .cosmos-story { height: 440svh; scroll-margin-top: -70px; }
 /* Share of its full size the wordmark starts at: about 30px before it grows. */
 .cosmos-pin { --name-min: .375; }
@@ -189,7 +189,7 @@ html.js body:not(.motion-paused) .cosmos-story::after {
   html.js body:not(.motion-paused) .name-reasons { top: min(58svh, calc(100svh - 21rem)); width: 86vw; }
 }
 
-/* System map: the four stages of Cosmos, shown as the last beat of the COSMOS scene and again in the closing. */
+/* System map: the four stages of Cosmos, shown as the last beat of the Cosmos scene and again in the closing. */
 .stage-map {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -211,7 +211,7 @@ html.js body:not(.motion-paused) .cosmos-story::after {
 .stage-map li:nth-child(2) { --n: 1; }
 .stage-map li:nth-child(3) { --n: 2; }
 .stage-map li:nth-child(4) { --n: 3; }
-/* In the COSMOS scene the stages light up one after another as the last beat scrolls, then hold. */
+/* In the Cosmos scene the stages light up one after another as the last beat scrolls, then hold. */
 html.js body:not(.motion-paused) .cosmos-story .stage-map li {
   --lit: clamp(0, calc((var(--story-progress, 0) - .74) * 25 - var(--n)), 1);
   opacity: calc(.22 + .78 * var(--lit));
