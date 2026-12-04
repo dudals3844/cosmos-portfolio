@@ -55,6 +55,7 @@
     '벤더별 시세를 스트림에 기록하고, 종목과 시각을 맞춰 수익률·거래량 패널을 만듭니다.': 'Quotes from each vendor are written to a stream, then aligned by symbol and time into return and volume panels.',
     '데이터 수집 경로': 'Data collection path',
     '데이터가 오는 과정': 'How data arrives',
+    '반복 데이터 조회에는 Redis 캐시를 사용합니다. 캐시에 결과가 있으면 외부 API를 다시 호출하지 않아 응답 지연을 줄입니다.': 'Repeated data queries use a Redis cache. On a cache hit, reusing the result avoids another external API call and reduces response latency.',
     'Client가 EODHD 시세를 요청합니다.': 'The Client requests EODHD quotes.',
     'Broker가 Redis Streams에서 요청을 읽습니다.': 'The Broker reads the request from Redis Streams.',
     'Broker가 EODHD 어댑터로 시세를 조회합니다.': 'The Broker fetches the quotes through the EODHD adapter.',
