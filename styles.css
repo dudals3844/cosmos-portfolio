@@ -99,3 +99,89 @@
 :is(html:not(.js) body,body.motion-paused) .cosmos-wordmark{margin:18px auto 46px}
 :is(html:not(.js) body,body.motion-paused) .cosmos-wordmark h2{font-size:clamp(38px,12vw,80px)}
 :is(html:not(.js) body,body.motion-paused) .name-reasons{margin:0 auto}
+html[data-language-pending] { overflow: hidden; }
+html[data-language-pending] #portfolio {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+
+.language-entry {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  background: radial-gradient(ellipse at 50% 32%, #21322b 0, transparent 55%), #080a10;
+}
+
+.language-entry-panel {
+  width: min(100%, 30rem);
+  margin: auto;
+  padding: clamp(1.5rem, 6vw, 3.5rem);
+  border-block: 1px solid #c4d7b24a;
+  text-align: center;
+  background: #0b1316bf;
+}
+
+.language-entry-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin: 0 0 1.4rem;
+  color: #c4d7b2;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.language-entry-brand span { font-size: 1.15rem; }
+.language-entry h1 {
+  margin: 0;
+  color: #edf2e7;
+  font-size: clamp(1.55rem, 5vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+  word-break: keep-all;
+}
+.language-entry h1 span {
+  display: block;
+  margin-top: .45rem;
+  color: #b6c5bf;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.language-entry h1:focus { outline: none; }
+.language-entry-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .65rem;
+  margin-top: 1.7rem;
+}
+.language-entry-options button {
+  min-height: 3.25rem;
+  padding: .65rem .4rem;
+  border: 1px solid #9ab39f66;
+  border-radius: .35rem;
+  background: #1b2925;
+  color: #edf2e7;
+  font: 500 1rem/1.25 'DM Sans', 'Noto Sans KR', sans-serif;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.language-entry-options button:disabled { cursor: default; }
+.language-entry-options button:hover:enabled,
+.language-entry-options button:focus-visible {
+  border-color: #c4d7b2;
+  background: #314439;
+}
+.language-entry-options button:focus-visible {
+  outline: 2px solid #c4d7b2;
+  outline-offset: 3px;
+}

@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-language-pending>
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#080a10"><meta name="description" content="최영민의 포트폴리오 — 하나의 질문에서 시작해, 검증 가능한 AI 시스템으로.">
 <title>최영민 · Cosmos 포트폴리오</title>
-<script src="i18n-en.js?v=9"></script>
-<script src="i18n.js?v=4"></script>
+<script src="i18n-en.js?v=10"></script>
+<script src="i18n.js?v=5"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=140">
+<link rel="stylesheet" href="styles.css?v=141">
 <link rel="stylesheet" href="research-system.css?v=146">
 <link rel="stylesheet" href="paper-blackhole.css?v=136">
 <link rel="stylesheet" href="paper-escape.css?v=136">
@@ -21,11 +21,11 @@
 <link rel="stylesheet" href="portfolio-operations.css?v=157">
 <script src="flower3d.js?v=136" defer></script>
 <script src="scroll-progress.js?v=1" defer></script>
-<script src="app.js?v=143" defer></script>
-<link rel="stylesheet" href="listener-scene.css?v=3">
+<script src="app.js?v=144" defer></script>
+<link rel="stylesheet" href="listener-scene.css?v=4">
 <link rel="stylesheet" href="sandbox-scroll.css?v=5">
 <link rel="stylesheet" href="scroll-guide.css?v=5">
-<script src="listener-scene.js?v=3" defer></script>
+<script src="listener-scene.js?v=4" defer></script>
 <script src="sandbox-scroll.js?v=3" defer></script>
 <script src="paper-orbit.js?v=136" defer></script>
 <script src="paper-sheets.js?v=136" defer></script>
@@ -37,6 +37,21 @@
 <script src="scroll-story.js?v=3" defer></script>
 </head>
 <body>
+<section id="language-entry" class="language-entry" aria-labelledby="language-entry-title" translate="no">
+  <div class="language-entry-panel">
+    <p class="language-entry-brand"><span aria-hidden="true">✳</span> Cosmos Portfolio</p>
+    <h1 id="language-entry-title" tabindex="-1">언어를 선택해 주세요<span lang="en">Choose a language</span></h1>
+    <div class="language-entry-options">
+      <button type="button" data-entry-lang="ko" lang="ko" disabled>한국어</button>
+      <button type="button" data-entry-lang="en" lang="en" disabled>English</button>
+    </div>
+    <noscript>
+      <style>.language-entry-options{display:none}</style>
+      <p>언어를 선택하려면 JavaScript를 켜 주세요.<br><span lang="en">Enable JavaScript to choose a language.</span></p>
+    </noscript>
+  </div>
+</section>
+<div id="portfolio" inert>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <canvas id="universe" aria-hidden="true"></canvas><div class="nebula" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <header><a class="brand" href="#hello" aria-label="첫 화면"><span class="brand-mark">✳</span> YOUNGMIN CHOI</a><div class="header-right"><span class="availability"><i></i> <span class="location">Cosmos Portfolio</span></span><div class="lang-toggle" role="group" aria-label="언어 선택" hidden><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button id="motion" aria-pressed="false" aria-label="애니메이션 멈추기">MOTION <span>ON</span></button></div></header>
@@ -141,6 +156,40 @@
             </ul>
           </div>
           <p class="listener-key"><span>요청</span><span>수집 결과</span></p>
+        </figure>
+      </div>
+    </section>
+    <section class="listener-story cache-story" id="redis-cache" data-scroll-story data-steps="2" data-scene="Redis 캐시" aria-labelledby="cache-title">
+      <div class="listener-pin">
+        <figure class="listener-panel">
+          <figcaption class="listener-heading">
+            <span class="story-meter" data-story-meter aria-hidden="true"></span>
+            <h3 id="cache-title">Redis 캐시 동작 예시</h3>
+            <ol class="listener-captions">
+              <li><strong>첫 요청</strong> · 캐시에 값이 없어 외부 API에서 시세를 받아 저장합니다.</li>
+              <li><strong>같은 요청</strong> · Redis가 저장된 시세를 바로 돌려줍니다.</li>
+            </ol>
+          </figcaption>
+          <div class="cache-board" data-state="stored" aria-hidden="true">
+            <div class="cache-query"><span>조회 조건</span><b>AAPL</b><time datetime="2025-01-02">2025-01-02</time></div>
+            <div class="cache-route">
+              <div class="cache-node cache-store">
+                <svg viewBox="0 0 48 42"><path d="m4 13 20-9 20 9-20 9Zm0 8 20 9 20-9M4 29l20 9 20-9"/></svg>
+                <b>Redis Cache</b>
+                <span class="cache-status"><span data-status="empty">비어 있음</span><span data-status="miss">캐시 미스</span><span data-status="stored">저장됨</span><span data-status="hit">캐시 적중</span></span>
+              </div>
+              <span class="cache-link" data-link="cache"></span>
+              <div class="cache-node">
+                <svg viewBox="0 0 48 42"><rect x="5" y="4" width="38" height="27" rx="3"/><path d="M18 38h12m-6-7v7M12 14l4 4-4 4m9 0h7"/></svg>
+                <b>Client</b>
+              </div>
+              <span class="cache-link" data-link="vendor"></span>
+              <div class="cache-node cache-vendor">
+                <svg viewBox="0 0 48 42"><rect x="4" y="5" width="40" height="31" rx="3"/><path d="M4 13h40M10 9h1m4 0h1M12 29l7-7 6 4 10-9"/></svg>
+                <b>외부 API</b>
+              </div>
+            </div>
+          </div>
         </figure>
       </div>
     </section>
@@ -530,5 +579,5 @@
   </div>
 </section>
 </main>
-<noscript><style>.star-heading h1{opacity:1}.chapter-content{opacity:1!important;transform:none!important}</style></noscript>
+</div>
 </body></html>

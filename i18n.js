@@ -12,13 +12,13 @@
   };
   if (typeof module === 'object' && module.exports) { module.exports = { ATTRIBUTES, key, swap }; return; }
 
-  // Without the dictionary there is no English to offer: the page stays Korean and the toggle stays hidden.
-  const dictionary = root.I18nEnglish;
-  if (!dictionary) return;
+  const hasEnglish = Boolean(root.I18nEnglish);
+  const dictionary = root.I18nEnglish ?? {};
   // What each translated text node (a string) or element (its attributes) said in Korean.
   const originals = new WeakMap();
-  // The address is the only outside input: anything but exactly "en" is Korean, and its value never reaches the page.
-  let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';
+  // The entry buttons always choose the initial language, even when the URL includes a language.
+  let lang = 'ko';
+  let entered = false;
 
   function translateText(node) {
     const english = swap(node.nodeValue, dictionary);
@@ -69,22 +69,54 @@
     for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }
 
+  function applyLanguage(next) {
+    show(next);
+    const url = new URL(location.href);
+    if (lang === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    // A page opened from disk may have switched language even when it cannot rewrite its address.
+    try { history.replaceState(history.state, '', url); } catch { /* the address stays as it was */ }
+  }
+
+  function refreshLayout() {
+    root.dispatchEvent(new Event('portfoliolanguagechange'));
+    root.dispatchEvent(new Event('resize'));
+  }
+
+  function entryTarget() {
+    const fragment = location.hash.slice(1);
+    try { return document.getElementById(decodeURIComponent(fragment)); }
+    catch { return null; }
+  }
+
+  function enter(next) {
+    if (entered || (next !== 'ko' && !(next === 'en' && hasEnglish))) return;
+    entered = true;
+    wanted = next;
+    document.getElementById('language-entry').remove();
+    applyLanguage(next);
+    document.getElementById('portfolio').inert = false;
+    document.documentElement.removeAttribute('data-language-pending');
+
+    const destination = entryTarget();
+    if (destination) {
+      if (!destination.hasAttribute('tabindex')) destination.setAttribute('tabindex', '-1');
+      destination.scrollIntoView({ behavior: 'instant' });
+    } else root.scrollTo({ top: 0, behavior: 'instant' });
+    (destination ?? document.getElementById('main')).focus({ preventScroll: true });
+    refreshLayout();
+  }
+
   // Longer than the resize debounce in app.js, so the cross-fade lands on a page that has measured its new text.
   const SETTLE_MS = 160;
   // The language asked for last. A switch lands a frame or more after its click, so a second click is judged against the first, not against what is on screen.
   let wanted = lang;
   function choose(next) {
-    if (next === wanted || (next !== 'en' && next !== 'ko')) return;
+    if (!entered || next === wanted || (next !== 'ko' && !(next === 'en' && hasEnglish))) return;
     wanted = next;
     const change = () => {
-      show(wanted);
-      // The text now takes a different amount of room, so every scene measures itself again.
-      root.dispatchEvent(new Event('resize'));
-      const url = new URL(location.href);
-      if (lang === 'en') url.searchParams.set('lang', 'en');
-      else url.searchParams.delete('lang');
-      // A page opened from disk may not rewrite its address. It has switched all the same, so there is nothing to undo.
-      try { history.replaceState(history.state, '', url); } catch { /* the address stays as it was */ }
+      applyLanguage(wanted);
+      refreshLayout();
     };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('motion-paused');
     if (still || !document.startViewTransition) change();
@@ -93,16 +125,26 @@
   }
 
   document.addEventListener('click', event => {
-    const button = event.target.closest?.('[data-lang]');
-    if (button) choose(button.dataset.lang);
+    const button = event.target.closest?.('[data-entry-lang], [data-lang]');
+    if (!button || button.disabled) return;
+    if (button.dataset.entryLang) enter(button.dataset.entryLang);
+    else choose(button.dataset.lang);
   });
-  // "interactive" comes after the whole page is parsed and before the deferred scripts run,
-  // so they measure and read the page in the language it is shown in. Translating earlier, while the parser
-  // is still adding to a text node, could swap half a sentence.
-  document.addEventListener('readystatechange', () => {
-    if (document.readyState !== 'interactive') return;
-    if (lang === 'en') show('en');
+  // Wait until deferred scenes have registered their layout handlers.
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const button of document.querySelectorAll('[data-entry-lang]')) {
+      button.disabled = button.dataset.entryLang === 'en' && !hasEnglish;
+    }
     const toggle = document.querySelector('.lang-toggle');
-    if (toggle) toggle.hidden = false;
+    if (toggle) toggle.hidden = !hasEnglish;
+    document.getElementById('language-entry-title').focus({ preventScroll: true });
+  });
+  root.addEventListener('load', () => {
+    // A URL fragment can move focus after DOMContentLoaded, even while its target is inert.
+    root.requestAnimationFrame(() => {
+      if (!entered && document.activeElement === document.body) {
+        document.getElementById('language-entry-title').focus({ preventScroll: true });
+      }
+    });
   });
 })(typeof window === 'undefined' ? globalThis : window);

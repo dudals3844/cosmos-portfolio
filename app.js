@@ -47,7 +47,7 @@
   let pointer = { x: -1000, y: -1000 }, scrollProgress = 0, current = -1;
   let meteors = [], lastMeteor = 0, time = 0, lastFrame = 0, petalProgress = 0, petalClock = 0, petalLastTime = null;
   function sampleText() {
-    const h1 = $('h1'), box = h1.getBoundingClientRect(), style = getComputedStyle(h1);
+    const h1 = $('.star-heading h1'), box = h1.getBoundingClientRect(), style = getComputedStyle(h1);
     textWidth = box.width; textHeight = box.height;
     textCanvas.width = Math.ceil(textWidth * dpr); textCanvas.height = Math.ceil(textHeight * dpr);
     tc.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -358,6 +358,10 @@
   window.addEventListener('scroll', () => { if (!scrollScheduled) { scrollScheduled = true; requestAnimationFrame(() => { updateScroll(); scrollScheduled = false; }); } }, { passive: true });
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); });
+  window.addEventListener('portfoliolanguagechange', () => {
+    sampleText();
+    render(performance.now());
+  });
   // Blocks marked data-rise rise into place once, the first time they scroll into view.
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('can-rise');

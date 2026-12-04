@@ -92,5 +92,53 @@
     layout();
   }
 
-  document.querySelectorAll('.listener-story').forEach(setup);
+  document.querySelectorAll('.listener-story[data-example]').forEach(setup);
+
+  const cacheStory = document.querySelector('.cache-story');
+  if (!cacheStory) return;
+  const cacheBoard = cacheStory.querySelector('.cache-board');
+  const cacheLinks = [...cacheBoard.querySelectorAll('[data-link]')];
+  // Each row spans one caption. A beat without a link holds on the cache lookup or write.
+  const cacheTrips = [
+    [
+      {link: 'cache', state: 'empty', leftward: true},
+      {link: 'cache', state: 'miss'},
+      {link: 'vendor', state: 'miss'},
+      {link: 'vendor', state: 'miss', leftward: true, reply: true},
+      {link: 'cache', state: 'miss', leftward: true, reply: true},
+      {state: 'stored'}
+    ],
+    [
+      {link: 'cache', state: 'stored', leftward: true},
+      {state: 'hit'},
+      {link: 'cache', state: 'hit', reply: true},
+      {state: 'hit'}
+    ]
+  ];
+  let cacheProgress = 0;
+  function renderCache() {
+    const still = reduced.matches || compact.matches || document.body.classList.contains('motion-paused');
+    const step = Math.min(1, Math.floor(cacheProgress * 2));
+    const trip = cacheTrips[step];
+    const position = (cacheProgress * 2 - step) * trip.length;
+    const index = Math.min(trip.length - 1, Math.floor(position));
+    const beat = trip[index];
+    cacheBoard.dataset.state = still ? 'stored' : beat.state;
+    cacheBoard.classList.toggle('is-repeat', !still && step === 1);
+    for (const link of cacheLinks) {
+      const active = !still && link.dataset.link === beat.link;
+      link.classList.toggle('is-active', active);
+      link.classList.toggle('is-reply', active && !!beat.reply);
+      link.classList.toggle('to-left', active && !!beat.leftward);
+      if (active) link.style.setProperty('--travel', position - index);
+    }
+  }
+  cacheStory.addEventListener('storyprogress', event => {
+    cacheProgress = event.detail.progress;
+    renderCache();
+  });
+  reduced.addEventListener('change', renderCache);
+  compact.addEventListener('change', renderCache);
+  new MutationObserver(renderCache).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  renderCache();
 })();
