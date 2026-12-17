@@ -1,0 +1,140 @@
+/* Ontology scene (between RAG and the sandbox). The top band is the schema (TBox), the canvas below is the data
+   (ABox) typed against it. Frame, caption and progress follow .sandbox-scroll. ontology-scroll.js draws the canvas
+   and sets the opacity of every label from the scroll progress. */
+.ontology-scroll {
+  --paper: 144 202 219;
+  --passage: 194 203 179;
+  --idea: 189 215 151;
+  --concept: 201 166 216;
+  --warm: 240 215 154;
+  margin: 0;
+  color: #e1ebe1;
+}
+.ontology-pin {
+  position: relative;
+  padding: clamp(1rem, 4vw, 3rem) clamp(.8rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 50% 35%, #263c3366, transparent 68%), #0c1319;
+  border-block: 1px solid #7b9c8145;
+}
+.ontology-scroll h3 { margin: 0 0 1rem; font-size: clamp(1.45rem, 3vw, 2.55rem); font-weight: 500; letter-spacing: -.05em; }
+.ontology-visual {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 60rem);
+  /* 25rem: header, title, caption and timeline, so the caption stays visible on short screens. */
+  height: clamp(14rem, min(54svh, 100svh - 25rem), 32rem);
+  margin: 0 auto 1rem;
+  overflow: hidden;
+  background:
+    linear-gradient(#0d1a1f 0 30%, transparent 30%),
+    radial-gradient(circle, #b8d2bd22 1px, transparent 1.3px) 0 0 / 18px 18px;
+  border-block: 1px solid #7b9c8135;
+}
+.ontology-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ontology-visual > span, .onto-legend { position: absolute; z-index: 1; }
+
+.onto-band { left: 1.5%; font: 500 clamp(.52rem, 1.2vw, .68rem) ui-monospace, monospace; letter-spacing: .06em; color: #8fa596; }
+.onto-band[data-band="schema"] { top: 3%; }
+.onto-band[data-band="data"] { top: 32.5%; }
+
+/* Classes */
+.onto-class {
+  --c: var(--paper);
+  top: 16%;
+  transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: .4rem;
+  max-width: 22%;
+  padding: .34rem .7rem;
+  border: 1px solid rgb(var(--c) / .75);
+  border-radius: .35rem;
+  background: rgb(var(--c) / .12);
+  color: rgb(var(--c));
+  font-size: clamp(.6rem, 1.45vw, .84rem); font-weight: 550; line-height: 1.2; text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+.onto-class::before { content: ""; flex: none; width: .55rem; height: .55rem; background: rgb(var(--c)); border-radius: 50%; }
+.onto-class[data-class="idea"] { --c: var(--idea); left: 14%; }
+.onto-class[data-class="idea"]::before { border-radius: 0; transform: rotate(45deg) scale(.85); }
+.onto-class[data-class="passage"] { --c: var(--passage); left: 38%; }
+.onto-class[data-class="passage"]::before { border-radius: 1px; height: .42rem; }
+.onto-class[data-class="paper"] { --c: var(--paper); left: 62%; }
+.onto-class[data-class="concept"] { --c: var(--concept); left: 86%; }
+.onto-class[data-class="concept"]::before { background: radial-gradient(circle, rgb(var(--c)) 0 28%, transparent 32% 52%, rgb(var(--c)) 56% 70%, transparent 74%); }
+
+/* Properties: name of the relation over its arrow; it warms while the search walks it. */
+.onto-prop {
+  top: 9%;
+  transform: translate(-50%, -50%);
+  font: 500 clamp(.55rem, 1.3vw, .76rem) ui-monospace, monospace;
+  color: #a9c2ae; white-space: nowrap;
+  opacity: 0;
+  transition: color .25s, text-shadow .25s;
+}
+.onto-prop.is-hot { color: rgb(var(--warm)); text-shadow: 0 0 12px rgb(var(--warm) / .6); }
+.onto-prop[data-prop="basis"] { left: 26%; }
+.onto-prop[data-prop="source"] { left: 50%; }
+.onto-prop[data-prop="about"] { left: 74%; }
+.onto-prop[data-prop="cites"] { left: 62%; top: 3.5%; }
+.onto-prop[data-prop="derived"] { left: 38%; top: 25.5%; padding: 0 .5em; background: #0d1a1f; color: rgb(var(--warm)); }
+
+/* Labels that follow the data; the script sets their position. */
+.onto-tag {
+  left: 0; top: 0;
+  padding: .2rem .5rem;
+  border: 1px solid rgb(var(--warm) / .55);
+  border-radius: 99px;
+  background: #0c1319d9;
+  color: rgb(var(--warm));
+  font-size: clamp(.56rem, 1.3vw, .74rem); white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.onto-tag.is-bad { border-color: #ff8d8088; color: #ffb2a8; }
+.onto-tag.is-inferred { border-style: dashed; }
+.onto-tag.is-hyp { background: rgb(var(--warm)); color: #1c1a12; font-weight: 600; }
+
+.onto-legend {
+  left: 1.5%; bottom: 2.5%; margin: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .9rem;
+  font-size: clamp(.52rem, 1.2vw, .7rem); line-height: 1.4; color: #93a79a;
+}
+.onto-legend b { font: 600 clamp(.56rem, 1.3vw, .74rem) ui-monospace, monospace; color: rgb(var(--warm)); }
+.onto-legend span::before { content: ""; display: inline-block; width: 1.2rem; vertical-align: middle; margin-right: .35rem; border-top: 1.5px solid #9fc4a4; }
+.onto-legend .onto-key-dash::before { border-top: 1.5px dashed rgb(var(--warm)); }
+
+/* Captions: a list when the scene is still, one centred line at a time when it plays (as in the sandbox scene). */
+.ontology-steps { margin: 0; padding: 0; list-style: none; }
+.ontology-steps li { --i: 0; display: grid; gap: .3rem; padding: .8rem; border-bottom: 1px solid #78978045; color: #dce7d7; text-align: center; }
+.ontology-steps li:nth-child(2) { --i: 1; } .ontology-steps li:nth-child(3) { --i: 2; } .ontology-steps li:nth-child(4) { --i: 3; }
+.ontology-steps li:nth-child(5) { --i: 4; } .ontology-steps li:nth-child(6) { --i: 5; }
+.ontology-steps li strong { font-size: clamp(.9rem, 2vw, 1.15rem); font-weight: 530; }
+.ontology-steps li span { font-size: .8rem; color: #acbcb2; }
+.ontology-progress { display: none; height: 2px; background: #b5d4a02a; }
+.ontology-progress i { display: block; width: 100%; height: 100%; background: #b5d4a0; transform: scaleX(var(--story-progress, 0)); transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  html.js:not(:has(body.motion-paused)) .ontology-scroll { height: 600svh; }
+  html.js:not(:has(body.motion-paused)) .ontology-scroll .ontology-pin { position: sticky; top: max(5.5rem, calc((100svh - var(--pin-height, 100svh)) / 2 + 1rem)); }
+  html.js:not(:has(body.motion-paused)) .ontology-scroll .ontology-progress { display: block; }
+  html.js:not(:has(body.motion-paused)) .ontology-scroll .ontology-steps { display: grid; min-height: 4.4rem; }
+  html.js:not(:has(body.motion-paused)) .ontology-scroll .ontology-steps li {
+    grid-area: 1 / 1; opacity: 0; border: 0; pointer-events: none;
+    --d: clamp(-1, calc(var(--i) - var(--story-step, 0)), 1);
+    transform: translateY(calc(var(--d) * .8rem));
+    transition: opacity .35s ease, transform .5s var(--guide-ease, ease);
+  }
+  html.js:not(:has(body.motion-paused)) .ontology-scroll:not([data-step]) .ontology-steps li:first-child,
+  html.js:not(:has(body.motion-paused)) .ontology-scroll[data-step="0"] .ontology-steps li:nth-child(1),
+  html.js:not(:has(body.motion-paused)) .ontology-scroll[data-step="1"] .ontology-steps li:nth-child(2),
+  html.js:not(:has(body.motion-paused)) .ontology-scroll[data-step="2"] .ontology-steps li:nth-child(3),
+  html.js:not(:has(body.motion-paused)) .ontology-scroll[data-step="3"] .ontology-steps li:nth-child(4),
+  html.js:not(:has(body.motion-paused)) .ontology-scroll[data-step="4"] .ontology-steps li:nth-child(5),
+  html.js:not(:has(body.motion-paused)) .ontology-scroll[data-step="5"] .ontology-steps li:nth-child(6) { opacity: 1; }
+}
+@media (max-width: 600px) {
+  .ontology-visual { height: clamp(14rem, min(54svh, 100svh - 25rem), 26rem); }
+  .onto-class { max-width: 19%; padding: .28rem .25rem; gap: .25rem; white-space: normal; word-break: keep-all; }
+  .onto-class::before { display: none; }
+  .onto-band[data-band="schema"] { display: none; }
+}
